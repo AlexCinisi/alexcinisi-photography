@@ -5,6 +5,7 @@ import { ratelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
 import { escapeHtml } from '@/lib/escape-html';
+import { containsWebAddress } from '@/lib/web-address';
 import { sendMetaLeadEvent, extractMetaCookies } from '@/lib/meta-capi';
 
 const resend = process.env.RESEND_API_KEY
@@ -182,10 +183,15 @@ export async function POST(request: Request) {
     }
 
     // 2. Auto-reply to Client
+    // Se un nome contiene un indirizzo web il saluto è neutro: v. web-address.ts
+    const greeting =
+      containsWebAddress(data.name) || containsWebAddress(data.partnerName)
+        ? 'Hello,'
+        : `Dear ${escapeHtml(data.name)} & ${escapeHtml(data.partnerName || 'Partner')},`;
     const clientAutoReplyContent = `
       <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
         <h1 style="font-size: 24px; font-weight: normal; margin-bottom: 20px;">Thank you for your enquiry</h1>
-        <p>Dear ${escapeHtml(data.name)} & ${escapeHtml(data.partnerName || 'Partner')},</p>
+        <p>${greeting}</p>
         <p>Thank you so much for reaching out! I have received your enquiry and am truly honored that you are considering me to capture your special memories.</p>
         <p>I review every message personally and will get back to you within <strong>24 hours</strong>.</p>
         <p>In the meantime, feel free to browse my latest stories on <a href="https://www.instagram.com/alexcinisi" style="color: #000; text-decoration: underline;">Instagram</a>.</p>
