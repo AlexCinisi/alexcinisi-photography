@@ -101,7 +101,7 @@ export default async function SicilyWeddingGuidePage() {
         title={data?.heroHeading || 'Planning a Wedding in Sicily? Start Here.'}
         subtitle={data?.heroSubtitle || 'The free guide international couples use to choose their venue, their season, and their light — written by a Sicilian-born wedding photographer published in Vogue Italia.'}
         ctaText={heroCtaLabel}
-        microText={data?.heroCtaMicrocopy || 'Instant download · No spam, just Sicily.'}
+        microText={data?.heroCtaMicrocopy || 'Straight to your inbox.'}
         image={data?.heroImage}
       />
 
@@ -179,7 +179,7 @@ export default async function SicilyWeddingGuidePage() {
             <GuideForm
               heading={data?.formHeading || 'Where should I send it?'}
               ctaLabel={data?.formCtaLabel || 'Send Me the Guide'}
-              gdprMicrocopy={data?.formGdprMicrocopy || "I'll send you the guide plus a short series of notes on planning a wedding in Sicily. Unsubscribe anytime — no hard feelings. Privacy Policy."}
+              gdprMicrocopy={data?.formGdprMicrocopy || "We'll email you the guide. That's all: no newsletter. Privacy Policy."}
             />
           </div>
         </div>

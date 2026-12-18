@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent, useRef, useEffect } from 'react';
-import Turnstile from 'react-turnstile';
+import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 
 interface GuideFormProps {
     heading: string;
@@ -37,6 +37,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
 
     const [honeypot, setHoneypot] = useState('');
     const [turnstileToken, setTurnstileToken] = useState('');
+    const turnstileWidget = useRef<BoundTurnstileObject | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -112,8 +113,12 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
             // senza dipendere da un trigger History Change.
             window.location.href = '/guide-confirmed';
         } catch {
+            // Il codice Turnstile vale una volta sola: dopo un errore se ne chiede uno
+            // nuovo, altrimenti il secondo tentativo verrebbe respinto. I campi restano.
+            setTurnstileToken('');
+            turnstileWidget.current?.reset();
             setStatus('error');
-            setErrorMessage('Something went wrong — please try again');
+            setErrorMessage('Something went wrong. Please try again, or email me directly at info@alexcinisiphotography.com');
         }
     };
 
@@ -216,7 +221,10 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
 
                 <Turnstile
                     sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
-                    onVerify={(token) => setTurnstileToken(token)}
+                    onVerify={(token, widget) => {
+                        turnstileWidget.current = widget;
+                        setTurnstileToken(token);
+                    }}
                     onExpire={() => setTurnstileToken('')}
                     theme="light"
                     size="flexible"

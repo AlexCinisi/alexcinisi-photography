@@ -1,39 +1,40 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { Resend, type CreateEmailOptions } from 'resend';
 import { subscribeSchema } from '@/lib/subscribe-schema';
 import { subscribeRatelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
 import { escapeHtml } from '@/lib/escape-html';
+import { containsWebAddress } from '@/lib/web-address';
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
-const MAILERLITE_ENDPOINT = 'https://connect.mailerlite.com/api/subscribers';
-const MAILERLITE_TIMEOUT_MS = 5000;
+// Redirect stabile verso il PDF (next.config.ts): se il file cambia nome,
+// le email già spedite continuano ad aprirlo.
+const GUIDE_URL = 'https://alexcinisiphotography.com/guide-pdf';
 
-async function sendLeadRecoveryEmail(name: string, email: string, reason: string) {
-  if (!resend) {
-    console.error('[subscribe] Recovery email skipped: RESEND_API_KEY is not set');
-    return;
-  }
+const OWNER = {
+  from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
+  to: ['info@alexcinisiphotography.com'],
+};
+
+// Nei log va solo il tipo di errore: il messaggio può contenere i dati di chi scrive.
+function errorType(error: unknown): string {
+  return (error as { name?: string } | null)?.name || 'unknown';
+}
+
+// Resend restituisce l'errore invece di sollevarlo. Dice se l'email è partita e non solleva mai.
+async function sendEmail(mailer: Resend, label: string, message: CreateEmailOptions): Promise<boolean> {
   try {
-    await resend.emails.send({
-      from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
-      to: ['info@alexcinisiphotography.com'],
-      subject: 'ACTION REQUIRED — guide signup not saved to MailerLite',
-      html: `
-        <h2>A guide signup could not be saved to MailerLite</h2>
-        <p>Add this subscriber manually and send them the guide.</p>
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Reason:</strong> ${escapeHtml(reason)}</p>
-      `,
-    });
+    const { error } = await mailer.emails.send(message);
+    if (!error) return true;
+    console.error(`[subscribe] ${label} not sent:`, errorType(error));
   } catch (error) {
-    console.error('[subscribe] Recovery email failed:', error);
+    console.error(`[subscribe] ${label} not sent:`, errorType(error));
   }
+  return false;
 }
 
 export async function POST(request: Request) {
@@ -43,6 +44,8 @@ export async function POST(request: Request) {
   }
 
   // ─── LAYER 2: Rate Limiting (con fail-open graceful) ───
+  // Se il controllo non risponde la richiesta passa, e il motivo finisce nel SITE ALERT.
+  let rateLimitIssue: string | null = null;
   if (subscribeRatelimit) {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anonymous';
     try {
@@ -64,9 +67,16 @@ export async function POST(request: Request) {
           }
         );
       }
+      if (!result) rateLimitIssue = 'timeout';
     } catch (error) {
-      console.error('[subscribe] Rate limit check failed (fail-open):', error);
+      rateLimitIssue = errorType(error);
     }
+  } else if (process.env.NODE_ENV === 'production') {
+    // In development è normale non averlo; in produzione è un guasto.
+    rateLimitIssue = 'missing environment variables';
+  }
+  if (rateLimitIssue) {
+    console.error('[subscribe] Rate limit check failed (fail-open):', rateLimitIssue);
   }
 
   // ─── LAYER 3: Parse & Validate con Zod ───
@@ -101,66 +111,66 @@ export async function POST(request: Request) {
     );
   }
 
-  // ─── Config Check ───
-  const apiToken = process.env.MAILERLITE_API_TOKEN;
-  const groupId = process.env.MAILERLITE_GROUP_ID;
-
-  if (!apiToken || !groupId) {
-    console.error('[subscribe] MAILERLITE_API_TOKEN or MAILERLITE_GROUP_ID is not set');
-    await sendLeadRecoveryEmail(data.name, data.email, 'MailerLite credentials missing');
+  // ─── Resend Check ───
+  if (!resend) {
+    console.error('[subscribe] RESEND_API_KEY is not set');
     return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
   }
 
-  // ─── MailerLite: create or update subscriber ───
-  // groupId MUST remain a string. The ID exceeds Number.MAX_SAFE_INTEGER;
-  // any numeric conversion silently corrupts its last digits.
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), MAILERLITE_TIMEOUT_MS);
+  // ─── 1. La guida, a chi la chiede ───
+  // Una email sola. Nessun salvataggio: né liste, né file, né log con l'indirizzo.
+  const greeting =
+    !data.name || containsWebAddress(data.name) ? 'Hello,' : `Hi ${escapeHtml(data.name)},`;
 
-  try {
-    const response = await fetch(MAILERLITE_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Authorization: `Bearer ${apiToken}`,
-      },
-      body: JSON.stringify({
-        email: data.email,
-        fields: {
-          name: data.name,
-          // MailerLite custom field key is `wedding_month`; it stores a year.
-          // Omitted entirely when unset, so we never write an empty string.
-          ...(data.weddingYear ? { wedding_month: data.weddingYear } : {}),
-        },
-        groups: [groupId],
-      }),
-      signal: controller.signal,
-    });
+  const guideSent = await sendEmail(resend, 'Guide email', {
+    from: OWNER.from,
+    to: [data.email],
+    subject: 'Your guide to getting married in Sicily',
+    html: `
+      <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
+        <p>${greeting}</p>
+        <p>Here is the guide you asked for: <a href="${GUIDE_URL}" style="color: #000; text-decoration: underline;">The Sicily Wedding Guide (PDF)</a>.</p>
+        <p>It covers what couples ask me most: when to come, where to marry, and how I photograph the day.</p>
+        <p>If you already have a date or a venue in mind, reply to this email and tell me about it.</p>
+        <p>Alex</p>
+      </div>
+    `,
+  });
 
-    if (!response.ok) {
-      const detail = await response.text().catch(() => '');
-      console.error(`[subscribe] MailerLite returned ${response.status}:`, detail.slice(0, 500));
-      await sendLeadRecoveryEmail(data.name, data.email, `MailerLite HTTP ${response.status}`);
-      return NextResponse.json(
-        { error: 'We could not complete your signup right now. Please try again in a moment.' },
-        { status: 502 }
-      );
-    }
+  // ─── 2. L'avviso ad Alex, anche se la guida non è partita ───
+  const ownerNoticePromise = sendEmail(resend, 'Owner notice', {
+    ...OWNER,
+    replyTo: data.email,
+    subject: `Guide request — ${data.name}`,
+    html: `
+      <h2>Guide request</h2>
+      <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+      <p><strong>Wedding year:</strong> ${escapeHtml(data.weddingYear || 'Not provided')}</p>
+      <p><strong>Guide sent:</strong> ${guideSent ? 'Yes' : `NO. The form showed an error. Send the guide yourself: ${GUIDE_URL}`}</p>
+    `,
+  });
 
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    const reason =
-      error instanceof Error && error.name === 'AbortError'
-        ? `MailerLite timeout after ${MAILERLITE_TIMEOUT_MS}ms`
-        : 'MailerLite request failed';
-    console.error(`[subscribe] ${reason}:`, error);
-    await sendLeadRecoveryEmail(data.name, data.email, reason);
-    return NextResponse.json(
-      { error: 'We could not complete your signup right now. Please try again in a moment.' },
-      { status: 502 }
-    );
-  } finally {
-    clearTimeout(timeoutId);
+  // ─── 3. SITE ALERT: il controllo degli abusi non ha risposto ───
+  const siteAlertPromise =
+    rateLimitIssue && process.env.NODE_ENV === 'production'
+      ? sendEmail(resend, 'SITE ALERT', {
+          ...OWNER,
+          subject: 'SITE ALERT — the abuse check is not answering',
+          html: `
+            <h2>The abuse check is not answering</h2>
+            <p>The guide form still works. A request was accepted without checking how many times the same network has written.</p>
+            <p><strong>Reason:</strong> ${rateLimitIssue}</p>
+            <p><strong>What to check:</strong> in Upstash, that the database still exists and is active; in Vercel, that UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set for Production.</p>
+          `,
+        })
+      : null;
+
+  await Promise.all([ownerNoticePromise, siteAlertPromise]);
+
+  // Mai "controlla la posta" se la guida non è partita.
+  if (!guideSent) {
+    return NextResponse.json({ error: 'Failed to send the guide' }, { status: 502 });
   }
+  return NextResponse.json({ success: true });
 }

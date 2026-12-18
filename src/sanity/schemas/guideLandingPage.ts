@@ -53,7 +53,7 @@ export default defineType({
     defineField({ name: 'heroHeading', title: 'H1 Heading', type: 'string', fieldset: 'hero', initialValue: 'Planning a Wedding in Sicily? Start Here.' }),
     defineField({ name: 'heroSubtitle', title: 'Subheadline', type: 'text', rows: 3, fieldset: 'hero', initialValue: 'The free guide international couples use to choose their venue, their season, and their light — written by a Sicilian-born wedding photographer published in Vogue Italia.' }),
     defineField({ name: 'heroCtaLabel', title: 'CTA button', type: 'string', fieldset: 'hero', initialValue: 'Send Me the Guide', description: 'Ancora verso il form, non invia. Sostituisce "Get the Free Guide" del copypack: imperativo transazionale vietato da brand-voice §7.' }),
-    defineField({ name: 'heroCtaMicrocopy', title: 'Microcopy sotto il button', type: 'string', fieldset: 'hero', initialValue: 'Instant download · No spam, just Sicily.' }),
+    defineField({ name: 'heroCtaMicrocopy', title: 'Microcopy sotto il button', type: 'string', fieldset: 'hero', initialValue: 'Straight to your inbox.' }),
     defineField({ name: 'heroTextDark', title: 'Hero Text Dark', type: 'boolean', fieldset: 'hero', initialValue: false }),
 
     // ──── PRESS STRIP ────
@@ -121,7 +121,7 @@ export default defineType({
     }),
     defineField({
       name: 'formReassurance', title: 'Rassicurazioni (max 3)', type: 'array', of: [{ type: 'string' }], fieldset: 'form',
-      description: '⚠️ COPY DA SCRIVERE. Proposte del design: "Instant download, no waiting list" · "Written from the island, not researched" · "Unsubscribe in one click". Vuoto = nessun elenco.',
+      description: '⚠️ COPY DA SCRIVERE. Proposta del design: "Written from the island, not researched". La guida arriva per email, senza newsletter: niente "download" e niente "unsubscribe". Vuoto = nessun elenco.',
       validation: (Rule) => Rule.max(3),
       initialValue: ['[ALEX] rassicurazione 1', '[ALEX] rassicurazione 2', '[ALEX] rassicurazione 3'],
     }),
@@ -130,7 +130,7 @@ export default defineType({
     defineField({
       name: 'formGdprMicrocopy', title: 'Microcopy sotto il form', type: 'text', rows: 3, fieldset: 'form',
       description: 'NON è la checkbox di consenso. Quella è cablata nel componente con la formulazione di ContactForm.tsx e non è editabile qui: deve combaciare con la privacy policy.',
-      initialValue: "I'll send you the guide plus a short series of notes on planning a wedding in Sicily. Unsubscribe anytime — no hard feelings. Privacy Policy.",
+      initialValue: "We'll email you the guide. That's all: no newsletter. Privacy Policy.",
     }),
 
     // ──── ABOUT ────
