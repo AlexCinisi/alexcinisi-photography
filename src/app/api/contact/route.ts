@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { Resend, type CreateEmailOptions } from 'resend';
 import { contactSchema } from '@/lib/contact-schema';
 import { ratelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
@@ -10,6 +10,22 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
+// Nei log va solo il tipo di errore: il messaggio può contenere i dati di chi scrive.
+function errorType(error: unknown): string {
+  return (error as { name?: string } | null)?.name || 'unknown';
+}
+
+// Email secondarie (auto-risposta, SITE ALERT): se non partono la richiesta
+// resta valida, quindi questa funzione non solleva mai.
+async function sendSecondaryEmail(mailer: Resend, label: string, message: CreateEmailOptions) {
+  try {
+    const { error } = await mailer.emails.send(message);
+    if (error) console.error(`[contact] ${label} not sent:`, errorType(error));
+  } catch (error) {
+    console.error(`[contact] ${label} not sent:`, errorType(error));
+  }
+}
+
 export async function POST(request: Request) {
   // ─── LAYER 1: CSRF — Verifica Origin ───
   if (!isAllowedOrigin(request)) {
@@ -17,6 +33,8 @@ export async function POST(request: Request) {
   }
 
   // ─── LAYER 2: Rate Limiting (con fail-open graceful) ───
+  // Se il controllo non risponde la richiesta passa, e il motivo finisce nel SITE ALERT.
+  let rateLimitIssue: string | null = null;
   if (ratelimit) {
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anonymous';
     try {
@@ -40,10 +58,17 @@ export async function POST(request: Request) {
         );
       }
       // Se result è null (timeout) o success=true, procediamo
+      if (!result) rateLimitIssue = 'timeout';
     } catch (error) {
-      // Upstash giù: log e fail-open. Meglio accettare la richiesta che rompere il form.
-      console.error('Rate limit check failed (fail-open):', error);
+      // Upstash giù: fail-open. Meglio accettare la richiesta che rompere il form.
+      rateLimitIssue = errorType(error);
     }
+  } else if (process.env.NODE_ENV === 'production') {
+    // In development è normale non averlo; in produzione è un guasto.
+    rateLimitIssue = 'missing environment variables';
+  }
+  if (rateLimitIssue) {
+    console.error('Rate limit check failed (fail-open):', rateLimitIssue);
   }
 
   // ─── LAYER 3: Parse & Validate con Zod ───
@@ -139,13 +164,21 @@ export async function POST(request: Request) {
       <p><strong>Security:</strong> Turnstile ✓ · Honeypot ✓ · Rate limit ✓ · Zod ✓ · CSRF ✓</p>
     `;
 
-    const ownerEmailPromise = resend.emails.send({
+    const ownerMessage = {
       from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
       to: ['info@alexcinisiphotography.com'],
       replyTo: data.email,
       subject: `New Wedding Enquiry — ${data.name} & ${data.partnerName || 'Partner'} · ${data.location || 'Unknown Location'}`,
       html: adminEmailContent,
-    });
+    };
+
+    // Parte per prima, e da sola. Resend restituisce l'errore invece di sollevarlo:
+    // se non lo si legge, il modulo dice "inviata" per una richiesta persa.
+    const ownerEmail = await resend.emails.send(ownerMessage);
+    if (ownerEmail.error) {
+      console.error('[contact] Owner email not sent:', errorType(ownerEmail.error));
+      return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
+    }
 
     // 2. Auto-reply to Client
     const clientAutoReplyContent = `
@@ -161,15 +194,32 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    const clientEmailPromise = resend.emails.send({
+    const clientEmailPromise = sendSecondaryEmail(resend, 'Auto-reply', {
       from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
       to: [data.email],
       subject: 'Thank you for your enquiry — Alex Cinisi Photography',
       html: clientAutoReplyContent,
     });
 
-    // Execute both in parallel
-    await Promise.all([ownerEmailPromise, clientEmailPromise]);
+    // 3. SITE ALERT to Owner: il controllo degli abusi non ha risposto.
+    // Qui la richiesta ha già superato tutti i controlli. Nessun dato della coppia.
+    const siteAlertPromise =
+      rateLimitIssue && process.env.NODE_ENV === 'production'
+        ? sendSecondaryEmail(resend, 'SITE ALERT', {
+            from: ownerMessage.from,
+            to: ownerMessage.to,
+            subject: 'SITE ALERT — the abuse check is not answering',
+            html: `
+              <h2>The abuse check is not answering</h2>
+              <p>The contact form still works. A message was accepted without checking how many times the same network has written.</p>
+              <p><strong>Reason:</strong> ${rateLimitIssue}</p>
+              <p><strong>When:</strong> ${timestamp}</p>
+              <p><strong>What to check:</strong> in Upstash, that the database still exists and is active; in Vercel, that UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set for Production.</p>
+            `,
+          })
+        : null;
+
+    await Promise.all([clientEmailPromise, siteAlertPromise]);
 
     // ─── META CAPI: server-side Lead event (GDPR-gated) ───
     // Invia evento a Meta SOLO SE l'utente ha accettato cookie Marketing.
@@ -196,7 +246,7 @@ export async function POST(request: Request) {
         fbc,
       }).catch((error) => {
         // Fire-and-forget: log l'errore ma non bloccare la risposta
-        console.error('[Meta CAPI] Lead event failed (non-blocking):', error);
+        console.error('[Meta CAPI] Lead event failed (non-blocking):', errorType(error));
       });
     } else if (!fbp) {
       console.log('[Meta CAPI] Skipped: user did not consent to Marketing cookies');
@@ -206,7 +256,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Email sending failed:', error);
+    console.error('Email sending failed:', errorType(error));
     return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
   }
 }

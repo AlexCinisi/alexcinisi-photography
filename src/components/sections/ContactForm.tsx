@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, FormEvent, useRef, useEffect } from 'react';
-import Turnstile from 'react-turnstile';
+import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 import Image from 'next/image';
@@ -73,6 +73,7 @@ export default function ContactForm({
     // Security: honeypot (anti-spam) + Turnstile token (anti-bot)
     const [honeypot, setHoneypot] = useState('');
     const [turnstileToken, setTurnstileToken] = useState('');
+    const turnstileWidget = useRef<BoundTurnstileObject | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
     const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -248,8 +249,12 @@ export default function ContactForm({
             });
         } catch (error) {
             console.error(error);
+            // Il codice Turnstile vale una volta sola: dopo un errore se ne chiede uno
+            // nuovo, altrimenti il secondo tentativo verrebbe respinto. I campi restano.
+            setTurnstileToken('');
+            turnstileWidget.current?.reset();
             setStatus('error');
-            setErrorMessage('Something went wrong. Please try again later or email me directly at info@alexcinisiphotography.com');
+            setErrorMessage('Something went wrong. Please try again, or email me directly at info@alexcinisiphotography.com');
         }
     };
 
@@ -451,7 +456,10 @@ export default function ContactForm({
             <div style={{ gridColumn: '1 / -1', marginTop: '8px' }}>
                 <Turnstile
                     sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
-                    onVerify={(token) => setTurnstileToken(token)}
+                    onVerify={(token, widget) => {
+                        turnstileWidget.current = widget;
+                        setTurnstileToken(token);
+                    }}
                     onExpire={() => setTurnstileToken('')}
                     theme="light"
                     size="flexible"
