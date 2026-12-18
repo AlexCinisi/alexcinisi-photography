@@ -4,6 +4,7 @@ import { contactSchema } from '@/lib/contact-schema';
 import { ratelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
+import { escapeHtml } from '@/lib/escape-html';
 import { sendMetaLeadEvent, extractMetaCookies } from '@/lib/meta-capi';
 
 const resend = process.env.RESEND_API_KEY
@@ -136,30 +137,30 @@ export async function POST(request: Request) {
     // 1. Notification email to Owner
     const adminEmailContent = `
       <h2>New Wedding Enquiry</h2>
-      ${data.serviceType ? `<p><strong>Service Type:</strong> ${data.serviceType}</p>` : ''}
-      <p><strong>Name:</strong> ${data.name}</p>
-      <p><strong>Partner's Name:</strong> ${data.partnerName || 'Not provided'}</p>
-      <p><strong>Email:</strong> ${data.email}</p>
-      <p><strong>Phone:</strong> ${data.phone || 'Not provided'}</p>
-      <p><strong>Wedding Date:</strong> ${data.weddingDate || 'Not provided'}</p>
-      <p><strong>Location/Venue:</strong> ${data.location || 'Not provided'}</p>
-      <p><strong>Instagram:</strong> ${data.instagram || 'Not provided'}</p>
-      <p><strong>Partner's Instagram:</strong> ${data.partnerInstagram || 'Not provided'}</p>
-      <p><strong>Planner:</strong> ${data.planner || 'Not provided'}</p>
-      <p><strong>Interests:</strong> ${Array.isArray(data.interests) ? data.interests.join(', ') : 'None selected'}</p>
+      ${data.serviceType ? `<p><strong>Service Type:</strong> ${escapeHtml(data.serviceType)}</p>` : ''}
+      <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+      <p><strong>Partner's Name:</strong> ${escapeHtml(data.partnerName || 'Not provided')}</p>
+      <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(data.phone || 'Not provided')}</p>
+      <p><strong>Wedding Date:</strong> ${escapeHtml(data.weddingDate || 'Not provided')}</p>
+      <p><strong>Location/Venue:</strong> ${escapeHtml(data.location || 'Not provided')}</p>
+      <p><strong>Instagram:</strong> ${escapeHtml(data.instagram || 'Not provided')}</p>
+      <p><strong>Partner's Instagram:</strong> ${escapeHtml(data.partnerInstagram || 'Not provided')}</p>
+      <p><strong>Planner:</strong> ${escapeHtml(data.planner || 'Not provided')}</p>
+      <p><strong>Interests:</strong> ${escapeHtml(Array.isArray(data.interests) ? data.interests.join(', ') : 'None selected')}</p>
       <br/>
       <h3>Vision / Story:</h3>
-      <p style="white-space: pre-wrap;">${data.vision || 'No details provided.'}</p>
+      <p style="white-space: pre-wrap;">${escapeHtml(data.vision || 'No details provided.')}</p>
       <br/>
       <p>────────────────────────</p>
       <p><strong>TRACKING DATA</strong></p>
       <p>────────────────────────</p>
-      <p><strong>Client location:</strong> ${city}, ${region}, ${country}</p>
-      <p><strong>Submitted from:</strong> ${data.pageUrl || 'unknown'}</p>
-      <p><strong>Came from:</strong> ${data.referrer || 'unknown'}</p>
-      <p><strong>Device:</strong> ${deviceType} — ${browserName}</p>
-      <p><strong>Browser language:</strong> ${data.browserLang || 'unknown'}</p>
-      <p><strong>Time on page before submitting:</strong> ${data.timeOnPage || 0} seconds</p>
+      <p><strong>Client location:</strong> ${escapeHtml(`${city}, ${region}, ${country}`)}</p>
+      <p><strong>Submitted from:</strong> ${escapeHtml(data.pageUrl || 'unknown')}</p>
+      <p><strong>Came from:</strong> ${escapeHtml(data.referrer || 'unknown')}</p>
+      <p><strong>Device:</strong> ${escapeHtml(`${deviceType} — ${browserName}`)}</p>
+      <p><strong>Browser language:</strong> ${escapeHtml(data.browserLang || 'unknown')}</p>
+      <p><strong>Time on page before submitting:</strong> ${Number(data.timeOnPage) || 0} seconds</p>
       <p><strong>Submitted at:</strong> ${timestamp}</p>
       <p><strong>Security:</strong> Turnstile ✓ · Honeypot ✓ · Rate limit ✓ · Zod ✓ · CSRF ✓</p>
     `;
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
     const clientAutoReplyContent = `
       <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto;">
         <h1 style="font-size: 24px; font-weight: normal; margin-bottom: 20px;">Thank you for your enquiry</h1>
-        <p>Dear ${data.name} & ${data.partnerName || 'Partner'},</p>
+        <p>Dear ${escapeHtml(data.name)} & ${escapeHtml(data.partnerName || 'Partner')},</p>
         <p>Thank you so much for reaching out! I have received your enquiry and am truly honored that you are considering me to capture your special memories.</p>
         <p>I review every message personally and will get back to you within <strong>24 hours</strong>.</p>
         <p>In the meantime, feel free to browse my latest stories on <a href="https://www.instagram.com/alexcinisi" style="color: #000; text-decoration: underline;">Instagram</a>.</p>

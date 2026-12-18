@@ -4,6 +4,7 @@ import { subscribeSchema } from '@/lib/subscribe-schema';
 import { subscribeRatelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
+import { escapeHtml } from '@/lib/escape-html';
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -25,9 +26,9 @@ async function sendLeadRecoveryEmail(name: string, email: string, reason: string
       html: `
         <h2>A guide signup could not be saved to MailerLite</h2>
         <p>Add this subscriber manually and send them the guide.</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Reason:</strong> ${reason}</p>
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Reason:</strong> ${escapeHtml(reason)}</p>
       `,
     });
   } catch (error) {
