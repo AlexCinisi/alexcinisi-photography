@@ -10,8 +10,15 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Journal — Wedding Stories & Editorials',
-  description: 'Explore destination wedding stories from Sicily — Villa Igiea, Taormina, Scopello, Noto. Editorial and film photography by Alex Cinisi.',
+  description: 'Real weddings and proposals photographed in Sicily — Villa Igiea, Villa Alliata Cardillo, Sea Club Terrasini and more. Editorial photography by Alex Cinisi.',
   alternates: { canonical: '/journal' },
+  openGraph: {
+    title: 'Journal — Wedding Stories & Editorials',
+    description: 'Real weddings and proposals photographed in Sicily, told start to finish.',
+    url: 'https://alexcinisiphotography.com/journal',
+    type: 'website',
+    images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
+  },
 };
 
 export default async function JournalPage() {

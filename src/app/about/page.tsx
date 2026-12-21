@@ -13,7 +13,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'About Alex Cinisi — Wedding Photographer in Sicily | Film & Digital',
+  title: 'About Alex Cinisi — Wedding Photographer in Sicily',
   description:
     "Meet Alex Cinisi, a Sicilian wedding photographer blending editorial photography and analog film. Published in Vogue Italia, Le Point, Marie Claire, L'Officiel, and La Cucina Italiana. Available for destination weddings worldwide.",
   alternates: {
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       "Sicilian wedding photographer with editorial credits in Vogue Italia, Le Point, Marie Claire, L'Officiel. Film & digital, 15 weddings per year.",
     url: 'https://alexcinisiphotography.com/about',
     type: 'profile',
+    images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
   },
 };
 

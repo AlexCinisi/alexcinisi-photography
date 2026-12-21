@@ -45,6 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: 'https://alexcinisiphotography.com/contact',
       type: 'website',
+      images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
     },
   };
 }

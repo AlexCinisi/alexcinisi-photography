@@ -51,8 +51,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    keywords:
-      'wedding photographer sicily, destination wedding photographer italy, luxury wedding photography palermo, film wedding photographer sicily, editorial wedding photographer, wedding photographer taormina, matrimonio sicilia fotografo',
     alternates: {
       canonical: SITE_URL,
     },

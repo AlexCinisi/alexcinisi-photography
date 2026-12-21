@@ -42,8 +42,6 @@ export async function generateMetadata(): Promise<Metadata> {
         },
         description:
             "Luxury destination wedding photographer based in Sicily. Editorial film & digital photography for refined couples worldwide.",
-        keywords:
-            "wedding photographer Sicily, luxury wedding photographer Italy, destination wedding photographer Sicily, wedding photographer Palermo, wedding photographer Taormina, editorial wedding photography Italy, Sicily wedding photographer",
         icons: {
             icon: data?.favicon?.asset?.url
                 ? [
@@ -58,7 +56,6 @@ export async function generateMetadata(): Promise<Metadata> {
             description:
                 "Timeless editorial wedding photography for destination weddings in Sicily & Italy. For couples who believe their love story deserves artistry.",
             type: "website",
-            url: "https://alexcinisiphotography.com/",
             images: [
                 {
                     url: "https://alexcinisiphotography.com/og-default.jpg",

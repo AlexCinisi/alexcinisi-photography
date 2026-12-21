@@ -11,9 +11,16 @@ import FinalCTA from '@/components/sections/FinalCTA';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Wedding Venues in Sicily — Destination Wedding Photography',
-  description: 'Discover Sicily\'s most stunning wedding venues — Villa Igiea, Taormina, Scopello, Noto. Editorial photography for refined destination weddings.',
+  title: 'Wedding Venues in Sicily & Puglia — Venue Guides',
+  description: 'Venue guides for weddings in Sicily and Puglia — Villa Igiea, Tonnara di Scopello, Castello di Trabia, Villa Mon Repos and Castello Monaci.',
   alternates: { canonical: '/locations' },
+  openGraph: {
+    title: 'Wedding Venues in Sicily & Puglia',
+    description: 'Light, timings and photo spots, venue by venue.',
+    url: 'https://alexcinisiphotography.com/locations',
+    type: 'website',
+    images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
+  },
 };
 
 export default async function LocationsHubPage() {
