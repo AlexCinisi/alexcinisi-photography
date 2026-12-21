@@ -431,7 +431,7 @@ export default async function AboutPage() {
       {/* ═══════════════════════════════════════════
           SEZIONE 4 — Testimonial (grey-bg)
           ═══════════════════════════════════════════ */}
-      <section className="s-grey pad">
+      <section className="s-pearl pad">
         <div className="max" style={{ textAlign: 'center', marginBottom: 52 }}>
           <RevealOnScroll>
             <p className="f-label" style={{ justifyContent: 'center' }}>
@@ -545,7 +545,7 @@ export default async function AboutPage() {
       {/* ═══════════════════════════════════════════
           SEZIONE 6 — FAQ (pearl)
           ═══════════════════════════════════════════ */}
-      <section className="s-grey pad">
+      <section className="s-pearl pad">
         <FAQ label="Common Questions" items={faqItems} />
       </section>
 

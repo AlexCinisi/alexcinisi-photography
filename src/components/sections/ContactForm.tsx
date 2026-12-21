@@ -272,7 +272,7 @@ export default function ContactForm({
     );
 
     const successMessage = (
-        <div className="success-message" style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0' }}>
+        <div style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0' }}>
             <h3 className="h2">Thank you.</h3>
             <p style={{ fontSize: '.87rem', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
                 Your message has been received. I&apos;ll respond personally within 24 hours.
@@ -405,7 +405,7 @@ export default function ContactForm({
             </div>
 
             <div className="priv-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', gridColumn: '1 / -1', marginTop: 12 }}>
-                <label className="custom-checkbox" style={{
+                <label style={{
                     position: 'relative',
                     display: 'inline-block',
                     width: '20px',
@@ -536,7 +536,7 @@ export default function ContactForm({
 
                         {/* Testimonial — opzionale, da prop */}
                         {sidebarTestimonial?.quote && (
-                            <blockquote className="contact-testimonial" style={{ marginTop: '32px' }}>
+                            <blockquote style={{ marginTop: '32px' }}>
                                 <p>&ldquo;{sidebarTestimonial.quote}&rdquo;</p>
                                 <cite>{sidebarTestimonial.author} · {sidebarTestimonial.country} · {sidebarTestimonial.location}</cite>
                             </blockquote>
@@ -544,7 +544,7 @@ export default function ContactForm({
                     </RevealOnScroll>
 
                     {/* Form DX */}
-                    <RevealOnScroll className="contact-right d2">
+                    <RevealOnScroll className="d2">
                         {status === 'success' ? successMessage : formContent}
                     </RevealOnScroll>
                 </div>

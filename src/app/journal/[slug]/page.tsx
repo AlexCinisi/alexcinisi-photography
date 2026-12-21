@@ -668,7 +668,7 @@ export default async function JournalPostPage({
           SECTION 7: RELATED STORIES (2 cards)
           ═══════════════════════════════════════════ */}
       {post.relatedStories?.length > 0 && (
-        <section className="s-grey pad">
+        <section className="pad">
           <div className="max">
             <RevealOnScroll
               className="sec-head"
