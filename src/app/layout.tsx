@@ -70,9 +70,6 @@ export async function generateMetadata(): Promise<Metadata> {
             description:
                 "Editorial destination wedding photography in Sicily. 30+ international weddings captured with timeless artistry.",
         },
-        alternates: {
-            canonical: "https://alexcinisiphotography.com/",
-        },
     };
 }
 
