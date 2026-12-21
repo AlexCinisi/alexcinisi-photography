@@ -31,7 +31,7 @@ export default function HeroLocation({
       <div className="hero-bg">
         {image ? (
           <Image
-            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(90).url()}
+            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(80).url()}
             alt={image.alt || `${titleL1} — luxury wedding venue photography`}
             fill
             sizes="100vw"
@@ -40,7 +40,7 @@ export default function HeroLocation({
               objectPosition: getHotspotPosition(image)
             }}
             priority={true}
-            quality={90}
+            quality={80}
           />
         ) : (
           <div className="iph" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 1 }}>

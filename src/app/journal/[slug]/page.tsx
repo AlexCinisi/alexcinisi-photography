@@ -477,7 +477,7 @@ export default async function JournalPostPage({
                 .crop('focalpoint')
                 .width(2400)
                 .auto('format')
-                .quality(90)
+                .quality(80)
                 .url()}
               alt={
                 post.heroImage?.alt ||
@@ -490,7 +490,7 @@ export default async function JournalPostPage({
                 objectPosition: getHotspotPosition(post.heroImage),
               }}
               priority={true}
-              quality={90}
+              quality={80}
             />
           ) : (
             <div

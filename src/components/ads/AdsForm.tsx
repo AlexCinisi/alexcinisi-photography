@@ -257,7 +257,7 @@ export default function AdsForm({
                 onChange={e => updateField('privacyConsent', e.target.checked)}
               />
               <label htmlFor="ads-privacy" style={{ margin: 0, textTransform: 'none', letterSpacing: 0, fontSize: '.72rem', color: 'var(--mid)' }}>
-                I agree to the{' '}
+                I have read the{' '}
                 <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
                   privacy policy
                 </a>.

@@ -24,9 +24,9 @@ export default function SvcHero({
       <div className="svc-hero-bg">
         {image?.asset && (
           <Image
-            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(90).url()}
+            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(80).url()}
             alt={image.alt || lines.join(' ') || ''}
-            fill priority quality={90} sizes="100vw"
+            fill priority quality={80} sizes="100vw"
             style={{ objectFit: 'cover', objectPosition: getHotspotPosition(image) }}
           />
         )}
