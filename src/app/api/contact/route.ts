@@ -115,7 +115,11 @@ export async function POST(request: Request) {
   // ─── Send Emails ───
   try {
     // Tracking data from headers
-    const city = request.headers.get('x-vercel-ip-city') || 'Unknown';
+    // Vercel manda la città codificata ("New%20York"); se non si decodifica resta com'è.
+    let city = request.headers.get('x-vercel-ip-city') || 'Unknown';
+    try {
+      city = decodeURIComponent(city);
+    } catch {}
     const country = request.headers.get('x-vercel-ip-country') || 'Unknown';
     const region = request.headers.get('x-vercel-ip-country-region') || '';
 
