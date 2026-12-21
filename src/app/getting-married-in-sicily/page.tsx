@@ -160,12 +160,23 @@ export default async function GettingMarriedInSicily() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://alexcinisiphotography.com' },
+            { '@type': 'ListItem', position: 2, name: data.title, item: CANONICAL },
+          ],
+        }) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
           '@type': 'Article',
           headline: data.metaTitle || data.title,
           description: data.metaDescription,
           image: data.heroImage?.asset?.url,
-          author: { '@type': 'Person', name: 'Alex Cinisi', url: 'https://alexcinisiphotography.com/about' },
-          publisher: { '@type': 'Organization', name: 'Alex Cinisi Photography' },
+          author: { '@type': 'Person', '@id': 'https://alexcinisiphotography.com/#alex', name: 'Alex Cinisi', url: 'https://alexcinisiphotography.com/about' },
+          publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
           mainEntityOfPage: CANONICAL,
         }) }}
       />

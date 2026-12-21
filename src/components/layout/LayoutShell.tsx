@@ -5,15 +5,17 @@ import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
 
-const localBusinessSchema = {
+const buildBusinessSchema = (logoUrl?: string) => ({
     "@context": "https://schema.org",
     "@id": "https://alexcinisiphotography.com/#business",
-    "@type": ["ProfessionalService", "Photographer"],
+    "@type": "ProfessionalService",
     name: "Alex Cinisi Photography",
     description:
         "Luxury editorial wedding photographer specialising in destination weddings across Sicily and Italy. Capturing timeless imagery for refined international couples.",
     url: "https://alexcinisiphotography.com",
-    image: "https://alexcinisiphotography.com/wp-content/uploads/alex-cinisi-photographer.webp",
+    image: "https://alexcinisiphotography.com/og-default.jpg",
+    logo: logoUrl || "https://cdn.sanity.io/files/th9rzv5a/production/c615aea6fdf3b112e5b493a517e56ad26ab9cc00.svg",
+    founder: { "@id": "https://alexcinisiphotography.com/#alex" },
     telephone: "+393271249998",
     email: "info@alexcinisiphotography.com",
     address: {
@@ -42,7 +44,6 @@ const localBusinessSchema = {
         "Luxury Wedding",
         "Film Photography",
     ],
-    award: ["Featured in Vogue", "ANFM Certified Photographer", "Wezoree Top Photographer"],
     sameAs: [
         "https://www.instagram.com/alexcinisi",
         "https://wezoree.com/it/vendors/profile/19253-alex-cinisi/",
@@ -66,20 +67,7 @@ const localBusinessSchema = {
             },
         ],
     },
-};
-
-const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-        {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://alexcinisiphotography.com/",
-        },
-    ],
-};
+});
 
 interface LayoutShellProps {
   children: React.ReactNode;
@@ -104,12 +92,7 @@ export default function LayoutShell({ children, logo, logoFooter }: LayoutShellP
           <script
               id="schema-local-business"
               type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-          />
-          <script
-              id="schema-breadcrumb"
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBusinessSchema(logo?.asset?.url)) }}
           />
           <Nav logo={logo} />
         </>

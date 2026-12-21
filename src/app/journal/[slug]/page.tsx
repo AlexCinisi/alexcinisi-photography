@@ -271,14 +271,11 @@ export default async function JournalPostPage({
     datePublished: post.date,
     author: {
       '@type': 'Person',
+      '@id': 'https://alexcinisiphotography.com/#alex',
       name: 'Alex Cinisi',
       url: 'https://alexcinisiphotography.com/about',
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Alex Cinisi Photography',
-      url: 'https://alexcinisiphotography.com',
-    },
+    publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
     mainEntityOfPage: `https://alexcinisiphotography.com/journal/${slug}`,
   };
 

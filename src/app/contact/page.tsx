@@ -68,19 +68,7 @@ export default async function ContactPage() {
     name: 'Contact Alex Cinisi Photography',
     description: 'Get in touch for luxury destination wedding photography in Sicily and worldwide.',
     url: 'https://alexcinisiphotography.com/contact',
-    mainEntity: {
-      '@type': 'ProfessionalService',
-      name: 'Alex Cinisi Photography',
-      email: DEFAULTS.email,
-      telephone: '',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Palermo',
-        addressRegion: 'Sicily',
-        addressCountry: 'IT',
-      },
-      areaServed: 'Worldwide',
-    },
+    mainEntity: { '@id': 'https://alexcinisiphotography.com/#business' },
   };
 
   const breadcrumbSchema = {

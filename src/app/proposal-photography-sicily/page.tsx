@@ -166,13 +166,24 @@ export default async function ProposalPhotographySicily() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'ProfessionalService',
-          name: `Alex Cinisi — ${data.title}`,
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://alexcinisiphotography.com' },
+            { '@type': 'ListItem', position: 2, name: data.title, item: CANONICAL },
+          ],
+        }) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: data.title,
           url: CANONICAL,
           image: data.heroImage?.asset?.url,
           description: data.metaDescription,
           areaServed: { '@type': 'Place', name: 'Sicily, Italy' },
-          provider: { '@type': 'Person', name: 'Alex Cinisi', url: 'https://alexcinisiphotography.com/about' },
+          provider: { '@id': 'https://alexcinisiphotography.com/#business' },
         }) }}
       />
       {data.faqs?.length > 0 && (

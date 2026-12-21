@@ -158,7 +158,7 @@ export default async function Home() {
                             '@type': 'Service',
                             name: 'Full Wedding Day Coverage',
                             description:
-                              'Complete wedding photography including getting ready, ceremony, reception, and last dance. Film & digital. 300-500 individually edited images.',
+                              'Full-day wedding coverage, from getting ready to the end of the party. Film & digital. 300–500 individually edited images.',
                           },
                         },
                       ],
@@ -172,15 +172,8 @@ export default async function Home() {
                     url: 'https://alexcinisiphotography.com',
                     description:
                       'Luxury destination wedding photographer in Sicily. Editorial film & digital photography.',
-                    publisher: {
-                      '@type': 'Organization',
-                      name: 'Alex Cinisi Photography',
-                      logo: {
-                        '@type': 'ImageObject',
-                        url: 'https://alexcinisiphotography.com/logo.svg',
-                      },
-                    },
-                    inLanguage: ['en', 'it'],
+                    publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
+                    inLanguage: 'en',
                   },
                 ]),
               }}

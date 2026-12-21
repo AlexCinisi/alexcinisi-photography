@@ -76,20 +76,19 @@ function buildSchemas(faqItems: { q: string; a: string }[]) {
     {
       '@context': 'https://schema.org',
       '@type': 'Person',
+      '@id': 'https://alexcinisiphotography.com/#alex',
       name: 'Alex Cinisi',
       jobTitle: 'Wedding Photographer',
       description:
-        "Sicilian wedding photographer specializing in editorial and analog film photography. Published in Vogue Italia, Le Point, Marie Claire, L'Officiel.",
+        "Sicilian wedding photographer specialising in editorial and analog film photography. Published in Vogue Italia, Le Point, Marie Claire, L'Officiel.",
       url: 'https://alexcinisiphotography.com/about',
       sameAs: [
         'https://www.instagram.com/alexcinisi/',
         'https://www.facebook.com/alexcinisiphotography/',
+        'https://anfm.it/fotografo/3902-alex-cinisi/',
+        'https://wezoree.com/it/vendors/profile/19253-alex-cinisi/',
       ],
-      worksFor: {
-        '@type': 'Organization',
-        name: 'Alex Cinisi Photography',
-        url: 'https://alexcinisiphotography.com',
-      },
+      worksFor: { '@id': 'https://alexcinisiphotography.com/#business' },
       knowsAbout: [
         'Wedding Photography',
         'Film Photography',
@@ -97,10 +96,6 @@ function buildSchemas(faqItems: { q: string; a: string }[]) {
         'Destination Weddings',
         'Sicily Weddings',
       ],
-      memberOf: {
-        '@type': 'Organization',
-        name: 'ANFM — Associazione Nazionale Fotografi Matrimonialisti',
-      },
       areaServed: [
         { '@type': 'Place', name: 'Sicily, Italy' },
         { '@type': 'Place', name: 'Worldwide' },
