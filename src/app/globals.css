@@ -1308,6 +1308,11 @@ nav.scrolled .nav-logo img {
   margin-bottom: 14px;
   max-width: 480px;
 }
+.about-credentials-copy p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .about-credentials-img {
   display: flex;
   align-items: center;

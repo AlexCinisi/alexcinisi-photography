@@ -491,6 +491,11 @@ export default async function AboutPage() {
               flies in the day before. You&rsquo;re getting someone who already
               knows where the light will be on your wedding day.
             </p>
+            <p>
+              Venue guides are in{' '}
+              <Link href="/locations">Locations</Link>; complete weddings, start to finish, are in the{' '}
+              <Link href="/journal">Journal</Link>.
+            </p>
           </RevealOnScroll>
           <RevealOnScroll delay="d3">
             <div className="press-line">
