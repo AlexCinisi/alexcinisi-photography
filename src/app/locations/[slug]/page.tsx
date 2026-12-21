@@ -219,8 +219,6 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             badge: item.badge || '',
             image: item.image
           }))}
-          ctaText={data.galleryCTAText || ''}
-          ctaLink={data.galleryCTALink || ''}
         />
       )}
 

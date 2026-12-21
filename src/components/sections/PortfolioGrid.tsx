@@ -39,8 +39,6 @@ interface PortfolioIntro {
 interface PortfolioGridProps {
     intro?: PortfolioIntro;
     items?: SanityPortfolioItem[] | null;
-    ctaText?: string;
-    ctaLink?: string;
 }
 
 function getAspectRatio(item: any): string {
@@ -120,8 +118,6 @@ function PortfolioItem({ item, index, onOpenLightbox }: { item: any, index: numb
 export default function PortfolioGrid({
     intro,
     items,
-    ctaText = 'Explore All Stories',
-    ctaLink = 'https://www.alexcinisiphotography.com/stories/',
 }: PortfolioGridProps) {
     const headerLabel = intro?.label || 'Selected Work';
     const headerTitle = intro?.title || <>Moments That Speak<br /><em>for Themselves</em></>;

@@ -1,10 +1,3 @@
-export const SITE_NAME = 'Alex Cinisi Photography';
-export const SITE_URL = 'https://alexcinisiphotography.com';
-export const SOCIALS = {
-    instagram: 'https://www.instagram.com/alexcinisi',
-};
-export const CONTACT_EMAIL = 'info@alexcinisiphotography.com';
-
 export const PORTFOLIO_HOME = [
   { coupleName: 'Marina & James', location: 'Villa Valguarnera · Bagheria', ratio: '3/4', gallery: 6 },
   { coupleName: 'Sophie & David', location: 'Taormina · Full Day', ratio: '4/5', gallery: 8 },

@@ -35,9 +35,6 @@ function getBadge(story: SanityStory): string {
 }
 
 export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
-    // Non mostrare la sezione se non ci sono stories da Sanity
-    if (!stories || stories.length === 0) return null;
-
     const introSectionRef = useRef<HTMLElement>(null);
     const hScrollSectionRef = useRef<HTMLDivElement>(null);
     const hScrollStickyRef = useRef<HTMLDivElement>(null);
@@ -205,6 +202,9 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
 
         return () => observer.disconnect();
     }, []);
+
+    // Non mostrare la sezione se non ci sono stories da Sanity
+    if (!stories || stories.length === 0) return null;
 
     return (
         <>

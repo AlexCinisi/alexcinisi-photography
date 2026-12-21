@@ -135,27 +135,6 @@ export const allJournalPostsQuery = `*[_type == "journalPost"] | order(date desc
   }
 }`
 
-// Total count for pagination
-export const journalPostsCountQuery = `count(*[_type == "journalPost"])`
-
-// Journal posts filtered by category
-export const journalPostsByCategoryQuery = `*[_type == "journalPost" && category == $category] | order(date desc) [$start...$end] {
-  _id,
-  title,
-  slug,
-  coupleName,
-  subtitle,
-  location,
-  country,
-  date,
-  category,
-  tags,
-  heroImage {
-    ...,
-    "alt": alt
-  }
-}`
-
 // Single journal post by slug
 export const journalPostBySlugQuery = `*[_type == "journalPost" && slug.current == $slug][0] {
   ...,

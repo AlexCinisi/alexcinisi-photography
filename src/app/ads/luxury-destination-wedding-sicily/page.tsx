@@ -168,7 +168,6 @@ export default async function LuxuryWeddingAdsPage() {
             coupleName: img.caption || '',
             location: '',
           }))}
-          ctaText=""
         />
       )}
 

@@ -53,42 +53,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // Journal posts da Sanity
-  let journalPages: MetadataRoute.Sitemap = []
-  try {
-    const posts = await client.fetch<{ slug: string; _updatedAt: string }[]>(
-      `*[_type == "journalPost" && defined(slug.current)] | order(date desc) {
-        "slug": slug.current,
-        _updatedAt
-      }`
-    )
-    journalPages = posts.map((post) => ({
-      url: `${baseUrl}/journal/${post.slug}`,
-      lastModified: new Date(post._updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    }))
-  } catch (e) {
-    console.error('Sitemap: failed to fetch journal posts', e)
+  const fetchJournalPages = async (): Promise<MetadataRoute.Sitemap> => {
+    try {
+      const posts = await client.fetch<{ slug: string; _updatedAt: string }[]>(
+        `*[_type == "journalPost" && defined(slug.current)] | order(date desc) {
+          "slug": slug.current,
+          _updatedAt
+        }`
+      )
+      return posts.map((post) => ({
+        url: `${baseUrl}/journal/${post.slug}`,
+        lastModified: new Date(post._updatedAt),
+        changeFrequency: 'monthly' as const,
+        priority: 0.8,
+      }))
+    } catch (e) {
+      console.error('Sitemap: failed to fetch journal posts', e)
+      return []
+    }
   }
 
   // Location pages da Sanity
-  let locationPages: MetadataRoute.Sitemap = []
-  try {
-    const locations = await client.fetch<{ slug: string; _updatedAt: string }[]>(
-      `*[_type == "locationPage" && defined(slug.current)] | order(priority asc) {
-        "slug": slug.current,
-        _updatedAt
-      }`
-    )
-    locationPages = locations.map((loc) => ({
-      url: `${baseUrl}/locations/${loc.slug}`,
-      lastModified: new Date(loc._updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    }))
-  } catch (e) {
-    console.error('Sitemap: failed to fetch location pages', e)
+  const fetchLocationPages = async (): Promise<MetadataRoute.Sitemap> => {
+    try {
+      const locations = await client.fetch<{ slug: string; _updatedAt: string }[]>(
+        `*[_type == "locationPage" && defined(slug.current)] | order(priority asc) {
+          "slug": slug.current,
+          _updatedAt
+        }`
+      )
+      return locations.map((loc) => ({
+        url: `${baseUrl}/locations/${loc.slug}`,
+        lastModified: new Date(loc._updatedAt),
+        changeFrequency: 'monthly' as const,
+        priority: 0.9,
+      }))
+    } catch (e) {
+      console.error('Sitemap: failed to fetch location pages', e)
+      return []
+    }
   }
+
+  // Insieme, ognuna col suo try: se una fallisce l'altra resta
+  const [journalPages, locationPages] = await Promise.all([fetchJournalPages(), fetchLocationPages()])
 
   return [...staticPages, ...journalPages, ...locationPages]
 }

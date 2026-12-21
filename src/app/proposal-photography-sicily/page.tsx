@@ -88,8 +88,6 @@ export default async function ProposalPhotographySicily() {
             coupleName: img.caption || '',
             location: '',
           }))}
-          ctaText=""
-          ctaLink="/contact"
         />
       )}
 

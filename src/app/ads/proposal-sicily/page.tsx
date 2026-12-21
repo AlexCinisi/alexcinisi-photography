@@ -181,7 +181,6 @@ export default async function ProposalAdsPage() {
             coupleName: img.caption || '',
             location: '',
           }))}
-          ctaText=""
         />
       )}
 
