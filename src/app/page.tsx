@@ -101,7 +101,7 @@ export default async function Home() {
     ]);
 
     return (
-        <>
+        <main>
             {/* Schema JSON-LD — Homepage */}
             <script
               type="application/ld+json"
@@ -217,6 +217,6 @@ export default async function Home() {
                 datePlaceholder={weddingDatePlaceholder(bookingBaseYear(settings?.availabilityRolloverMonth ?? undefined))}
             />
             <FinalCTA />
-        </>
+        </main>
     );
 }

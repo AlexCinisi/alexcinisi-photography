@@ -74,6 +74,7 @@ export default async function ProposalAdsPage() {
   return (
     <>
       <AdsHeader ctaText={data?.heroCtaText || "Plan Your Proposal"} logoUrl={logoUrl} dark />
+      <main>
 
       <AdsHero
         eyebrow={data?.heroEyebrow || "Proposal & Elopement Photography · Sicily"}
@@ -273,6 +274,7 @@ export default async function ProposalAdsPage() {
           })}}
         />
       )}
+      </main>
     </>
   )
 }

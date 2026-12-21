@@ -69,6 +69,7 @@ export default async function LuxuryWeddingAdsPage() {
   return (
     <>
       <AdsHeader ctaText={data?.heroCtaText || "Request Your Bespoke Proposal"} logoUrl={logoUrl} dark />
+      <main>
 
       <AdsHero
         eyebrow={data?.heroEyebrow || "Luxury Destination Wedding Photography · Sicily"}
@@ -256,6 +257,7 @@ export default async function LuxuryWeddingAdsPage() {
         quote={data?.closingQuote || "Every 'Yes' Deserves To Be Remembered."}
         ctaText={data?.heroCtaText || "Request Your Bespoke Proposal"}
       />
+      </main>
     </>
   )
 }

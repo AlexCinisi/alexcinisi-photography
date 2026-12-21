@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <>
+    <main>
       {/* Breadcrumb */}
       <div className="breadcrumb">
         <Link href="/">Home</Link>
@@ -160,6 +160,6 @@ export default function CookiePolicyPage() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   )
 }

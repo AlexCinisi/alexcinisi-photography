@@ -154,7 +154,7 @@ export default async function AboutPage() {
       : FALLBACK_FAQ;
 
   return (
-    <>
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -577,6 +577,6 @@ export default async function AboutPage() {
           SEZIONE 8 — Final CTA (ink)
           ═══════════════════════════════════════════ */}
       <FinalCTA />
-    </>
+    </main>
   );
 }

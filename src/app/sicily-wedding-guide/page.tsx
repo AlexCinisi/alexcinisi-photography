@@ -91,6 +91,7 @@ export default async function SicilyWeddingGuidePage() {
   return (
     <>
       <AdsHeader ctaText={heroCtaLabel} logoUrl={logoUrl} anchorId="guide-form" dark />
+      <main>
 
       {/* heroHeading accetta <em> per la parola in Bodoni corsivo: AdsHero rende
           il titolo come HTML. Il valore in Sanity oggi è testo puro. */}
@@ -224,6 +225,7 @@ export default async function SicilyWeddingGuidePage() {
           <Link href="/cookie-policy">Cookie Policy</Link>
         </div>
       </section>
+      </main>
     </>
   )
 }

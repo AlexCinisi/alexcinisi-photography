@@ -82,7 +82,7 @@ export default async function ContactPage() {
   };
 
   return (
-    <>
+    <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([contactSchema, breadcrumbSchema]) }} />
 
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
@@ -127,6 +127,6 @@ export default async function ContactPage() {
 
       {/* ═══ FINAL CTA ═══ */}
       <FinalCTA />
-    </>
+    </main>
   );
 }

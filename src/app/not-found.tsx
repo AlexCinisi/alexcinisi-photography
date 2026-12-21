@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <section className="s-white pad">
+    <main className="s-white pad">
       <div className="max" style={{ textAlign: 'center' }}>
         <div className="f-label" style={{ justifyContent: 'center' }}>Page not found</div>
         <h1 className="h2-lg">This Page Has<br /><em>Moved or Never Existed</em></h1>
@@ -17,6 +17,6 @@ export default function NotFound() {
           <Link href="/contact" className="btn-fill">Tell Me About Your Wedding</Link>
         </p>
       </div>
-    </section>
+    </main>
   );
 }

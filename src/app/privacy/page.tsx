@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <>
+    <main>
       {/* Breadcrumb */}
       <div className="breadcrumb">
         <Link href="/">Home</Link>
@@ -293,6 +293,6 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   )
 }
