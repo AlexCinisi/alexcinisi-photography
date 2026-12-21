@@ -4810,7 +4810,8 @@ a.journal-credit-name:hover {
 
 /* ── APPROACH (fondo INK) ── */
 .svc-approach { background: var(--ink); color: var(--off-white); }
-.svc-approach .svc-eyebrow { color: var(--accent); }
+.svc-approach .sec-title { color: var(--off-white); }
+.svc-approach .f-label { color: var(--accent); }
 .svc-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 56px; }
 .svc-pillar-n {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic;
