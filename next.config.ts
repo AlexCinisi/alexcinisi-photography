@@ -44,6 +44,11 @@ const nextConfig: NextConfig = {
               destination: '/journal/marta-roberto-wedding',
               permanent: true
             },
+            // Secondo giro di vecchi indirizzi WordPress, dallo storico di Search Console
+            { source: '/marta-roberto', destination: '/journal/marta-roberto-wedding', permanent: true },
+            { source: '/annamaria-fabrizio', destination: '/journal/annamaria-fabrizio-winter-wedding', permanent: true },
+            { source: '/gaetano-kim', destination: '/journal/gaetano-kim-wedding', permanent: true },
+            { source: '/giorgio-alessia', destination: '/journal/villa-alliata-cardillo-wedding', permanent: true },
             // WordPress locale prefixes → homepage
             { source: '/it', destination: '/', permanent: true },
             { source: '/it/:path*', destination: '/:path*', permanent: true },
@@ -59,6 +64,8 @@ const nextConfig: NextConfig = {
             // WordPress pages → new structure
             { source: '/stories-2', destination: '/journal', permanent: true },
             { source: '/stories', destination: '/journal', permanent: true },
+            { source: '/storie', destination: '/journal', permanent: true },
+            { source: '/locations/castello-monaci-wedding-photographer', destination: '/locations/castell-monaci-wedding-photographer', permanent: true },
             { source: '/blog', destination: '/journal', permanent: true },
             // Catch-all: any /stories/slug or /blog/slug → /journal/slug
             { source: '/stories/:slug', destination: '/journal/:slug', permanent: true },

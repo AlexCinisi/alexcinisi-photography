@@ -13,7 +13,7 @@ export default function AdsClosing({ quote, ctaText }: AdsClosingProps) {
       <AnchorCta anchorId="book" className="ads-closing-cta">{ctaText}</AnchorCta>
       <p className="ads-closing-copyright">{copyrightLine()}</p>
       <p style={{ marginTop: 12 }}>
-        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer"
+        <a href="/privacy" target="_blank" rel="noopener noreferrer"
            style={{ color: 'var(--mid)', fontSize: '.7rem', textDecoration: 'none', marginRight: 16 }}>
           Privacy Policy
         </a>

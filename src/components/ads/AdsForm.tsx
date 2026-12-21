@@ -258,7 +258,7 @@ export default function AdsForm({
               />
               <label htmlFor="ads-privacy" style={{ margin: 0, textTransform: 'none', letterSpacing: 0, fontSize: '.72rem', color: 'var(--mid)' }}>
                 I agree to the{' '}
-                <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
+                <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>
                   privacy policy
                 </a>.
               </label>
