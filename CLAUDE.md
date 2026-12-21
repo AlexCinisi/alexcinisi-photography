@@ -3,7 +3,7 @@
 Sito luxury wedding photography, pubblico USA/UK/AU. Custom CSS (NO Tailwind). Studio su /studio. Il contesto strategico vive nel vault Obsidian (`../vault/Home.md`).
 
 ## Regole non negoziabili
-1. Task atomici: un concern, `npm run build` verde, un commit. Git di Alex salvo delega esplicita.
+1. Task atomici: un concern, `npm run build` verde, un commit. I commit li fa Claude Code, il push solo Alex.
 2. Mai upgrade major automatici (next, sanity, @sanity/client, @next/third-parties): task dedicato.
 3. GTM (GTM-TF7NV8F) unico entry point tag terzi — nessun pacchetto npm analytics.
 4. Canonical footgun: root layout → homepage. Ogni nuova route indicizzabile dichiara canonical esplicito in generateMetadata().
