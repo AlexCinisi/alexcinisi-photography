@@ -3955,6 +3955,10 @@ a.journal-credit-name:hover {
 
 .legal-table {
   width: 100%;
+  max-width: 760px;
+  margin: 48px auto 0;
+  border: 1px solid var(--rule);
+  background: var(--white);
   border-collapse: collapse;
   font-size: 0.78rem;
   line-height: 1.65;
@@ -5001,7 +5005,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .decision-card p { font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; }
 
 /* ── LEGAL — paperwork by nationality ── */
-.legal-table { max-width: 760px; margin: 48px auto 0; border: 1px solid var(--rule); background: var(--white); }
+.guide-legal-grid { max-width: 760px; margin: 48px auto 0; border: 1px solid var(--rule); background: var(--white); line-height: 1.65; }
 .legal-row { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--rule); }
 .legal-row:last-child { border-bottom: none; }
 .legal-nat { padding: 24px 20px; border-right: 1px solid var(--rule); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }

@@ -10,7 +10,7 @@ export default function GuideLegal({ heading, rows, disclaimer }: GuideLegalProp
     <section className="s-white pad">
       <div className="max">
         <SectionHead as="h2" label="Paperwork" title={heading || 'What You Need, by Nationality'} center />
-        <RevealOnScroll className="legal-table">
+        <RevealOnScroll className="guide-legal-grid">
           {rows.map((row, i) => (
             <div key={i} className="legal-row">
               <div className="legal-nat">{row.nationality}</div>
