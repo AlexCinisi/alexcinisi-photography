@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+    poweredByHeader: false,
     images: {
         // Ridimensiona la pipeline di Sanity, non Vercel: vedi src/lib/sanity/image-loader.ts
         loader: 'custom',
