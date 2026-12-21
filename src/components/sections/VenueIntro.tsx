@@ -19,7 +19,7 @@ export default function VenueIntro({ label, title, description, galleryLinkText 
         <h2 className="h2-lg" style={{ marginBottom: '28px' }}>{title}</h2>
         {description}
         <div style={{ marginTop: '36px' }}>
-          <Link href="#gallery" className="btn-text">{galleryLinkText}</Link>
+          <Link href="#portfolio" className="btn-text">{galleryLinkText}</Link>
         </div>
       </RevealOnScroll>
 

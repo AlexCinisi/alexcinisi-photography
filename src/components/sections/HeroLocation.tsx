@@ -64,7 +64,7 @@ export default function HeroLocation({
         <p className="hero-sub" style={{ maxWidth: '460px' }}>{subtitle}</p>
         <div className="hero-actions">
           <Link href="#contact" className="btn-fill">Tell Me About Your Wedding</Link>
-          <Link href="#gallery" className="btn-text">View Gallery</Link>
+          <Link href="#portfolio" className="btn-text">View Gallery</Link>
         </div>
       </div>
     </section>
