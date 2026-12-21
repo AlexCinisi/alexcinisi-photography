@@ -116,9 +116,10 @@ export async function POST(request: Request) {
   try {
     // Tracking data from headers
     // Vercel manda la città codificata ("New%20York"); se non si decodifica resta com'è.
+    // Le virgole separano città, regione e paese: dentro il nome non devono restare.
     let city = request.headers.get('x-vercel-ip-city') || 'Unknown';
     try {
-      city = decodeURIComponent(city);
+      city = decodeURIComponent(city).replace(/\s*,\s*/g, ' ');
     } catch {}
     const country = request.headers.get('x-vercel-ip-country') || 'Unknown';
     const region = request.headers.get('x-vercel-ip-country-region') || '';
