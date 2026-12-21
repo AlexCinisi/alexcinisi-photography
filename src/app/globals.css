@@ -2355,11 +2355,12 @@ textarea {
   border-bottom-color: var(--ink);
 }
 
+/* Frase in minuscolo e in --ink: in maiuscoletto si confondeva con le etichette */
 .fg-error {
-  font-size: .58rem;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-  color: var(--charcoal);
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ink);
   margin-top: 8px;
 }
 
@@ -2424,7 +2425,8 @@ footer {
 
 .footer-links {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 14px 22px;
 }
 
 .footer-links a {

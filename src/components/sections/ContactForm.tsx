@@ -161,18 +161,27 @@ export default function ContactForm({
     const latestData = useRef(formData);
     useEffect(() => { latestData.current = formData; }, [formData]);
     const pressing = useRef(false);
+    const afterPress = useRef<(() => void)[]>([]);
 
     const handleBlur = (field: string) => {
         const show = () => setTimeout(() => {
             setFormErrors(prev => ({ ...prev, [field]: validateForm(latestData.current)[field] || '' }));
         });
-        if (pressing.current) window.addEventListener('pointerup', show, { once: true });
+        if (pressing.current) afterPress.current.push(show);
         else show();
     };
 
+    // Se il dito comincia a scorrere la pagina arriva pointercancel, mai pointerup
     const handlePointerDown = () => {
         pressing.current = true;
-        window.addEventListener('pointerup', () => { pressing.current = false; }, { once: true });
+        const end = () => {
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+            pressing.current = false;
+            afterPress.current.splice(0).forEach((show) => show());
+        };
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
     };
 
     const fieldId = (field: string) => `contact-form-${field}`;
