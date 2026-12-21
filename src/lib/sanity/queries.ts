@@ -183,7 +183,7 @@ export const journalPostBySlugQuery = `*[_type == "journalPost" && slug.current 
     city
   },
   "relatedStories": *[_type == "journalPost" && slug.current != $slug && (
-    locationRef._ref == ^.locationRef._ref ||
+    (defined(^.locationRef) && locationRef._ref == ^.locationRef._ref) ||
     category == ^.category
   )] | order(date desc) [0...3] {
     _id,
