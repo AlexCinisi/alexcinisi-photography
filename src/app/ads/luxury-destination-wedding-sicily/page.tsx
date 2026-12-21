@@ -89,7 +89,7 @@ export default async function LuxuryWeddingAdsPage() {
                 {badge.image?.asset && (
                    <Image src={urlFor(badge.image).height(40).auto('format').url()} alt={badge.name} width={120} height={40} style={{ objectFit: 'contain' }} />
                 )}
-                {!badge.image?.asset && <span style={{ fontSize: '0.9rem', fontWeight: 500, letterSpacing: '1px', textTransform: 'uppercase' }}>{badge.name}</span>}
+                {!badge.image?.asset && <span style={{ fontSize: '0.9rem', fontWeight: 400, letterSpacing: '1px', textTransform: 'uppercase' }}>{badge.name}</span>}
               </div>
             ))}
           </div>

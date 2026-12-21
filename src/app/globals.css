@@ -85,9 +85,9 @@ h1 {
   color: var(--ink);
 }
 
-/* Peso 400 e non 300: Bodoni Moda è caricato solo al 400 (layout.tsx). Il
-   gruppo `.h2 em, .h2-lg em, h2 em` qui sotto dichiara 300 e non risolve a
-   una faccia reale — è un debito noto, non un modello da ripetere. */
+/* Peso 400 dichiarato, mai ereditato: Bodoni Moda è caricato solo al 400
+   (layout.tsx) e il body è a 300. Vale per ogni regola che usa Bodoni. Lo
+   stesso per Jost: esistono 200, 300 e 400, un 500 non è una faccia reale. */
 h1 em {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
@@ -118,7 +118,7 @@ h2 {
 h2 em {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 /* — SectionHead · scala guidata dai token (T-2) — */
@@ -466,7 +466,7 @@ nav.scrolled .nav-logo img {
 .hero h1 .l2 {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(2.8rem, 5.4vw, 5rem);
   letter-spacing: -.01em;
   line-height: 1.04;
@@ -2706,7 +2706,7 @@ footer {
 .journal-hero-title {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(3rem, 6vw, 5.4rem);
   /* Esplicita: la regola base `h1` porta -.025em, e una didone a corpo display
      con tracking negativo si chiude. Il nome della coppia resta com'era. */
@@ -2720,7 +2720,7 @@ footer {
 .journal-hero-subtitle {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(1rem, 1.8vw, 1.3rem);
   color: rgba(250, 250, 248, 0.75);
   margin-bottom: 20px;
@@ -2862,6 +2862,7 @@ footer {
 .journal-card-info p {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
+  font-weight: 400;
   font-size: .85rem;
   color: var(--mid);
 }
@@ -2909,7 +2910,7 @@ footer {
 .journal-pullquote {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(1.8rem, 3.5vw, 3rem);
   line-height: 1.25;
   color: var(--mid);
@@ -2990,6 +2991,7 @@ a.journal-credit-name:hover {
 .journal-related-location {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
+  font-weight: 400;
   font-size: .85rem;
   color: var(--mid);
 }
@@ -3067,6 +3069,7 @@ a.journal-credit-name:hover {
 .location-hub-info p {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
+  font-weight: 400;
   font-size: .9rem;
   color: var(--mid);
 }
@@ -4122,7 +4125,7 @@ a.journal-credit-name:hover {
 }
 .ads-trust-item:last-child { border-right: none; }
 .ads-trust-number {
-  font-weight: 500; font-size: 1.4rem;
+  font-weight: 400; font-size: 1.4rem;
   color: var(--ink); line-height: 1.2;
 }
 .ads-trust-label {
@@ -4162,6 +4165,7 @@ a.journal-credit-name:hover {
 }
 .ads-h2 em {
   font-style: italic;
+  font-weight: 400;
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
 }
 .ads-section-dark .ads-h2 { color: var(--white); }
@@ -4242,7 +4246,7 @@ a.journal-credit-name:hover {
 
 /* --- Ads Investment --- */
 .ads-investment-price {
-  font-weight: 500; font-size: 3rem;
+  font-weight: 400; font-size: 3rem;
   color: var(--ink); text-align: center; margin-bottom: 8px;
 }
 .ads-investment-range {
@@ -4262,6 +4266,7 @@ a.journal-credit-name:hover {
   color: var(--ink); padding: 8px 0;
   padding-left: 28px; position: relative;
 }
+/* 500 voluto: Jost non ha il segno ✓, lo disegna il font di sistema. */
 .ads-investment-list li::before {
   content: '✓'; position: absolute; left: 0;
   color: var(--accent); font-weight: 500;
@@ -4319,7 +4324,7 @@ a.journal-credit-name:hover {
   font-style: italic;
 }
 .ads-package-price {
-  font-weight: 500;
+  font-weight: 400;
   font-size: 2.4rem;
   color: var(--ink);
   margin-bottom: 20px;
@@ -4805,6 +4810,7 @@ a.journal-credit-name:hover {
 .svc-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 56px; }
 .svc-pillar-n {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic;
+  font-weight: 400;
   font-size: 1.6rem; color: var(--accent); margin-bottom: 16px;
 }
 .svc-pillar h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; color: #fff; }
@@ -4827,7 +4833,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 /* ── PROCESS ── */
 .svc-process { background: var(--off-white); }
 .svc-proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 38px; margin-top: 56px; }
-.svc-proc-n { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-size: 2.4rem; color: var(--rule); line-height: 1; }
+.svc-proc-n { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.4rem; color: var(--rule); line-height: 1; }
 .svc-proc-step h3 { font-size: 1.1rem; font-weight: 500; margin: 16px 0 11px; }
 .svc-proc-step p { font-size: 0.93rem; color: var(--charcoal); line-height: 1.7; }
 
@@ -4836,7 +4842,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 56px auto 0; max-width: 880px; }
 .svc-inv-card { background: var(--off-white); border: 1px solid var(--rule); padding: 48px 42px; text-align: center; }
 .svc-inv-card h3 { font-size: 1.15rem; font-weight: 500; margin-bottom: 8px; }
-.svc-inv-price { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-size: 2.6rem; color: var(--ink); margin: 6px 0 26px; }
+.svc-inv-price { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.6rem; color: var(--ink); margin: 6px 0 26px; }
 .svc-inv-card ul { list-style: none; text-align: left; display: inline-block; padding: 0; }
 .svc-inv-card li { font-size: 0.92rem; color: var(--charcoal); padding: 7px 0 7px 22px; position: relative; }
 .svc-inv-card li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
@@ -4845,13 +4851,13 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 /* ── TESTIMONIALS ── */
 .svc-testi { background: var(--pearl); text-align: center; }
 .svc-testi blockquote { max-width: 60ch; margin: 0 auto; }
-.svc-testi q { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.5; color: var(--ink); display: block; }
+.svc-testi q { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.5; color: var(--ink); display: block; }
 .svc-testi cite { display: block; margin-top: 28px; font-style: normal; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk, #8C7D65); }
 
 /* ── SEO CONTENT ── */
 .svc-seo { background: var(--white); }
 .svc-seo .svc-body h2 { font-family: var(--font-redhat), 'Red Hat Display', sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -0.02em; margin: 44px 0 18px; }
-.svc-seo .svc-body h2 em { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; }
+.svc-seo .svc-body h2 em { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
 .svc-seo .svc-body h3 { font-size: 1.15rem; font-weight: 500; margin: 32px 0 13px; }
 .svc-seo .svc-body p { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
 .svc-seo .svc-body a { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
@@ -4865,7 +4871,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-rel-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--pearl); }
 .svc-rel-img img { transition: opacity 0.3s ease; }
 .svc-rel-card:hover .svc-rel-img img { opacity: 0.85; }
-.svc-rel-title { font-size: 1.12rem; font-weight: 500; margin-top: 17px; }
+.svc-rel-title { font-size: 1.12rem; font-weight: 400; margin-top: 17px; }
 .svc-rel-loc { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--mid); margin-top: 5px; text-transform: uppercase; }
 
 /* ── FINAL CTA (ink) ── */
@@ -4990,7 +4996,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .guide-decision-intro { max-width: 56ch; margin: 18px auto 0; color: var(--mid); font-size: 1rem; line-height: 1.7; text-align: center; }
 .decision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 48px; }
 .decision-card { background: var(--white); padding: 40px 36px; }
-.decision-letter { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 18px; }
+.decision-letter { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 18px; }
 .decision-card h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px; }
 .decision-card p { font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; }
 
@@ -5006,7 +5012,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .light-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
 .light-img { background: var(--pearl); }
 .light-text p { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
-.light-pullquote { border-left: 2px solid var(--accent); padding-left: 24px; margin: 28px 0 0; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
+.light-pullquote { border-left: 2px solid var(--accent); padding-left: 24px; margin: 28px 0 0; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
 
 /* ── REGIONS ── */
 .guide-regions-intro { max-width: 56ch; margin: 18px auto 0; color: var(--mid); font-size: 1rem; line-height: 1.7; text-align: center; }
