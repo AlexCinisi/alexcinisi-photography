@@ -2261,6 +2261,7 @@ textarea {
 }
 
 .check-lbl {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2280,8 +2281,19 @@ textarea {
   background: var(--off-white);
 }
 
+/* Nascosto alla vista, non alla tastiera: con display none non prende il fuoco */
 .check-lbl input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+
+/* Fuoco da tastiera: il segnale è il peso del bordo, senza spostare niente */
+.check-lbl:has(input:focus-visible) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .priv-row {
@@ -2304,6 +2316,12 @@ textarea {
   padding: 0;
   cursor: pointer;
   accent-color: var(--ink);
+}
+
+/* La casella spuntata è già piena: il bordo del fuoco le sta intorno */
+.priv-row input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .priv-row a {

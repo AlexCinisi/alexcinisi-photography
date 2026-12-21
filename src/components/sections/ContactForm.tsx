@@ -135,24 +135,53 @@ export default function ContactForm({
         }
     };
 
-    const validateForm = () => {
+    const validateForm = (data = formData) => {
         const errors: Record<string, string> = {};
 
-        if (!formData.name.trim()) errors.name = "This field is required";
-        if (!formData.partnerName.trim()) errors.partnerName = "This field is required";
-        if (!formData.email.trim()) errors.email = "This field is required";
-        else if (!/\S+@\S+\.\S+/.test(formData.email)) errors.email = "Please enter a valid email";
+        if (!data.name.trim()) errors.name = "This field is required";
+        if (!data.partnerName.trim()) errors.partnerName = "This field is required";
+        if (!data.email.trim()) errors.email = "This field is required";
+        else if (!/\S+@\S+\.\S+/.test(data.email)) errors.email = "Please enter a valid email";
 
-        if (!formData.weddingDate.trim()) errors.weddingDate = "This field is required";
+        if (!data.weddingDate.trim()) errors.weddingDate = "This field is required";
 
-        if (!venueHidden && !formData.location.trim()) errors.location = "This field is required";
+        if (!venueHidden && !data.location.trim()) errors.location = "This field is required";
 
-        if (!formData.vision.trim()) errors.vision = "This field is required";
+        if (!data.vision.trim()) errors.vision = "This field is required";
 
-        if (!formData.privacyConsent) errors.privacyConsent = "You must accept the Privacy Policy to continue";
+        if (!data.privacyConsent) errors.privacyConsent = "You must accept the Privacy Policy to continue";
 
         return errors;
     };
+
+    // Errore quando si lascia il campo, come in GuideForm. Se lo si lascia con un
+    // clic, l'errore aspetta che il clic finisca: comparendo prima sposterebbe in
+    // basso ciò che sta sotto, e il clic mancherebbe il bersaglio. Col mouse si
+    // aspetta il pointerup; col dito è già passato, e basta setTimeout.
+    const latestData = useRef(formData);
+    useEffect(() => { latestData.current = formData; }, [formData]);
+    const pressing = useRef(false);
+
+    const handleBlur = (field: string) => {
+        const show = () => setTimeout(() => {
+            setFormErrors(prev => ({ ...prev, [field]: validateForm(latestData.current)[field] || '' }));
+        });
+        if (pressing.current) window.addEventListener('pointerup', show, { once: true });
+        else show();
+    };
+
+    const handlePointerDown = () => {
+        pressing.current = true;
+        window.addEventListener('pointerup', () => { pressing.current = false; }, { once: true });
+    };
+
+    const fieldId = (field: string) => `contact-form-${field}`;
+    const fieldClass = (field: string) => (formErrors[field] ? 'fg fg--error' : 'fg');
+    const errorProps = (field: string) => ({
+        onBlur: () => handleBlur(field),
+        'aria-invalid': formErrors[field] ? true : undefined,
+        'aria-describedby': formErrors[field] ? `${fieldId(field)}-error` : undefined,
+    });
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
@@ -165,10 +194,11 @@ export default function ContactForm({
             setErrorMessage("Please complete all required fields before submitting");
             setStatus('error'); // Show general error message at top
 
-            // Scroll to the first error
-            const firstErrorField = Object.keys(errors)[0];
-            const element = formRef.current?.querySelector(`[name="${firstErrorField}"]`);
+            // Il primo errore nell'ordine della pagina: prima il fuoco, poi lo scorrimento
+            const element = Array.from(formRef.current?.querySelectorAll<HTMLElement>('[name]') ?? [])
+                .find((el) => errors[el.getAttribute('name') || '']);
             if (element) {
+                element.focus({ preventScroll: true });
                 element.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
             return;
@@ -258,17 +288,17 @@ export default function ContactForm({
         }
     };
 
-    // Helper to render label with asterisk
-    const Label = ({ text, required = false }: { text: string, required?: boolean }) => (
-        <label>
+    // Funzioni e non componenti: un componente definito qui dentro rinascerebbe a
+    // ogni render, e un'etichetta sostituita a metà clic non attiva il suo campo.
+    const label = (field: string, text: string, required = false) => (
+        <label htmlFor={fieldId(field)}>
             {text}
-            {required && <span style={{ color: 'red', marginLeft: '4px' }}>*</span>}
+            {required && <span style={{ marginLeft: '4px' }}>*</span>}
         </label>
     );
 
-    // Helper to render error message
-    const ErrorMsg = ({ field }: { field: string }) => (
-        formErrors[field] ? <div style={{ color: 'red', fontSize: '0.8rem', marginTop: '4px' }}>{formErrors[field]}</div> : null
+    const errorMsg = (field: string) => (
+        formErrors[field] ? <p className="fg-error" id={`${fieldId(field)}-error`}>{formErrors[field]}</p> : null
     );
 
     const successMessage = (
@@ -284,41 +314,41 @@ export default function ContactForm({
     );
 
     const formContent = (
-        <form onSubmit={handleSubmit} ref={formRef}>
+        <form onSubmit={handleSubmit} onPointerDown={handlePointerDown} ref={formRef}>
             {/* ── ABOUT YOU ── */}
             {showGroupLabels && <div className="form-group-label">About you</div>}
 
-            <div className="fg">
-                <Label text="First Name" required />
-                <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleInputChange} />
-                <ErrorMsg field="name" />
+            <div className={fieldClass('name')}>
+                {label('name', 'First Name', true)}
+                <input type="text" id={fieldId('name')} name="name" placeholder="Your Name" value={formData.name} onChange={handleInputChange} {...errorProps('name')} />
+                {errorMsg('name')}
             </div>
-            <div className="fg">
-                <Label text="Partner's Name" required />
-                <input type="text" name="partnerName" placeholder="Partner's Name" value={formData.partnerName} onChange={handleInputChange} />
-                <ErrorMsg field="partnerName" />
+            <div className={fieldClass('partnerName')}>
+                {label('partnerName', "Partner's Name", true)}
+                <input type="text" id={fieldId('partnerName')} name="partnerName" placeholder="Partner's Name" value={formData.partnerName} onChange={handleInputChange} {...errorProps('partnerName')} />
+                {errorMsg('partnerName')}
             </div>
 
-            <div className="fg">
-                <Label text="Email Address" required />
-                <input type="email" name="email" placeholder="best.email@example.com" value={formData.email} onChange={handleInputChange} />
-                <ErrorMsg field="email" />
+            <div className={fieldClass('email')}>
+                {label('email', 'Email Address', true)}
+                <input type="email" id={fieldId('email')} name="email" placeholder="best.email@example.com" value={formData.email} onChange={handleInputChange} {...errorProps('email')} />
+                {errorMsg('email')}
             </div>
             <div className="fg">
-                <Label text="Phone Number" />
-                <input type="tel" name="phone" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleInputChange} />
+                {label('phone', 'Phone Number')}
+                <input type="tel" id={fieldId('phone')} name="phone" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleInputChange} />
             </div>
 
             {isCompact && (
                 <>
-                    <div className="fg">
-                        <Label text="Wedding Date" required />
-                        <input type="text" name="weddingDate" placeholder={datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} />
-                        <ErrorMsg field="weddingDate" />
+                    <div className={fieldClass('weddingDate')}>
+                        {label('weddingDate', 'Wedding Date', true)}
+                        <input type="text" id={fieldId('weddingDate')} name="weddingDate" placeholder={datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} {...errorProps('weddingDate')} />
+                        {errorMsg('weddingDate')}
                     </div>
                     <div className="fg">
-                        <Label text="Instagram Handle" />
-                        <input type="text" name="instagram" placeholder="@yourhandle" value={formData.instagram} onChange={handleInputChange} />
+                        {label('instagram', 'Instagram Handle')}
+                        <input type="text" id={fieldId('instagram')} name="instagram" placeholder="@yourhandle" value={formData.instagram} onChange={handleInputChange} />
                     </div>
                 </>
             )}
@@ -326,12 +356,12 @@ export default function ContactForm({
             {isFull && (
                 <>
                     <div className="fg">
-                        <Label text="Your Instagram" />
-                        <input type="text" name="instagram" placeholder="@yourhandle" value={formData.instagram} onChange={handleInputChange} />
+                        {label('instagram', 'Your Instagram')}
+                        <input type="text" id={fieldId('instagram')} name="instagram" placeholder="@yourhandle" value={formData.instagram} onChange={handleInputChange} />
                     </div>
                     <div className="fg">
-                        <Label text="Partner's Instagram" />
-                        <input type="text" name="partnerInstagram" placeholder="@partnerhandle" value={formData.partnerInstagram} onChange={handleInputChange} />
+                        {label('partnerInstagram', "Partner's Instagram")}
+                        <input type="text" id={fieldId('partnerInstagram')} name="partnerInstagram" placeholder="@partnerhandle" value={formData.partnerInstagram} onChange={handleInputChange} />
                     </div>
                 </>
             )}
@@ -340,10 +370,11 @@ export default function ContactForm({
             {showGroupLabels && <div className="form-group-label">Your wedding</div>}
 
             {/* Venue — sempre visibile. Disabilitato quando pre-compilato */}
-            <div className="fg full" style={{ gridColumn: '1 / -1' }}>
-                <Label text="Venue / Location" required={!venueHidden} />
+            <div className={`${fieldClass('location')} full`} style={{ gridColumn: '1 / -1' }}>
+                {label('location', 'Venue / Location', !venueHidden)}
                 <input
                     type="text"
+                    id={fieldId('location')}
                     name="location"
                     placeholder="e.g. Tonnara di Scopello, or 'Undecided'"
                     value={formData.location}
@@ -354,20 +385,21 @@ export default function ContactForm({
                         cursor: 'not-allowed',
                         backgroundColor: 'var(--grey-bg, #F3F1EE)',
                     } : undefined}
+                    {...errorProps('location')}
                 />
-                {!venueHidden && <ErrorMsg field="location" />}
+                {errorMsg('location')}
             </div>
 
             {isFull && (
                 <>
-                    <div className="fg">
-                        <Label text="Wedding Date" required />
-                        <input type="text" name="weddingDate" placeholder={datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} />
-                        <ErrorMsg field="weddingDate" />
+                    <div className={fieldClass('weddingDate')}>
+                        {label('weddingDate', 'Wedding Date', true)}
+                        <input type="text" id={fieldId('weddingDate')} name="weddingDate" placeholder={datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} {...errorProps('weddingDate')} />
+                        {errorMsg('weddingDate')}
                     </div>
                     <div className="fg">
-                        <Label text="Wedding Planner" />
-                        <input type="text" name="planner" placeholder="Name of your planner, or 'Not yet'" value={formData.planner} onChange={handleInputChange} />
+                        {label('planner', 'Wedding Planner')}
+                        <input type="text" id={fieldId('planner')} name="planner" placeholder="Name of your planner, or 'Not yet'" value={formData.planner} onChange={handleInputChange} />
                     </div>
                 </>
             )}
@@ -375,10 +407,10 @@ export default function ContactForm({
             {/* ── YOUR VISION ── */}
             {showGroupLabels && <div className="form-group-label">Your vision</div>}
 
-            <div className="fg full" style={{ gridColumn: '1 / -1' }}>
-                <Label text="Tell Me About Your Story" required />
-                <textarea name="vision" placeholder="How did you meet? What is the vibe of your day? Be as detailed as you like - I love stories." value={formData.vision} onChange={handleInputChange} />
-                <ErrorMsg field="vision" />
+            <div className={`${fieldClass('vision')} full`} style={{ gridColumn: '1 / -1' }}>
+                {label('vision', 'Tell Me About Your Story', true)}
+                <textarea id={fieldId('vision')} name="vision" placeholder="How did you meet? What is the vibe of your day? Be as detailed as you like - I love stories." value={formData.vision} onChange={handleInputChange} {...errorProps('vision')} />
+                {errorMsg('vision')}
             </div>
 
             <div className="check-group" style={{ gridColumn: '1 / -1' }}>
@@ -415,10 +447,12 @@ export default function ContactForm({
                 }}>
                     <input
                         type="checkbox"
+                        id={fieldId('privacyConsent')}
                         name="privacyConsent"
                         aria-label="I have read the Privacy Policy"
                         checked={formData.privacyConsent}
                         onChange={handlePrivacyChange}
+                        {...errorProps('privacyConsent')}
                         style={{
                             opacity: 0,
                             width: 0,
@@ -451,7 +485,7 @@ export default function ContactForm({
                     I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
                 </span>
             </div>
-            <div style={{ gridColumn: '1 / -1' }}><ErrorMsg field="privacyConsent" /></div>
+            <div style={{ gridColumn: '1 / -1' }}>{errorMsg('privacyConsent')}</div>
 
             {/* Cloudflare Turnstile — verifica anti-bot */}
             <div style={{ gridColumn: '1 / -1', marginTop: '8px' }}>
@@ -482,8 +516,8 @@ export default function ContactForm({
             </button>
 
             {status === 'error' && errorMessage && (
-                <div style={{ gridColumn: '1 / -1', color: '#C53030', padding: '12px 16px', backgroundColor: '#FFF0F0', border: '1px solid #FED7D7', borderRadius: '4px', textAlign: 'center', fontSize: '0.85rem', marginTop: '8px' }}>
-                    {errorMessage}
+                <div style={{ gridColumn: '1 / -1' }}>
+                    <p className="fg-error" role="alert">{errorMessage}</p>
                 </div>
             )}
         </form>
