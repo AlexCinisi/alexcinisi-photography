@@ -91,7 +91,9 @@ export default async function RootLayout({
     const siteLogoFooter = layoutData?.siteLogoFooter;
 
     return (
-        <html lang="en">
+        // data-scroll-behavior: da Next 16 serve questo per saltare in cima al cambio pagina,
+        // altrimenti lo `scroll-behavior: smooth` di globals.css fa scorrere tutta la pagina.
+        <html lang="en" data-scroll-behavior="smooth">
             <body
                 className={`${jost.variable} ${redhat.variable} ${bodoniModa.variable}`}
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
