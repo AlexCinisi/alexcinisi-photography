@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { Resend, type CreateEmailOptions } from 'resend';
 import { contactSchema } from '@/lib/contact-schema';
 import { ratelimit } from '@/lib/rate-limit';
@@ -236,7 +236,8 @@ export async function POST(request: Request) {
     // ─── META CAPI: server-side Lead event (GDPR-gated) ───
     // Invia evento a Meta SOLO SE l'utente ha accettato cookie Marketing.
     // Proxy implicito: presenza di _fbp = consenso Marketing dato (set da Pixel browser).
-    // Fire-and-forget: non blocca la risposta al client, non causa errore form se fallisce.
+    // Parte dopo la risposta, dentro after(): senza, Vercel congela la funzione appena
+    // risponde e l'evento si perde. Se fallisce, il modulo non se ne accorge.
     const { fbp, fbc } = extractMetaCookies(request.headers.get('cookie'));
     
     if (fbp && data.eventId) {
@@ -246,7 +247,7 @@ export async function POST(request: Request) {
         request.headers.get('x-real-ip') ||
         '0.0.0.0';
       
-      sendMetaLeadEvent({
+      after(() => sendMetaLeadEvent({
         email: data.email,
         phone: data.phone,
         firstName: data.name,
@@ -257,9 +258,9 @@ export async function POST(request: Request) {
         fbp,
         fbc,
       }).catch((error) => {
-        // Fire-and-forget: log l'errore ma non bloccare la risposta
+        // Log l'errore ma non bloccare la risposta
         console.error('[Meta CAPI] Lead event failed (non-blocking):', errorType(error));
-      });
+      }));
     } else if (!fbp) {
       console.log('[Meta CAPI] Skipped: user did not consent to Marketing cookies');
     } else if (!data.eventId) {
