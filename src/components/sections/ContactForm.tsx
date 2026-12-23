@@ -61,10 +61,11 @@ export default function ContactForm({
     });
 
     useEffect(() => {
+        // Lo schema accetta al massimo 500 caratteri: oltre, la richiesta verrebbe rifiutata.
         setTrackingData({
-            pageUrl: window.location.href,
-            referrer: document.referrer || 'Direct',
-            userAgent: navigator.userAgent,
+            pageUrl: window.location.href.slice(0, 500),
+            referrer: (document.referrer || 'Direct').slice(0, 500),
+            userAgent: navigator.userAgent.slice(0, 500),
             browserLang: navigator.language || (navigator.languages && navigator.languages[0]) || 'unknown',
             formStartTime: Date.now()
         });
