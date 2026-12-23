@@ -14,7 +14,7 @@ export default function ProcessSteps() {
                     <div className="step">
                         <span className="step-n">01</span>
                         <h3>Connect</h3>
-                        <p>Fill out the form below. I respond within 24 hours with tailored questions about your vision and celebration.</p>
+                        <p>Fill out the form below. I reply personally, usually within one working day, with tailored questions about your vision and celebration.</p>
                     </div>
                     <div className="step">
                         <span className="step-n">02</span>
@@ -24,7 +24,7 @@ export default function ProcessSteps() {
                     <div className="step">
                         <span className="step-n">03</span>
                         <h3>Proposal</h3>
-                        <p>Within 48 hours you receive a bespoke proposal — clear pricing, coverage options, timeline. Everything transparent.</p>
+                        <p>After our call you receive a bespoke proposal — clear pricing, coverage options, timeline. Everything transparent.</p>
                     </div>
                     <div className="step">
                         <span className="step-n">04</span>

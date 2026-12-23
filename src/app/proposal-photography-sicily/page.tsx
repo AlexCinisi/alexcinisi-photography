@@ -154,7 +154,7 @@ export default async function ProposalPhotographySicily() {
       <SvcCTA
         eyebrow="Your Moment Awaits"
         heading={<>Let&apos;s Plan Your <em>Moment in Sicily</em></>}
-        body="Tell me the location you picture, or ask me to suggest one. I reply within 24 hours, and we start building the moment together."
+        body="Tell me the location you picture, or ask me to suggest one. I usually reply within one working day, and we start building the moment together."
         ctaText="Start the conversation"
         ctaHref="/contact"
       />

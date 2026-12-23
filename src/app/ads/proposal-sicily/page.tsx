@@ -244,7 +244,7 @@ export default async function ProposalAdsPage() {
         visionLabel="Tell me about your moment"
         visionPlaceholder="Is it a surprise? How did you meet? What are you imagining?"
         reassuranceItems={[
-          '✓ Personal reply within 24 hours',
+          '✓ Personal reply, usually within one working day',
           '✓ I help you choose the perfect location',
           '✓ Sneak peek within 48 hours',
         ]}

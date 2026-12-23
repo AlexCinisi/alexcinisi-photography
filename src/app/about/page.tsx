@@ -569,7 +569,7 @@ export default async function AboutPage() {
           <Link href="/contact" className="btn-fill">
             Get in Touch &rarr;
           </Link>
-          <p className="response-time">I respond within 24 hours</p>
+          <p className="response-time">I reply personally, usually within one working day</p>
         </RevealOnScroll>
       </section>
 

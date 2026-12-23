@@ -14,9 +14,9 @@ export const revalidate = 3600;
 /* ── Default values ── */
 const DEFAULTS = {
   title: "Let's Start The Conversation.",
-  subtitle: 'Every love story begins with a hello. Tell me about your wedding — I read every message personally and respond within 24 hours.',
+  subtitle: 'Every love story begins with a hello. Tell me about your wedding — I reply personally to every enquiry, usually within one working day.',
   email: 'info@alexcinisiphotography.com',
-  responseTime: 'Within 24 hours — personally',
+  responseTime: 'Usually within one working day',
   studio: 'Palermo, Sicily',
   languages: 'Italian · English',
   instagram: '@alexcinisi',
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await client.fetch(contactPageQuery).catch(() => null);
   const title = data?.metaTitle || 'Contact — Begin Your Wedding Story';
   const description = data?.metaDescription || 
-    "Get in touch about your Sicily destination wedding. Personal response within 24 hours. Luxury editorial wedding photographer based in Palermo.";
+    "Get in touch about your Sicily destination wedding. Personal response, usually within one working day. Luxury editorial wedding photographer based in Palermo.";
 
   return {
     title,

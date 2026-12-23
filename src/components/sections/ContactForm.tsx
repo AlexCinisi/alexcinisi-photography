@@ -314,7 +314,7 @@ export default function ContactForm({
         <div style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0' }}>
             <h3 className="h2">Thank you.</h3>
             <p style={{ fontSize: '.87rem', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
-                Your message has been received. I&apos;ll respond personally within 24 hours.
+                Your message has been received. I&apos;ll reply personally, usually within one working day.
             </p>
             <button onClick={() => setStatus('idle')} className="btn-sub" style={{ marginTop: '1.5rem' }}>
                 Send another message
@@ -540,11 +540,11 @@ export default function ContactForm({
                     <RevealOnScroll className="contact-left">
                         <div className="f-label">Inquiries</div>
                         <h2 className="h2">Let&apos;s Start<br />The Conversation.</h2>
-                        <p>Please use the form to check availability for your date. I respond to all inquiries within 24 hours.</p>
+                        <p>Please use the form to check availability for your date. I reply personally to every enquiry, usually within one working day.</p>
                         <div className="contact-details">
                             <div className="cd">
                                 <span className="cd-lbl">Response</span>
-                                <span className="cd-val">Within 24 hours — personally</span>
+                                <span className="cd-val">Usually within one working day</span>
                             </div>
                             <div className="cd">
                                 <span className="cd-lbl">Email</span>

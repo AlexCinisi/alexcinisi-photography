@@ -150,7 +150,7 @@ export default async function GettingMarriedInSicily() {
       <SvcCTA
         eyebrow="Your Sicily Wedding"
         heading={<>Let&apos;s Talk About <em>Your Date</em></>}
-        body="Tell me your venue and month, or ask me to suggest one. I reply personally within 24 hours."
+        body="Tell me your venue and month, or ask me to suggest one. I reply personally, usually within one working day."
         ctaText="Write to me"
         ctaHref="/contact"
       />

@@ -31,7 +31,7 @@ export default function AdsForm({
   visionLabel = 'Tell me about your wedding vision',
   visionPlaceholder = '',
   reassuranceItems = [
-    '✓ Personal response within 24 hours',
+    '✓ Personal response, usually within one working day',
     '✓ No obligation to book',
     '✓ Free initial consultation call',
   ],
@@ -126,7 +126,7 @@ export default function AdsForm({
           <div className="ads-form-card">
             <div className="ads-form-success">
               <h3>Thank you.</h3>
-              <p>I&apos;ll be in touch personally within 24 hours.</p>
+              <p>I&apos;ll reply personally, usually within one working day.</p>
               {showWhatsApp && (
                 <p style={{ marginTop: 20, fontSize: '.85rem', color: 'var(--mid)' }}>
                   In a hurry?{' '}
