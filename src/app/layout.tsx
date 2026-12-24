@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Red_Hat_Display, Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
 import LayoutShell from "@/components/layout/LayoutShell";
+import OutsideStudio from "@/components/layout/OutsideStudio";
 import { GoogleTagManager } from '@next/third-parties/google'
 import CookieConsent from '@/components/CookieConsent'
 import { Analytics } from '@vercel/analytics/next';
@@ -102,13 +103,16 @@ export default async function RootLayout({
                 <LayoutShell logo={siteLogo} logoFooter={siteLogoFooter}>
                     {children}
                 </LayoutShell>
-                <CookieConsent />
-                <Analytics />
-                <SpeedInsights />
+                <OutsideStudio>
+                    {/* Prima di GoogleTagManager: imposta il consenso negato */}
+                    <CookieConsent />
+                    <Analytics />
+                    <SpeedInsights />
+                    {process.env.NEXT_PUBLIC_GTM_ID && process.env.NEXT_PUBLIC_VERCEL_ENV === 'production' && (
+                        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+                    )}
+                </OutsideStudio>
             </body>
-            {process.env.NEXT_PUBLIC_GTM_ID && process.env.NEXT_PUBLIC_VERCEL_ENV === 'production' && (
-                <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-            )}
         </html>
     );
 }

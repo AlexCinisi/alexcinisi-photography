@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { isStudioPath } from './OutsideStudio'
 import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
@@ -80,7 +81,9 @@ export default function LayoutShell({ children, logo, logoFooter }: LayoutShellP
   // Guscio spoglio: niente Nav, Footer né JSON-LD LocalBusiness.
   // Oltre alle ads, le due pagine del funnel guida — ogni link è un'uscita
   // da una pagina il cui unico scopo è raccogliere un'email.
-  const isBareShell = pathname?.startsWith('/ads')
+  // E lo Studio, che non è una pagina del sito.
+  const isBareShell = isStudioPath(pathname)
+    || pathname?.startsWith('/ads')
     || pathname === '/sicily-wedding-guide'
     || pathname === '/guide-confirmed'
   const isServicePage = pathname === '/proposal-photography-sicily'
