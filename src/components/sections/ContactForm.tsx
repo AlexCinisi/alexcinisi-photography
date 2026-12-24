@@ -259,10 +259,6 @@ export default function ContactForm({
                     form_name: 'contact_form',
                     form_variant: variant,
                     form_location: formLocation,
-                    // Enhanced Conversions / Advanced Matching data (hashed server-side by GTM/Meta)
-                    user_email: formData.email || undefined,
-                    user_phone: formData.phone || undefined,
-                    user_first_name: formData.name || undefined,
                     // Wedding context
                     venue: formData.location || undefined,
                     wedding_date: formData.weddingDate || undefined,

@@ -28,6 +28,22 @@ async function sendSecondaryEmail(mailer: Resend, label: string, message: Create
   }
 }
 
+// La scelta salvata dal banner (CookieConsent.tsx): JSON codificato con encodeURIComponent.
+// Assente, rotta o senza marketing vale "no".
+function hasMarketingConsent(cookieHeader: string | null): boolean {
+  const saved = cookieHeader
+    ?.split(';')
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith('cookie_consent='));
+  if (!saved) return false;
+  try {
+    const choice = JSON.parse(decodeURIComponent(saved.slice('cookie_consent='.length)));
+    return choice?.marketing === true;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   // ─── LAYER 1: CSRF — Verifica Origin ───
   if (!isAllowedOrigin(request)) {
@@ -235,12 +251,15 @@ export async function POST(request: Request) {
 
     // ─── META CAPI: server-side Lead event (GDPR-gated) ───
     // Invia evento a Meta SOLO SE l'utente ha accettato cookie Marketing.
-    // Proxy implicito: presenza di _fbp = consenso Marketing dato (set da Pixel browser).
+    // Decide la scelta salvata in cookie_consent, non _fbp: quel cookie può restare
+    // nel browser anche dopo una revoca.
     // Parte dopo la risposta, dentro after(): senza, Vercel congela la funzione appena
     // risponde e l'evento si perde. Se fallisce, il modulo non se ne accorge.
-    const { fbp, fbc } = extractMetaCookies(request.headers.get('cookie'));
-    
-    if (fbp && data.eventId) {
+    const cookieHeader = request.headers.get('cookie');
+    const marketingConsent = hasMarketingConsent(cookieHeader);
+    const { fbp, fbc } = extractMetaCookies(cookieHeader);
+
+    if (marketingConsent && fbp && data.eventId) {
       // Consenso Marketing presente + event_id disponibile → invia a CAPI
       const clientIp =
         request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
@@ -261,9 +280,11 @@ export async function POST(request: Request) {
         // Log l'errore ma non bloccare la risposta
         console.error('[Meta CAPI] Lead event failed (non-blocking):', errorType(error));
       }));
-    } else if (!fbp) {
+    } else if (!marketingConsent) {
       console.log('[Meta CAPI] Skipped: user did not consent to Marketing cookies');
-    } else if (!data.eventId) {
+    } else if (!fbp) {
+      console.log('[Meta CAPI] Skipped: missing _fbp cookie');
+    } else {
       console.warn('[Meta CAPI] Skipped: missing eventId from client (deduplication impossible)');
     }
 

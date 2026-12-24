@@ -61,6 +61,38 @@ function applyClarityConsent(prefs: ConsentPrefs, attempt = 0) {
   }
 }
 
+// Cancella un cookie con e senza domain: il pixel scrive _fbp su
+// .alexcinisiphotography.com, e senza domain resterebbe.
+function deleteCookie(name: string) {
+  const domain = window.location.hostname.replace(/^www\./, '')
+  const expired = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`
+  document.cookie = expired
+  document.cookie = `${expired};domain=.${domain}`
+}
+
+// Un "no" spegne il pixel già in pagina e toglie i cookie lasciati da un "sì" precedente.
+function clearRefused(prefs: ConsentPrefs) {
+  const names = document.cookie.split(';').map((c) => c.split('=')[0].trim())
+
+  if (!prefs.marketing) {
+    window.fbq?.('consent', 'revoke')
+    names
+      .filter((n) => n === '_fbp' || n === '_fbc' || n.startsWith('_gcl_'))
+      .forEach(deleteCookie)
+    try {
+      window.localStorage.removeItem('_gcl_ls')
+    } catch {
+      // Archivio del browser bloccato: non c'è niente da togliere.
+    }
+  }
+
+  if (!prefs.analytics) {
+    names
+      .filter((n) => n === '_ga' || n.startsWith('_ga_') || n === '_clck' || n === '_clsk')
+      .forEach(deleteCookie)
+  }
+}
+
 // ------ COMPONENT ------
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
@@ -91,10 +123,13 @@ export default function CookieConsent() {
       try {
         const parsed = JSON.parse(saved)
         // Applica i consensi salvati senza mostrare il banner
-        updateConsent({
+        const savedPrefs: ConsentPrefs = {
           analytics: parsed.analytics ?? false,
           marketing: parsed.marketing ?? false,
-        })
+        }
+        updateConsent(savedPrefs)
+        // Chi ha revocato prima di questa correzione ha ancora i cookie.
+        clearRefused(savedPrefs)
       } catch {
         // Cookie corrotto — mostra il banner
         setVisible(true)
@@ -115,6 +150,10 @@ export default function CookieConsent() {
     })
     setCookie(COOKIE_NAME, value, COOKIE_DAYS)
     updateConsent(consentPrefs)
+    clearRefused(consentPrefs)
+    // Prima di consent_update: chi revoca e riaccetta nella stessa pagina
+    // altrimenti resta con il pixel spento.
+    if (consentPrefs.marketing) window.fbq?.('consent', 'grant')
     // Notifica GTM del cambio consenso per ri-attivare i Custom HTML tag
     // (Clarity, Meta Pixel) che non si re-iniettano da soli al consent update.
     if (typeof window !== 'undefined') {
