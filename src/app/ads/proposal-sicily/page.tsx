@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 import AdsHeader from '@/components/ads/AdsHeader'
 import AdsHero from '@/components/ads/AdsHero'
 import AdsTrustBar from '@/components/ads/AdsTrustBar'
@@ -15,6 +16,7 @@ import { urlFor } from '@/lib/sanity/image'
 import { bookingBaseYear, weddingMonthPlaceholder } from '@/lib/availability'
 
 import {
+  ADS_LANDINGS_LIVE,
   ADS_TRUST_BAR_PROPOSAL,
   ADS_INVESTMENT_PROPOSAL,
   ADS_PILLARS_PROPOSAL,
@@ -23,6 +25,8 @@ import {
 } from '@/lib/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!ADS_LANDINGS_LIVE) notFound()
+
   const data = await client.fetch(adsProposalPageQuery).catch(() => null)
 
   const title = data?.metaTitle || 'Proposal & Elopement Photography Sicily | Alex Cinisi'
@@ -60,6 +64,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProposalAdsPage() {
+  if (!ADS_LANDINGS_LIVE) notFound()
+
   const [data, siteData, settings] = await Promise.all([
     client.fetch(adsProposalPageQuery).catch(() => null),
     client.fetch(siteLogoQuery).catch(() => null),

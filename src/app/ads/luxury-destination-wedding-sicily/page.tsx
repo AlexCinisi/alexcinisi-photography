@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 import AdsHeader from '@/components/ads/AdsHeader'
 import AdsHero from '@/components/ads/AdsHero'
 import AdsTrustBar from '@/components/ads/AdsTrustBar'
@@ -12,12 +13,15 @@ import { adsLuxuryPageQuery, siteLogoQuery, siteSettingsQuery } from '@/lib/sani
 import { urlFor } from '@/lib/sanity/image'
 
 import {
+  ADS_LANDINGS_LIVE,
   ADS_TRUST_BAR_WEDDING,
   ADS_INVESTMENT_WEDDING,
   ADS_PILLARS_WEDDING,
 } from '@/lib/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!ADS_LANDINGS_LIVE) notFound()
+
   const data = await client.fetch(adsLuxuryPageQuery).catch(() => null)
 
   const title = data?.metaTitle || 'Luxury Destination Wedding Photography Sicily | Alex Cinisi'
@@ -55,6 +59,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LuxuryWeddingAdsPage() {
+  if (!ADS_LANDINGS_LIVE) notFound()
+
   const [data, siteData, settings] = await Promise.all([
     client.fetch(adsLuxuryPageQuery).catch(() => null),
     client.fetch(siteLogoQuery).catch(() => null),

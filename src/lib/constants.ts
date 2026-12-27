@@ -140,3 +140,7 @@ export const ADS_HOW_IT_WORKS = [
     description: 'I hide, you ask the question, I capture every second.',
   },
 ]
+
+// Le due landing in /ads rispondono 404 finché non ci sono campagne attive.
+// Prima di rimettere true: pubblicare in Sanity le bozze con le recensioni vere.
+export const ADS_LANDINGS_LIVE: boolean = false;
