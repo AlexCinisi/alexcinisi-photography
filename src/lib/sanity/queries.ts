@@ -85,9 +85,13 @@ export const featuredPortfolioQuery = `*[_type == "portfolioItem" && featured ==
   }
 }`
 
-// Fetch featured testimonials for homepage (max 5)  
-export const featuredTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc) [0...5] {
-  coupleName, country, countryFlag, location, quote, rating, source, sourceUrl, reviewDate
+// Recensioni in evidenza, dalla più recente: le prime 3 in home, le 3 dopo in About.
+export const featuredTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [0...3] {
+  coupleName, country, countryFlag, location, quote, rating
+}`
+
+export const aboutTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [3...6] {
+  coupleName, country, countryFlag, location, quote, rating
 }`
 
 // Location pages to show on homepage grid

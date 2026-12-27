@@ -17,7 +17,7 @@ export default defineType({
         defineField({ name: 'location', title: 'Venue / luogo', type: 'string', description: 'Solo se sei certo della venue di quel matrimonio. Altrimenti vuoto.' }),
         defineField({ name: 'country', title: 'Paese della coppia', type: 'string' }),
         defineField({ name: 'countryFlag', title: 'Bandiera (emoji)', type: 'string' }),
-        defineField({ name: 'featured', title: 'In evidenza (home e About)', type: 'boolean', initialValue: false }),
+        defineField({ name: 'featured', title: 'In evidenza (home e About)', type: 'boolean', initialValue: false, description: 'Accendine 6: le 3 più recenti vanno in home, le 3 dopo in About.' }),
     ],
     preview: {
         select: { title: 'coupleName', subtitle: 'source', date: 'reviewDate' },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client as sanityClient } from '@/lib/sanity/client';
-import { aboutPageQuery, featuredTestimonialsQuery } from '@/lib/sanity/queries';
+import { aboutPageQuery, aboutTestimonialsQuery } from '@/lib/sanity/queries';
 import { urlFor } from '@/lib/sanity/image';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
@@ -114,7 +114,7 @@ function buildSchemas(faqItems: { q: string; a: string }[]) {
 export default async function AboutPage() {
   const [data, featuredTestimonials] = await Promise.all([
     sanityClient.fetch(aboutPageQuery),
-    sanityClient.fetch(featuredTestimonialsQuery),
+    sanityClient.fetch(aboutTestimonialsQuery),
   ]);
 
   const testimonials =
