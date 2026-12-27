@@ -86,8 +86,8 @@ export const featuredPortfolioQuery = `*[_type == "portfolioItem" && featured ==
 }`
 
 // Fetch featured testimonials for homepage (max 5)  
-export const featuredTestimonialsQuery = `*[_type == "testimonial" && featured == true] | order(_createdAt desc) [0...5] {
-  coupleName, country, countryFlag, location, quote, rating
+export const featuredTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc) [0...5] {
+  coupleName, country, countryFlag, location, quote, rating, source, sourceUrl, reviewDate, translatedFrom
 }`
 
 // Location pages to show on homepage grid
@@ -249,7 +249,11 @@ export const locationPageBySlugQuery = `*[_type == "locationPage" && slug.curren
     countryFlag,
     location,
     quote,
-    rating
+    rating,
+    source,
+    sourceUrl,
+    reviewDate,
+    translatedFrom
   },
   "relatedStories": *[_type == "journalPost" && locationRef._ref == ^._id] | order(date desc) [0...3] {
     _id,

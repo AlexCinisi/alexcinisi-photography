@@ -269,7 +269,12 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             flag: t.countryFlag || '',
             quote: t.quote,
             coupleName: t.coupleName,
-            location: t.location
+            location: t.location,
+            rating: t.rating,
+            source: t.source,
+            sourceUrl: t.sourceUrl,
+            reviewDate: t.reviewDate,
+            translatedFrom: t.translatedFrom
           }))}
         />
       )}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client as sanityClient } from '@/lib/sanity/client';
-import { aboutPageQuery } from '@/lib/sanity/queries';
+import { aboutPageQuery, featuredTestimonialsQuery } from '@/lib/sanity/queries';
 import { urlFor } from '@/lib/sanity/image';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
@@ -28,32 +28,6 @@ export const metadata: Metadata = {
     images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
   },
 };
-
-/* ── Fallback data (used when Sanity is empty) ── */
-
-const FALLBACK_TESTIMONIALS = [
-  {
-    flag: '🇮🇹',
-    quote:
-      "Ci siamo dimenticati che c'era un fotografo. Ogni immagine sembra naturale, esattamente come l'abbiamo vissuta.",
-    author: 'Giulia & Marco',
-    location: 'Palermo, Sicily',
-  },
-  {
-    flag: '🇬🇧',
-    quote:
-      'From our first video call, Alex understood exactly what we wanted — even before we could fully explain it. The photos are beyond anything we imagined.',
-    author: 'Sarah & Thomas',
-    location: 'Villa Igiea, Sicily',
-  },
-  {
-    flag: '🇺🇸',
-    quote:
-      "Every time we open the album, it's like being back in Sicily. The light, the emotion, everything is there.",
-    author: 'Elena & David',
-    location: 'Tonnara di Scopello',
-  },
-];
 
 const FALLBACK_FAQ = [
   {
@@ -138,12 +112,15 @@ function buildSchemas(faqItems: { q: string; a: string }[]) {
 /* ── Page Component ── */
 
 export default async function AboutPage() {
-  const data = await sanityClient.fetch(aboutPageQuery).catch(() => null);
+  const [data, featuredTestimonials] = await Promise.all([
+    sanityClient.fetch(aboutPageQuery),
+    sanityClient.fetch(featuredTestimonialsQuery),
+  ]);
 
   const testimonials =
     data?.testimonials && data.testimonials.length > 0
       ? data.testimonials
-      : FALLBACK_TESTIMONIALS;
+      : featuredTestimonials || [];
 
   const faqItems =
     data?.faqItems && data.faqItems.length > 0
@@ -431,16 +408,18 @@ export default async function AboutPage() {
       {/* ═══════════════════════════════════════════
           SEZIONE 4 — Testimonial (grey-bg)
           ═══════════════════════════════════════════ */}
-      <section className="s-pearl pad">
-        <div className="max" style={{ textAlign: 'center', marginBottom: 52 }}>
-          <RevealOnScroll>
-            <p className="f-label" style={{ justifyContent: 'center' }}>
-              In Their Words
-            </p>
-          </RevealOnScroll>
-        </div>
-        <Testimonials items={testimonials} />
-      </section>
+      {testimonials.length > 0 && (
+        <section className="s-pearl pad">
+          <div className="max" style={{ textAlign: 'center', marginBottom: 52 }}>
+            <RevealOnScroll>
+              <p className="f-label" style={{ justifyContent: 'center' }}>
+                In Their Words
+              </p>
+            </RevealOnScroll>
+          </div>
+          <Testimonials items={testimonials} />
+        </section>
+      )}
 
       {/* ═══════════════════════════════════════════
           SEZIONE 5 — Credenziali + Sicilia (white)

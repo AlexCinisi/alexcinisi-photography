@@ -20,12 +20,6 @@ const DEFAULTS = {
   studio: 'Palermo, Sicily',
   languages: 'Italian · English',
   instagram: '@alexcinisi',
-  testimonial: {
-    quote: "We couldn't have imagined a more perfect experience. Alex captured our day so naturally — we relive it every time we look at the photos.",
-    author: 'Anna & Mark',
-    location: 'Palermo',
-    country: 'United Kingdom',
-  },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -58,9 +52,6 @@ export default async function ContactPage() {
 
   const title = data?.title || DEFAULTS.title;
   const subtitle = data?.subtitle || DEFAULTS.subtitle;
-  const testimonial = data?.sidebarTestimonial?.quote 
-    ? data.sidebarTestimonial 
-    : DEFAULTS.testimonial;
   const heroTextDark = data?.heroTextDark || false;
 
   const contactSchema = {

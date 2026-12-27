@@ -1,60 +1,53 @@
-'use client';
-
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
+// Solo recensioni reali da Sanity. Nessun fallback: senza recensioni la sezione non si mostra.
 interface TestimonialItem {
-    flag?: string;
     quote: string;
-    author?: string;
-    location?: string;
-    coupleName?: string;
+    flag?: string;
     countryFlag?: string;
+    author?: string;
+    coupleName?: string;
+    location?: string;
+    rating?: number;
+    source?: string;
+    sourceUrl?: string;
+    reviewDate?: string;
+    translatedFrom?: string;
 }
 
 interface TestimonialsProps {
-    items?: TestimonialItem[];
+    items?: TestimonialItem[] | null;
 }
 
-const FALLBACK_TESTIMONIALS = [
-    {
-        flag: '🇺🇸',
-        stars: 5,
-        quote: 'Alex made us forget there was a camera. We were just… us. The photos are pure magic.',
-        author: 'Sofia & Michael',
-        location: 'Villa Valguarnera, Bagheria'
-    },
-    {
-        flag: '🇮🇹',
-        stars: 5,
-        quote: 'Every image feels natural, timeless and deeply emotional. Far beyond our expectations.',
-        author: 'Chiara & Luca',
-        location: 'Tonnara di Scopello'
-    },
-    {
-        flag: '🇮🇹',
-        stars: 5,
-        quote: 'Everything was so far above expectations. No words can describe how beautiful our photos are.',
-        author: 'Francesca',
-        location: 'Villa Igiea, Palermo'
-    },
-    {
-        flag: '🇺🇸',
-        stars: 5,
-        quote: "We couldn't have imagined a more perfect experience. Alex captured our day so naturally.",
-        author: 'Anna & Mark',
-        location: 'Taormina'
-    },
-    {
-        flag: '🇺🇸',
-        stars: 5,
-        quote: 'The light, the atmosphere, the emotions — everything was real and effortless.',
-        author: 'Julia & Thomas',
-        location: 'Noto'
-    }
-];
+function TestimonialCard({ item }: { item: TestimonialItem }) {
+    const name = item.author || item.coupleName;
+    const flag = item.flag || item.countryFlag;
+    const stars = item.rating ? '★ '.repeat(Math.round(item.rating)).trim() : null;
+    const meta = [item.location, item.translatedFrom ? `Translated from ${item.translatedFrom}` : null]
+        .filter(Boolean)
+        .join(' · ');
+    return (
+        <div className="tcard">
+            {flag && <span className="tcard-flag">{flag}</span>}
+            {stars && <div className="tcard-stars"><span>{stars}</span></div>}
+            <p className="tcard-quote"><em>&ldquo;{item.quote}&rdquo;</em></p>
+            <div className="tcard-auth">
+                {name && <strong>{name}</strong>}
+                {meta && <span>{meta}</span>}
+                {item.source && item.sourceUrl && (
+                    <span>
+                        {meta && ' · '}
+                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Read{'\u00a0'}on{'\u00a0'}{item.source}</a>
+                    </span>
+                )}
+            </div>
+        </div>
+    );
+}
 
 export default function Testimonials({ items }: TestimonialsProps) {
-    const displayItems = (items && items.length > 0) ? items : FALLBACK_TESTIMONIALS;
+    const displayItems = (items || []).filter((item) => item && item.quote);
+    if (displayItems.length === 0) return null;
     const topItems = displayItems.slice(0, 3);
     const bottomItems = displayItems.slice(3, 5);
 
@@ -66,31 +59,11 @@ export default function Testimonials({ items }: TestimonialsProps) {
             </RevealOnScroll>
             <div style={{ padding: '44px 0 0' }}>
                 <RevealOnScroll className="test-grid d1">
-                    {topItems.map((item, i) => (
-                        <div className="tcard" key={i}>
-                            <span className="tcard-flag">{item.flag}</span>
-                            <div className="tcard-stars"><span>★ ★ ★ ★ ★</span></div>
-                            <p className="tcard-quote"><em>&ldquo;{item.quote}&rdquo;</em></p>
-                            <div className="tcard-auth">
-                                <strong>{item.author}</strong>
-                                <span>{item.location}</span>
-                            </div>
-                        </div>
-                    ))}
+                    {topItems.map((item, i) => <TestimonialCard key={i} item={item} />)}
                 </RevealOnScroll>
                 {bottomItems.length > 0 && (
                     <RevealOnScroll className="test-grid-2 d2">
-                        {bottomItems.map((item, i) => (
-                            <div className="tcard" key={i}>
-                                <span className="tcard-flag">{item.flag}</span>
-                                <div className="tcard-stars"><span>★ ★ ★ ★ ★</span></div>
-                                <p className="tcard-quote"><em>&ldquo;{item.quote}&rdquo;</em></p>
-                                <div className="tcard-auth">
-                                    <strong>{item.author}</strong>
-                                    <span>{item.location}</span>
-                                </div>
-                            </div>
-                        ))}
+                        {bottomItems.map((item, i) => <TestimonialCard key={i} item={item} />)}
                     </RevealOnScroll>
                 )}
             </div>
