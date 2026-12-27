@@ -1,17 +1,19 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { usePathname } from 'next/navigation'
+import { ANALYTICS_NOTICE_LIVE, CONSENT_COOKIE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
 
 // ------ TYPES ------
-type ConsentState = 'pending' | 'accepted_all' | 'rejected_all' | 'custom'
+type ConsentState = 'accepted_all' | 'rejected_all' | 'custom'
 type ConsentPrefs = {
   analytics: boolean
   marketing: boolean
 }
 
-const COOKIE_NAME = 'cookie_consent'
-const COOKIE_DAYS = 180 // 6 mesi — requisito Garante italiano
-const POLICY_VERSION = '1.0'
+const NOTHING: ConsentPrefs = { analytics: false, marketing: false }
+const CHANNEL = 'cookie_consent'
+const LATEST = 'cookie_consent_latest'
 
 // ------ HELPERS ------
 function getCookie(name: string): string | null {
@@ -20,12 +22,51 @@ function getCookie(name: string): string | null {
   return match ? decodeURIComponent(match[2]) : null
 }
 
+type SavedChoice = ConsentPrefs & { version?: string; id?: string; timestamp?: string }
+
+function parseChoice(raw: string | null): SavedChoice | null {
+  try {
+    return JSON.parse(raw || 'null')
+  } catch {
+    // Valore corrotto: si chiede di nuovo.
+    return null
+  }
+}
+
+// La scelta salvata, anche se fatta un attimo fa in un'altra scheda. Il cookie lo
+// riscrive anche il server: se la risposta a un sì arriva dopo un no, rimetterebbe
+// il sì. Vince la più recente.
+function savedChoice(): SavedChoice | null {
+  const inCookie = parseChoice(getCookie(CONSENT_COOKIE))
+  if (!inCookie) {
+    // Scaduto o cancellato: la copia non deve durare di più.
+    try {
+      window.localStorage.removeItem(LATEST)
+    } catch {
+      // Archivio del browser bloccato: non c'è niente da togliere.
+    }
+    return null
+  }
+  let raw: string | null = null
+  try {
+    raw = window.localStorage.getItem(LATEST)
+  } catch {
+    // Archivio del browser bloccato: vale il cookie.
+  }
+  const latest = parseChoice(raw)
+  if (!raw || !latest?.timestamp || latest.timestamp <= (inCookie.timestamp ?? '')) return inCookie
+  setCookie(CONSENT_COOKIE, raw, CONSENT_DAYS)
+  return latest
+}
+
 function setCookie(name: string, value: string, days: number) {
   const expires = new Date(Date.now() + days * 864e5).toUTCString()
   document.cookie = `${name}=${encodeURIComponent(value)};expires=${expires};path=/;SameSite=Lax`
 }
 
-function updateConsent(prefs: ConsentPrefs) {
+// `recordings` è il permesso di Clarity: separato, perché dove Analytics parte con
+// il solo avviso le registrazioni aspettano comunque il sì.
+function updateConsent(prefs: ConsentPrefs, recordings = prefs.analytics) {
   // 1. Google Consent Mode v2 (per GA4, Google Ads, Meta Pixel via GTM)
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('consent', 'update', {
@@ -33,6 +74,7 @@ function updateConsent(prefs: ConsentPrefs) {
       ad_storage: prefs.marketing ? 'granted' : 'denied',
       ad_user_data: prefs.marketing ? 'granted' : 'denied',
       ad_personalization: prefs.marketing ? 'granted' : 'denied',
+      personalization_storage: recordings ? 'granted' : 'denied',
     })
   }
 
@@ -42,22 +84,24 @@ function updateConsent(prefs: ConsentPrefs) {
   // Lo script Clarity viene iniettato da GTM solo dopo il push consent_update,
   // quindi window.clarity potrebbe non esistere ancora qui: applichiamo il
   // consenso con un retry che attende la disponibilità dello script.
-  applyClarityConsent(prefs)
+  applyClarityConsent(recordings)
 }
 
-function applyClarityConsent(prefs: ConsentPrefs, attempt = 0) {
+function applyClarityConsent(recordings: boolean, attempt = 0) {
   if (typeof window === 'undefined') return
   const clarity = (window as any).clarity
   if (typeof clarity === 'function') {
     clarity('consentv2', {
-      ad_storage: prefs.marketing ? 'granted' : 'denied',
-      analytics_storage: prefs.analytics ? 'granted' : 'denied',
+      // Le maiuscole contano: con altri nomi Clarity ignora il segnale. Pubblicità
+      // sempre negata: non usiamo Microsoft Ads.
+      ad_Storage: 'denied',
+      analytics_Storage: recordings ? 'granted' : 'denied',
     })
     return
   }
   // Lo script non è ancora in pagina: riprova fino a ~3s (20 x 150ms).
   if (attempt < 20) {
-    setTimeout(() => applyClarityConsent(prefs, attempt + 1), 150)
+    setTimeout(() => applyClarityConsent(recordings, attempt + 1), 150)
   }
 }
 
@@ -93,11 +137,56 @@ function clearRefused(prefs: ConsentPrefs) {
   }
 }
 
+// Dopo un sì ritirato gli script già in pagina possono mandare ancora: si ricarica.
+function reloadWithoutTrackers() {
+  try {
+    window.sessionStorage.removeItem('_cltk')
+  } catch {
+    // Archivio del browser bloccato: non c'è niente da togliere.
+  }
+  window.location.reload()
+}
+
+function stopClarity() {
+  const clarity = (window as any).clarity
+  if (typeof clarity === 'function') clarity('stop')
+}
+
+// Vero solo nei Paesi in cui Analytics può partire con l'avviso. Nel dubbio, no.
+async function startsWithNotice(): Promise<boolean> {
+  if (!ANALYTICS_NOTICE_LIVE) return false
+  try {
+    const response = await fetch('/api/consent', { signal: AbortSignal.timeout(1500) })
+    return response.ok && (await response.json()).notice === true
+  } catch {
+    return false
+  }
+}
+
+function pushConsentUpdate(prefs: ConsentPrefs) {
+  // Notifica GTM del cambio consenso per ri-attivare i Custom HTML tag
+  // (Clarity, Meta Pixel) che non si re-iniettano da soli al consent update.
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({
+    event: 'consent_update',
+    analytics_consent: prefs.analytics ? 'granted' : 'denied',
+    marketing_consent: prefs.marketing ? 'granted' : 'denied',
+  })
+}
+
 // ------ COMPONENT ------
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
   const [showPrefs, setShowPrefs] = useState(false)
-  const [prefs, setPrefs] = useState<ConsentPrefs>({ analytics: false, marketing: false })
+  const [prefs, setPrefs] = useState<ConsentPrefs>(NOTHING)
+  const [notice, setNotice] = useState(false)
+  // Aperto da "Cookie Preferences": la scelta c'è già, e la × la lascia com'è.
+  const [reopened, setReopened] = useState(false)
+  // Quello che sta girando in questa pagina, per riconoscere un sì ritirato.
+  const running = useRef<ConsentPrefs>(NOTHING)
+  const channel = useRef<BroadcastChannel | null>(null)
+  const bannerRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
 
   // Al mount: controlla se esiste già una scelta salvata
   useEffect(() => {
@@ -114,58 +203,118 @@ export default function CookieConsent() {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
+        personalization_storage: 'denied',
         wait_for_update: 500,
       })
     }
 
-    const saved = getCookie(COOKIE_NAME)
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved)
-        // Applica i consensi salvati senza mostrare il banner
-        const savedPrefs: ConsentPrefs = {
-          analytics: parsed.analytics ?? false,
-          marketing: parsed.marketing ?? false,
-        }
-        updateConsent(savedPrefs)
-        // Chi ha revocato prima di questa correzione ha ancora i cookie.
-        clearRefused(savedPrefs)
-      } catch {
-        // Cookie corrotto — mostra il banner
-        setVisible(true)
+    const choice = savedChoice()
+
+    if (choice?.version === CONSENT_VERSION) {
+      const savedPrefs: ConsentPrefs = {
+        analytics: choice.analytics === true,
+        marketing: choice.marketing === true,
       }
-    } else {
-      // Nessun cookie — primo accesso — mostra il banner
+      running.current = savedPrefs
+      updateConsent(savedPrefs)
+      // Chi ha revocato prima di questa correzione ha ancora i cookie.
+      clearRefused(savedPrefs)
+      return
+    }
+
+    // Prima visita, oppure scelta fatta su un testo che diceva meno: si riparte da no.
+    if (choice) {
+      deleteCookie(CONSENT_COOKIE)
+      clearRefused(NOTHING)
+    }
+    let cancelled = false
+    startsWithNotice().then((ok) => {
+      // Nel frattempo può aver già scelto, dal footer o in un'altra scheda.
+      if (cancelled || savedChoice()) return
+      if (ok) {
+        const analyticsOnly = { analytics: true, marketing: false }
+        running.current = analyticsOnly
+        updateConsent(analyticsOnly, false)
+        pushConsentUpdate(analyticsOnly)
+        setNotice(true)
+      }
       setVisible(true)
+    })
+    return () => {
+      cancelled = true
     }
   }, [])
 
-  const saveChoice = useCallback((state: ConsentState, consentPrefs: ConsentPrefs) => {
+  // Un sì ritirato in una scheda vale anche nelle altre.
+  useEffect(() => {
+    if (typeof BroadcastChannel === 'undefined') return
+    const tabs = new BroadcastChannel(CHANNEL)
+    tabs.onmessage = () => {
+      stopClarity()
+      reloadWithoutTrackers()
+    }
+    channel.current = tabs
+    return () => tabs.close()
+  }, [])
+
+  // Sulle pagine legali il banner non deve coprire la fine del testo.
+  useEffect(() => {
+    if (!visible || !['/privacy', '/cookie-policy'].includes(pathname)) return
+    document.body.style.paddingBottom = `${(bannerRef.current?.offsetHeight ?? 0) + 100}px`
+    return () => {
+      document.body.style.paddingBottom = ''
+    }
+  }, [visible, showPrefs, pathname])
+
+  const saveChoice = useCallback((state: ConsentState, next: ConsentPrefs) => {
+    const saved = savedChoice()
+    // Quello che gira qui più quello accettato altrove: il sì può venire da un'altra scheda.
+    const before = {
+      analytics: running.current.analytics || saved?.analytics === true,
+      marketing: running.current.marketing || saved?.marketing === true,
+    }
+    const withdrawn =
+      (before.analytics && !next.analytics) || (before.marketing && !next.marketing)
+
     const value = JSON.stringify({
       state,
-      analytics: consentPrefs.analytics,
-      marketing: consentPrefs.marketing,
-      version: POLICY_VERSION,
+      analytics: next.analytics,
+      marketing: next.marketing,
+      version: CONSENT_VERSION,
       timestamp: new Date().toISOString(),
+      // Numero casuale che lega questo sì alla sua riga nel registro.
+      ...((next.analytics || next.marketing) && { id: crypto.randomUUID() }),
     })
-    setCookie(COOKIE_NAME, value, COOKIE_DAYS)
-    updateConsent(consentPrefs)
-    clearRefused(consentPrefs)
+    setCookie(CONSENT_COOKIE, value, CONSENT_DAYS)
+    try {
+      window.localStorage.setItem(LATEST, value)
+    } catch {
+      // Archivio del browser bloccato: vale il cookie.
+    }
+    fetch('/api/consent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ choice: JSON.parse(value), replaces: saved?.id }),
+      keepalive: true,
+    }).catch(() => {})
+
+    // Prima del segnale di rifiuto, altrimenti Clarity riparte senza cookie.
+    if (before.analytics && !next.analytics) stopClarity()
+    updateConsent(next)
+    clearRefused(next)
     // Prima di consent_update: chi revoca e riaccetta nella stessa pagina
     // altrimenti resta con il pixel spento.
-    if (consentPrefs.marketing) window.fbq?.('consent', 'grant')
-    // Notifica GTM del cambio consenso per ri-attivare i Custom HTML tag
-    // (Clarity, Meta Pixel) che non si re-iniettano da soli al consent update.
-    if (typeof window !== 'undefined') {
-      window.dataLayer = window.dataLayer || []
-      window.dataLayer.push({
-        event: 'consent_update',
-        analytics_consent: consentPrefs.analytics ? 'granted' : 'denied',
-        marketing_consent: consentPrefs.marketing ? 'granted' : 'denied',
-      })
-    }
+    if (next.marketing) window.fbq?.('consent', 'grant')
+    pushConsentUpdate(next)
+    running.current = next
     setVisible(false)
     setShowPrefs(false)
+    setNotice(false)
+
+    if (withdrawn) {
+      channel.current?.postMessage('withdrawn')
+      reloadWithoutTrackers()
+    }
   }, [])
 
   const handleAcceptAll = useCallback(() => {
@@ -173,35 +322,30 @@ export default function CookieConsent() {
   }, [saveChoice])
 
   const handleRejectAll = useCallback(() => {
-    saveChoice('rejected_all', { analytics: false, marketing: false })
+    saveChoice('rejected_all', NOTHING)
   }, [saveChoice])
 
   const handleSavePrefs = useCallback(() => {
     saveChoice('custom', prefs)
   }, [saveChoice, prefs])
 
-  // X in alto a destra = chiude senza accettare (= rifiuto)
   const handleClose = useCallback(() => {
-    saveChoice('rejected_all', { analytics: false, marketing: false })
-  }, [saveChoice])
+    if (!reopened) {
+      saveChoice('rejected_all', NOTHING)
+      return
+    }
+    setVisible(false)
+    setShowPrefs(false)
+  }, [saveChoice, reopened])
 
   // Funzione pubblica per riaprire il banner dalle Cookie Preferences nel footer
   useEffect(() => {
     if (typeof window !== 'undefined') {
       (window as any).__reopenCookieConsent = () => {
-        // Carica le preferenze correnti
-        const saved = getCookie(COOKIE_NAME)
-        if (saved) {
-          try {
-            const parsed = JSON.parse(saved)
-            setPrefs({
-              analytics: parsed.analytics ?? false,
-              marketing: parsed.marketing ?? false,
-            })
-          } catch {
-            setPrefs({ analytics: false, marketing: false })
-          }
-        }
+        // Con il solo avviso non c'è ancora una scelta: le caselle partono spente.
+        const saved = savedChoice()
+        setPrefs({ analytics: saved?.analytics === true, marketing: saved?.marketing === true })
+        setReopened(saved !== null)
         setShowPrefs(true)
         setVisible(true)
       }
@@ -211,13 +355,13 @@ export default function CookieConsent() {
   if (!visible) return null
 
   return (
-    <div className="cc-overlay" role="dialog" aria-label="Cookie consent" aria-modal="true">
-      <div className="cc-banner">
+    <div className="cc-overlay" role="dialog" aria-label="Cookie consent">
+      <div className="cc-banner" ref={bannerRef}>
         {/* X button — requisito Garante */}
         <button
           className="cc-close"
           onClick={handleClose}
-          aria-label="Close without accepting"
+          aria-label={reopened ? 'Close and keep my current choice' : 'Close without accepting'}
         >
           ×
         </button>
@@ -226,45 +370,40 @@ export default function CookieConsent() {
           /* ---------- VISTA PRINCIPALE ---------- */
           <>
             <div className="cc-text">
-              <p className="cc-title">Your Privacy</p>
+              <p className="cc-title">Your privacy</p>
               <p className="cc-body">
-                We use cookies to analyse site traffic and enhance your experience. 
-                You can accept, reject, or customise your preferences. Your choice 
-                is saved for 6 months.{' '}
+                {notice
+                  ? 'Google Analytics is on, to show us which pages couples read: you can turn it off now or at any time. With your consent, Microsoft Clarity, Meta and Google also receive data about your visit. When we run ads, Google and Meta measure them and show them to past visitors (ads personalisation). Closing this with × turns everything off except essential cookies. '
+                  : 'With your consent, Google, Microsoft Clarity and Meta use cookies and receive data about your visit, to see which pages couples read. When we run ads, Google and Meta also measure them and show them to past visitors (ads personalisation). Closing this with × keeps essential cookies only. '}
                 <a href="/cookie-policy" className="cc-link">Cookie Policy</a>
+                {' · '}
+                <a href="/privacy" className="cc-link">Privacy Policy</a>
               </p>
             </div>
             <div className="cc-actions">
-              <button className="cc-btn cc-btn--reject" onClick={handleRejectAll}>
-                Reject All
+              <button className="cc-btn" onClick={handleRejectAll}>
+                {notice ? 'No Thanks' : 'Reject All'}
               </button>
-              <button className="cc-btn cc-btn--accept" onClick={handleAcceptAll}>
+              <button className="cc-btn" onClick={handleAcceptAll}>
                 Accept All
               </button>
+              <button className="cc-choose" onClick={() => setShowPrefs(true)}>
+                Choose
+              </button>
             </div>
-            <button
-              className="cc-customise"
-              onClick={() => setShowPrefs(true)}
-            >
-              Customise Preferences
-            </button>
           </>
         ) : (
           /* ---------- VISTA PREFERENZE ---------- */
           <>
             <div className="cc-text">
               <p className="cc-title">Cookie Preferences</p>
-              <p className="cc-body">
-                Choose which cookie categories to allow. Essential cookies cannot 
-                be disabled as they are required for the site to function.
-              </p>
             </div>
             <div className="cc-prefs">
               {/* Necessari — sempre attivi, non disattivabili */}
               <div className="cc-pref-row">
                 <div className="cc-pref-info">
                   <span className="cc-pref-name">Essential</span>
-                  <span className="cc-pref-desc">Required for site functionality</span>
+                  <span className="cc-pref-desc">Required for the site to work</span>
                 </div>
                 <div className="cc-toggle cc-toggle--locked">
                   <span className="cc-toggle-label">Always on</span>
@@ -274,11 +413,15 @@ export default function CookieConsent() {
               <div className="cc-pref-row">
                 <div className="cc-pref-info">
                   <span className="cc-pref-name">Analytics</span>
-                  <span className="cc-pref-desc">Google Analytics, Microsoft Clarity</span>
+                  <span className="cc-pref-desc">
+                    Google Analytics and Microsoft Clarity. Which pages are read and where visitors
+                    get stuck, including recordings of clicks and scrolling.
+                  </span>
                 </div>
                 <label className="cc-toggle-switch">
                   <input
                     type="checkbox"
+                    aria-label="Analytics"
                     checked={prefs.analytics}
                     onChange={(e) => setPrefs((p) => ({ ...p, analytics: e.target.checked }))}
                   />
@@ -289,11 +432,16 @@ export default function CookieConsent() {
               <div className="cc-pref-row">
                 <div className="cc-pref-info">
                   <span className="cc-pref-name">Marketing</span>
-                  <span className="cc-pref-desc">Advertising and remarketing cookies</span>
+                  <span className="cc-pref-desc">
+                    Meta and Google. They receive data about your visit. When we run ads, they
+                    measure how the ads perform and show them to past visitors. If you send us an
+                    enquiry, Meta also receives your email, phone number and name in hashed form.
+                  </span>
                 </div>
                 <label className="cc-toggle-switch">
                   <input
                     type="checkbox"
+                    aria-label="Marketing"
                     checked={prefs.marketing}
                     onChange={(e) => setPrefs((p) => ({ ...p, marketing: e.target.checked }))}
                   />
@@ -302,10 +450,10 @@ export default function CookieConsent() {
               </div>
             </div>
             <div className="cc-actions">
-              <button className="cc-btn cc-btn--reject" onClick={handleRejectAll}>
+              <button className="cc-btn" onClick={handleRejectAll}>
                 Reject All
               </button>
-              <button className="cc-btn cc-btn--accept" onClick={handleSavePrefs}>
+              <button className="cc-btn" onClick={handleSavePrefs}>
                 Save Preferences
               </button>
             </div>

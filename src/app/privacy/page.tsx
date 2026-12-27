@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
       <section className="legal-page">
         <div className="legal-max">
           <h1 className="legal-title">Privacy Policy</h1>
-          <p className="legal-meta">Last updated: 15 May 2026 &middot; Policy version: 1.1</p>
+          <p className="legal-meta">Last updated: 27 December 2026 &middot; Policy version: {CONSENT_VERSION}</p>
 
           <div className="legal-body">
 
@@ -57,7 +58,7 @@ export default function PrivacyPage() {
             </ul>
 
             <h3>3b. Data collected automatically</h3>
-            <p>When you browse our website, the following data may be collected through cookies and similar technologies (only after you provide consent):</p>
+            <p>When you browse our website, the following data may be collected through cookies and similar technologies (only after you provide consent{ANALYTICS_NOTICE_LIVE && ', except Google Analytics for visitors from Australia, as explained in Section 4'}):</p>
             <ul>
               <li>IP address (anonymised by Google Analytics 4)</li>
               <li>Browser type and version</li>
@@ -67,6 +68,7 @@ export default function PrivacyPage() {
               <li>Approximate geographic location (city-level, derived from IP)</li>
               <li>Click, scroll, and interaction patterns (via Microsoft Clarity session recordings)</li>
               <li>Advertising-related data: clicks on our Meta advertisements, browsing actions on our website following an ad click, and engagement events such as form submissions or contact actions (via Meta Pixel, only with marketing cookie consent)</li>
+              <li>Estimated age, gender and interests, in aggregated form, if you are signed in to Google and have ads personalisation turned on in your Google account (via Google signals)</li>
             </ul>
 
             <h3>3c. Data we do NOT collect</h3>
@@ -93,9 +95,21 @@ export default function PrivacyPage() {
                     <td>Browsing data, cookies</td>
                     <td>Art. 6(1)(a) — Your explicit consent</td>
                   </tr>
+                  {ANALYTICS_NOTICE_LIVE && (
+                    <tr>
+                      <td>Website analytics for visitors from Australia (Google Analytics, without advertising features)</td>
+                      <td>Pages viewed, device, approximate location</td>
+                      <td>Art. 6(1)(f) — Our legitimate interest in understanding how the website is used. You can object at any time, from the banner or from &quot;Cookie Preferences&quot;</td>
+                    </tr>
+                  )}
+                  <tr>
+                    <td>Keeping proof of your cookie consent, and counting refusals</td>
+                    <td>A random number, date and time, categories accepted, policy version, country and, if you change your mind, when. No IP address and no browser details. For refusals, only a daily count</td>
+                    <td>Art. 6(1)(c) — Legal obligation to demonstrate consent (Art. 7(1) GDPR)</td>
+                  </tr>
                   <tr>
                     <td>Session recordings and heatmaps (improving user experience)</td>
-                    <td>Interaction data, anonymised browsing</td>
+                    <td>Interaction data, pages viewed</td>
                     <td>Art. 6(1)(a) — Your explicit consent</td>
                   </tr>
                   <tr>
@@ -105,7 +119,12 @@ export default function PrivacyPage() {
                   </tr>
                   <tr>
                     <td>Measuring effectiveness of our advertising on Meta platforms (Facebook, Instagram)</td>
-                    <td>Browsing data, advertising click data, form interaction events</td>
+                    <td>Browsing data, advertising click data, form interaction events; when you send us an enquiry, also your email address, phone number and name in hashed form (SHA-256), your IP address and browser, sent from our server to Meta</td>
+                    <td>Art. 6(1)(a) — Your explicit consent</td>
+                  </tr>
+                  <tr>
+                    <td>Measuring our advertising on Google and showing it to people who have visited this website, when we run ads on Google</td>
+                    <td>Browsing data, advertising identifiers</td>
                     <td>Art. 6(1)(a) — Your explicit consent</td>
                   </tr>
                   <tr>
@@ -149,7 +168,7 @@ export default function PrivacyPage() {
                 <tbody>
                   <tr>
                     <td>Google LLC (Google Analytics 4)</td>
-                    <td>Website analytics</td>
+                    <td>Website analytics and, with your consent, advertising measurement and audiences</td>
                     <td>United States</td>
                     <td>EU-US Data Privacy Framework (adequacy decision 10 July 2023)</td>
                   </tr>
@@ -170,6 +189,18 @@ export default function PrivacyPage() {
                     <td>Website hosting</td>
                     <td>United States</td>
                     <td>EU-US Data Privacy Framework</td>
+                  </tr>
+                  <tr>
+                    <td>Resend</td>
+                    <td>Delivery of the messages sent through our forms, and of our guide if you ask for it</td>
+                    <td>United States</td>
+                    <td>Standard Contractual Clauses</td>
+                  </tr>
+                  <tr>
+                    <td>Upstash Inc.</td>
+                    <td>Database for the cookie consent record and for limiting form submissions</td>
+                    <td>Ireland (EU)</td>
+                    <td>Stored in the EU</td>
                   </tr>
                   <tr>
                     <td>Sanity AS</td>
@@ -216,11 +247,11 @@ export default function PrivacyPage() {
                   </tr>
                   <tr>
                     <td>Session recordings (Clarity)</td>
-                    <td>13 months (Microsoft Clarity default)</td>
+                    <td>30 days for recordings; 9 months for clicks and heatmaps (Microsoft Clarity default)</td>
                   </tr>
                   <tr>
                     <td>Cookie consent preferences</td>
-                    <td>180 days (6 months, per Italian Data Protection Authority guidelines)</td>
+                    <td>{CONSENT_DAYS} days (6 months, per Italian Data Protection Authority guidelines), on your device and in our consent record</td>
                   </tr>
                   <tr>
                     <td>Meta Pixel data (advertising measurement, remarketing)</td>

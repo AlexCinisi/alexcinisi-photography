@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -21,7 +22,7 @@ export default function CookiePolicyPage() {
       <section className="legal-page">
         <div className="legal-max">
           <h1 className="legal-title">Cookie Policy</h1>
-          <p className="legal-meta">Last updated: 15 May 2026 &middot; Policy version: 1.1</p>
+          <p className="legal-meta">Last updated: 27 December 2026 &middot; Policy version: {CONSENT_VERSION}</p>
 
           <div className="legal-body">
 
@@ -39,13 +40,17 @@ export default function CookiePolicyPage() {
                   <tr><th>Cookie name</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>cookie_consent</td><td>alexcinisiphotography.com</td><td>Stores your cookie preference choice (accept, reject, or custom selection)</td><td>180 days</td></tr>
+                  <tr><td>cookie_consent</td><td>alexcinisiphotography.com</td><td>Stores your cookie preference choice (accept, reject, or custom selection), with its date, the policy version and, if you accept, a random number that links it to our consent record</td><td>{CONSENT_DAYS} days</td></tr>
+                  <tr><td>cookie_consent_latest (local storage)</td><td>alexcinisiphotography.com</td><td>A copy of your latest choice, so that an older one never replaces it</td><td>{CONSENT_DAYS} days; removed on your first visit after that</td></tr>
                 </tbody>
               </table>
             </div>
 
             <h3>2b. Analytics Cookies</h3>
-            <p>These cookies help us understand how visitors interact with our website by collecting anonymous usage data. They are set <strong>only after you provide consent</strong>.</p>
+            <p>These cookies help us understand how visitors interact with our website by collecting usage data. They are set <strong>only after you provide consent</strong>{ANALYTICS_NOTICE_LIVE && ', except as described below for visitors from Australia'}.</p>
+            {ANALYTICS_NOTICE_LIVE && (
+              <p>If you visit from <strong>Australia</strong>, Google Analytics starts when you open the website, without advertising features, and the banner tells you so. You can turn it off at once with &quot;No Thanks&quot;, or at any time from &quot;Cookie Preferences&quot;. Microsoft Clarity, Meta and Google advertising still wait for your consent.</p>
+            )}
             <div className="legal-table-wrap">
               <table className="legal-table">
                 <thead>
@@ -59,7 +64,7 @@ export default function CookiePolicyPage() {
             </div>
 
             <h3>2c. Analytics Cookies — Session Recordings and Heatmaps</h3>
-            <p>These cookies enable Microsoft Clarity to record anonymised user sessions and generate heatmaps, helping us identify usability issues and improve the site experience. They are set <strong>only after you provide consent</strong>.</p>
+            <p>These cookies enable Microsoft Clarity to record user sessions and generate heatmaps, helping us identify usability issues and improve the site experience. They are set <strong>only after you provide consent</strong>.</p>
             <div className="legal-table-wrap">
               <table className="legal-table">
                 <thead>
@@ -77,7 +82,7 @@ export default function CookiePolicyPage() {
             </div>
 
             <h3>2d. Marketing Cookies</h3>
-            <p>These cookies enable us to measure the effectiveness of our advertising on Meta platforms (Facebook and Instagram), build remarketing audiences, and optimise our ad campaigns. They are set <strong>only after you provide consent</strong> through the Marketing category in our cookie banner.</p>
+            <p>These cookies enable us to measure the effectiveness of our advertising on Meta platforms (Facebook and Instagram) and on Google, build remarketing audiences, and optimise our ad campaigns. They are set <strong>only after you provide consent</strong> through the Marketing category in our cookie banner.</p>
             <div className="legal-table-wrap">
               <table className="legal-table">
                 <thead>
@@ -91,6 +96,7 @@ export default function CookiePolicyPage() {
               </table>
             </div>
             <p>Meta Pixel collects information about your browsing on our website (pages visited, actions taken, device information, IP address) and transmits it to Meta for advertising measurement, remarketing, and ad optimisation purposes. Data is processed by Meta Platforms Ireland Ltd. (data controller for EU users) and may be transferred to Meta Platforms Inc. in the United States under the EU-US Data Privacy Framework.</p>
+            <p>If you accept both Analytics and Marketing, Google also receives data about your visit for advertising, through Google Analytics. We use it only when we run ads on Google, to measure them and to show them to people who have visited this website. See <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">how Google uses this data</a>.</p>
             <p>For detailed information on how Meta uses this data, please refer to Meta&apos;s <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://www.facebook.com/policies/cookies/" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.</p>
 
             <h2>3. Third-Party Cookies</h2>
@@ -108,12 +114,14 @@ export default function CookiePolicyPage() {
             <h3>4a. Through our cookie banner</h3>
             <p>When you first visit our website, a cookie consent banner is displayed. You can:</p>
             <ul>
+              {ANALYTICS_NOTICE_LIVE && <li><strong>No Thanks</strong> — Shown instead of &quot;Reject All&quot; where Google Analytics starts with a notice: it turns everything off except essential cookies</li>}
               <li><strong>Accept All</strong> — Enable all cookie categories (analytics and marketing)</li>
               <li><strong>Reject All</strong> — Block all non-essential cookies</li>
-              <li><strong>Customise Preferences</strong> — Choose which categories to enable or disable</li>
+              <li><strong>Choose</strong> — Pick which categories to enable or disable</li>
             </ul>
-            <p>Your choice is saved for <strong>180 days</strong> (6 months). After this period, you will be asked again.</p>
-            <p>You can change your preferences at any time by clicking the <strong>&quot;Cookie Preferences&quot;</strong> link in the website footer.</p>
+            <p>Closing the banner with × before making a choice counts as &quot;Reject All&quot;.</p>
+            <p>Your choice is saved for <strong>{CONSENT_DAYS} days</strong> (6 months). After this period, you will be asked again.</p>
+            <p>You can change your preferences at any time by clicking the <strong>&quot;Cookie Preferences&quot;</strong> link in the website footer. When you withdraw a consent, the page reloads, also in other tabs of this website open in the same browser, so that the tools you turned off are no longer loaded. While the page closes, a last message may still leave: to Microsoft with what was recorded up to that moment, to Google to close the visit, to Meta with the click that withdrew your consent.</p>
 
             <h3>4b. Through your browser settings</h3>
             <p>You can also manage cookies directly through your browser. Below are links to cookie management instructions for common browsers:</p>
@@ -128,11 +136,10 @@ export default function CookiePolicyPage() {
             <h2>5. Google Consent Mode v2</h2>
             <p>Our website uses Google Consent Mode v2 to ensure that Google Analytics and other Google services respect your cookie choices. This means:</p>
             <ul>
-              <li><strong>Before you make a choice:</strong> All analytics and marketing cookies are blocked by default. No tracking data is collected.</li>
-              <li><strong>If you accept analytics cookies:</strong> Google Analytics begins collecting anonymised usage data.</li>
-              <li><strong>If you reject cookies:</strong> No analytics or marketing cookies are set. Your browsing remains completely private.</li>
+              <li><strong>Before you make a choice:</strong> All analytics and marketing cookies are blocked by default{ANALYTICS_NOTICE_LIVE && ', except Google Analytics for visitors from Australia'}.</li>
+              <li><strong>If you accept analytics cookies:</strong> Google Analytics and Microsoft Clarity begin collecting usage data.</li>
+              <li><strong>If you reject cookies:</strong> No analytics or marketing cookies are set.</li>
             </ul>
-            <p>This implementation ensures full compliance with the requirements of the Italian Data Protection Authority and the EU ePrivacy Directive.</p>
 
             <h2>6. Data Transfers</h2>
             <p>Cookies from Google and Microsoft may involve the transfer of data to servers located in the United States. These transfers are protected by the EU-US Data Privacy Framework (adequacy decision adopted by the European Commission on 10 July 2023). For more information, see Section 7 of our <Link href="/privacy">Privacy Policy</Link>.</p>

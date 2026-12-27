@@ -3599,7 +3599,7 @@ a.journal-credit-name:hover {
   right: 0;
   z-index: 150; /* sopra sticky-mob (99), sotto menu-overlay (201) */
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 0 24px 24px;
   pointer-events: none;
   animation: ccSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -3624,32 +3624,34 @@ a.journal-credit-name:hover {
   background: var(--white);
   border: 1px solid var(--rule);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
-  padding: 32px 36px 28px;
+  padding: 20px 24px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
 }
 
 .cc-close {
   position: absolute;
-  top: 12px;
-  right: 14px;
-  width: 28px;
-  height: 28px;
+  top: 4px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
   border: none;
   background: none;
-  font-size: 1.15rem;
-  color: var(--mid);
+  font-size: 1.5rem;
+  color: var(--ink);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.25s;
+  transition: opacity 0.3s;
   line-height: 1;
 }
 .cc-close:hover {
-  color: var(--ink);
+  opacity: 0.6;
 }
 
 .cc-text {
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .cc-title {
@@ -3658,12 +3660,12 @@ a.journal-credit-name:hover {
   font-size: 0.9rem;
   letter-spacing: -0.01em;
   color: var(--ink);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .cc-body {
-  font-size: 0.78rem;
-  line-height: 1.75;
+  font-size: 0.76rem;
+  line-height: 1.55;
   color: var(--charcoal);
   font-weight: 300;
 }
@@ -3681,60 +3683,41 @@ a.journal-credit-name:hover {
 /* ---------- Bottoni principali ---------- */
 .cc-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
 }
 
 .cc-btn {
   flex: 1;
-  font-family: var(--font-redhat), "Red Hat Display", sans-serif;
+  font-family: inherit;
   font-weight: 400;
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 13px 16px;
+  padding: 13px 10px;
   cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s;
-  border: 1px solid;
-}
-
-/* ACCEPT e REJECT stessa dimensione, colore, prominenza — REQUISITO GARANTE */
-.cc-btn--accept {
+  transition: opacity 0.3s;
   background: var(--ink);
   color: var(--white);
-  border-color: var(--ink);
+  border: 1px solid var(--ink);
 }
-.cc-btn--accept:hover {
-  background: var(--charcoal);
-  border-color: var(--charcoal);
-}
-
-.cc-btn--reject {
-  background: var(--white);
-  color: var(--ink);
-  border-color: var(--ink);
-}
-.cc-btn--reject:hover {
-  background: var(--off-white);
-}
-
-.cc-customise {
-  display: block;
-  width: 100%;
-  text-align: center;
+/* Accettare e rifiutare hanno sempre lo stesso stile: "uguali dimensioni, enfasi
+   e colori" (Garante 2021, §7.1). "Choose" è un terzo comando, e può essere testo. */
+.cc-choose {
+  padding: 13px 10px;
   background: none;
   border: none;
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--mid);
   cursor: pointer;
-  padding: 8px 0 0;
-  transition: color 0.25s;
-}
-.cc-customise:hover {
+  font-size: 0.8rem;
+  font-weight: 300;
   color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.3s;
+}
+.cc-choose:hover,
+.cc-btn:hover {
+  opacity: 0.6;
 }
 
 /* ---------- Pannello Preferenze ---------- */
@@ -3746,6 +3729,7 @@ a.journal-credit-name:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   padding: 12px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -3767,8 +3751,9 @@ a.journal-credit-name:hover {
 }
 
 .cc-pref-desc {
-  font-size: 0.65rem;
-  color: var(--mid);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--charcoal);
   font-weight: 300;
 }
 
@@ -3817,6 +3802,10 @@ a.journal-credit-name:hover {
   transition: transform 0.25s;
   border-radius: 50%;
 }
+.cc-toggle-switch input:focus-visible + .cc-toggle-slider {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 .cc-toggle-switch input:checked + .cc-toggle-slider {
   background: var(--ink);
 }
@@ -3830,10 +3819,12 @@ a.journal-credit-name:hover {
     padding: 0 12px 80px; /* sopra sticky-mob CTA */
   }
   .cc-banner {
-    padding: 26px 24px 22px;
+    padding: 16px 18px;
+    max-height: calc(100dvh - 104px);
   }
-  .cc-actions {
-    flex-direction: column;
+  .cc-btn {
+    padding: 14px 4px;
+    letter-spacing: 0.1em;
   }
 }
 
