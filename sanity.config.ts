@@ -1,6 +1,7 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemas'
+import { structure } from './src/sanity/structure'
 
 // Tipi di cui esiste UN documento solo: sono pagine, non collezioni. Il sito
 // li legge con `*[_type == "..."][0]`, quindi un secondo documento non e' una
@@ -27,7 +28,7 @@ export default defineConfig({
 
     basePath: '/studio',
 
-    plugins: [structureTool()],
+    plugins: [structureTool({ structure })],
 
     schema: {
         types: schemaTypes,
