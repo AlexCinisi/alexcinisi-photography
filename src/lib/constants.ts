@@ -20,7 +20,7 @@ export const PORTFOLIO_HOME = [
 export const ADS_TRUST_BAR_WEDDING = [
   { number: '30+', label: 'Weddings Captured' },
   { number: '15+', label: 'Countries' },
-  { number: '5★', label: 'Client Reviews' },
+  { number: '5.0', label: 'Wezoree · 10 reviews' },
   { label: 'Film + Digital', sublabel: 'Artistry' },
   { label: 'IT · EN', sublabel: 'Bilingual Service' },
 ]
@@ -28,7 +28,7 @@ export const ADS_TRUST_BAR_WEDDING = [
 export const ADS_TRUST_BAR_PROPOSAL = [
   { number: '30+', label: 'Proposals & Elopements' },
   { number: '15+', label: 'Countries' },
-  { number: '5★', label: 'Client Reviews' },
+  { number: '5.0', label: 'Wezoree · 10 reviews' },
   { label: 'Film + Digital', sublabel: 'Artistry' },
   { label: 'IT · EN', sublabel: 'Bilingual' },
 ]

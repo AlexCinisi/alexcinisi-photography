@@ -221,7 +221,7 @@ export default async function ProposalAdsPage() {
                   <div className="ads-testimonial-stars">★★★★★</div>
                   <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
                   <p className="ads-testimonial-author">{t.flag} {t.author}</p>
-                  <p className="ads-testimonial-location">{t.location}</p>
+                  {t.location && <p className="ads-testimonial-location">{t.location}</p>}
                 </div>
               ))}
             </div>

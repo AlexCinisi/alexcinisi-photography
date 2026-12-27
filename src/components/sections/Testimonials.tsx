@@ -9,10 +9,6 @@ interface TestimonialItem {
     coupleName?: string;
     location?: string;
     rating?: number;
-    source?: string;
-    sourceUrl?: string;
-    reviewDate?: string;
-    translatedFrom?: string;
 }
 
 interface TestimonialsProps {
@@ -23,9 +19,6 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
     const name = item.author || item.coupleName;
     const flag = item.flag || item.countryFlag;
     const stars = item.rating ? '★ '.repeat(Math.round(item.rating)).trim() : null;
-    const meta = [item.location, item.translatedFrom ? `Translated from ${item.translatedFrom}` : null]
-        .filter(Boolean)
-        .join(' · ');
     return (
         <div className="tcard">
             {flag && <span className="tcard-flag">{flag}</span>}
@@ -33,13 +26,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             <p className="tcard-quote"><em>&ldquo;{item.quote}&rdquo;</em></p>
             <div className="tcard-auth">
                 {name && <strong>{name}</strong>}
-                {meta && <span>{meta}</span>}
-                {item.source && item.sourceUrl && (
-                    <span>
-                        {meta && ' · '}
-                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Read{'\u00a0'}on{'\u00a0'}{item.source}</a>
-                    </span>
-                )}
+                {item.location && <span>{item.location}</span>}
             </div>
         </div>
     );

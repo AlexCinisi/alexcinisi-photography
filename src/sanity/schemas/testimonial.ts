@@ -9,8 +9,8 @@ export default defineType({
     fields: [
         defineField({ name: 'coupleName', title: 'Nome come pubblicato nella recensione', type: 'string', validation: (Rule) => Rule.required(), description: 'Es. "Gaia V." — esattamente come compare sulla piattaforma.' }),
         defineField({ name: 'quote', title: 'Testo', type: 'text', rows: 5, validation: (Rule) => Rule.required(), description: 'Testo della recensione. Se lo traduci, traduzione fedele: puoi accorciare solo con [...] e senza cambiare il senso.' }),
-        defineField({ name: 'translatedFrom', title: 'Tradotto da', type: 'string', options: { list: ['Italian', 'German', 'French', 'Spanish'] }, description: 'Lascia vuoto se il testo è nella lingua originale.' }),
-        defineField({ name: 'source', title: 'Piattaforma', type: 'string', options: { list: ['Wezoree', 'matrimonio.com', 'Google'] }, validation: (Rule) => Rule.required() }),
+        defineField({ name: 'translatedFrom', title: 'Tradotto da', type: 'string', options: { list: ['Italian', 'German', 'French', 'Spanish'] }, description: 'Lascia vuoto se il testo è nella lingua originale. Resta qui come promemoria, sul sito non si vede.' }),
+        defineField({ name: 'source', title: 'Piattaforma', type: 'string', options: { list: ['Wezoree', 'matrimonio.com', 'Google', 'Airbnb'] }, validation: (Rule) => Rule.required() }),
         defineField({ name: 'sourceUrl', title: 'Link alla fonte', type: 'url', validation: (Rule) => Rule.required().uri({ scheme: ['https'] }), description: 'Pagina pubblica dove si legge la recensione.' }),
         defineField({ name: 'reviewDate', title: 'Data della recensione', type: 'date', validation: (Rule) => Rule.required() }),
         defineField({ name: 'rating', title: 'Voto', type: 'number', validation: (Rule) => Rule.min(1).max(5), description: 'Solo se la piattaforma lo mostra.' }),

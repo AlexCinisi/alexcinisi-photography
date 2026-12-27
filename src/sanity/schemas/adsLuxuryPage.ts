@@ -120,7 +120,7 @@ export default defineType({
             validation: Rule => Rule.required().warning('Alt text mancante — penalizza SEO. Es: Sposi a Taormina'),
             description: 'Testo alternativo per SEO e accessibilità.',
           }),
-          defineField({ name: 'caption', title: 'Caption', type: 'string', description: 'Es: "Marina & James · Villa Valguarnera"' }),
+          defineField({ name: 'caption', title: 'Caption', type: 'string', description: 'Es: "Amber & Art · Villa Igiea, Palermo"' }),
         ],
       }],
       validation: Rule => Rule.max(3),

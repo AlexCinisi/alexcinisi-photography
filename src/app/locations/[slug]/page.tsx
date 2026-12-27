@@ -270,11 +270,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             quote: t.quote,
             coupleName: t.coupleName,
             location: t.location,
-            rating: t.rating,
-            source: t.source,
-            sourceUrl: t.sourceUrl,
-            reviewDate: t.reviewDate,
-            translatedFrom: t.translatedFrom
+            rating: t.rating
           }))}
         />
       )}

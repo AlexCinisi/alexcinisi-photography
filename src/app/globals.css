@@ -1491,13 +1491,6 @@ nav.scrolled .nav-logo img {
   color: var(--mid);
 }
 
-.tcard-auth a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-
 
 /* --- STORIES --- */
 .stories-intro-section {

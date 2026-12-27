@@ -97,47 +97,33 @@ export default async function LuxuryWeddingAdsPage() {
       )}
 
       {/* Selected Work */}
-      <section className="ads-section" style={{ textAlign: 'center' }}>
-        <div className="ads-eyebrow"><span>Selected Work</span></div>
-        <h2 className="ads-h2">A Curated Selection of <em>Destination Weddings</em></h2>
-        <div className="ads-images-row">
-          {(data?.selectedWork && data.selectedWork.length > 0)
-            ? data.selectedWork.map((img: any, i: number) => (
-                <div key={i}>
-                  <div className="ads-image-placeholder" style={{ position: 'relative' }}>
-                    <Image
-                      src={urlFor(img).width(600).height(800).auto('format').quality(80).url()}
-                      alt={img.alt || `Wedding photo ${i + 1}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      style={{
-                        objectFit: 'cover',
-                        objectPosition: img.hotspot
-                          ? `${img.hotspot.x * 100}% ${img.hotspot.y * 100}%`
-                          : '50% 50%',
-                      }}
-                    />
-                  </div>
-                  {img.caption && <p className="ads-image-caption">{img.caption}</p>}
+      {data?.selectedWork?.length > 0 && (
+        <section className="ads-section" style={{ textAlign: 'center' }}>
+          <div className="ads-eyebrow"><span>Selected Work</span></div>
+          <h2 className="ads-h2">A Curated Selection of <em>Destination Weddings</em></h2>
+          <div className="ads-images-row">
+            {data.selectedWork.map((img: any, i: number) => (
+              <div key={i}>
+                <div className="ads-image-placeholder" style={{ position: 'relative' }}>
+                  <Image
+                    src={urlFor(img).width(600).height(800).auto('format').quality(80).url()}
+                    alt={img.alt || `Wedding photo ${i + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    style={{
+                      objectFit: 'cover',
+                      objectPosition: img.hotspot
+                        ? `${img.hotspot.x * 100}% ${img.hotspot.y * 100}%`
+                        : '50% 50%',
+                    }}
+                  />
                 </div>
-              ))
-            : <>
-                <div>
-                  <div className="ads-image-placeholder">Photo 1</div>
-                  <p className="ads-image-caption">Marina &amp; James · Villa Valguarnera, Bagheria</p>
-                </div>
-                <div>
-                  <div className="ads-image-placeholder">Photo 2</div>
-                  <p className="ads-image-caption">Sophie &amp; David · Taormina, Full Day</p>
-                </div>
-                <div>
-                  <div className="ads-image-placeholder">Photo 3</div>
-                  <p className="ads-image-caption">Lucia &amp; Marco · Tonnara di Scopello</p>
-                </div>
-              </>
-          }
-        </div>
-      </section>
+                {img.caption && <p className="ads-image-caption">{img.caption}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* The Experience — dark section with 3 pillars */}
       <section className="ads-section-dark">
@@ -236,7 +222,7 @@ export default async function LuxuryWeddingAdsPage() {
                   <div className="ads-testimonial-stars">★★★★★</div>
                   <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
                   <p className="ads-testimonial-author">{t.flag} {t.author}</p>
-                  <p className="ads-testimonial-location">{t.location}</p>
+                  {t.location && <p className="ads-testimonial-location">{t.location}</p>}
                 </div>
               ))}
             </div>
