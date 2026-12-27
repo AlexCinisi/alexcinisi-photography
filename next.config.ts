@@ -24,17 +24,21 @@ const nextConfig: NextConfig = {
             // Ads redirects — preserve old WordPress URLs
             {
               source: '/luxury-destination-wedding-photography-in-sicily',
-              destination: '/ads/luxury-destination-wedding-sicily',
+              destination: '/',
               permanent: true,
             },
             {
               source: '/proposal-in-sicily',
-              destination: '/ads/proposal-sicily',
+              destination: '/proposal-photography-sicily',
               permanent: true,
             },
             // WordPress stories → journal
             { source: '/villa-igiea-wedding-a-luxury-love-story', destination: '/journal/villa-igiea-wedding', permanent: true },
             { source: '/sea-club-terrasini-wedding-a-timeless-pastel-sunset-celebration', destination: '/journal/sea-club-terrasini-wedding', permanent: true },
+            // Indirizzi mai esistiti, ma visitati (Vercel Analytics, dicembre 2026)
+            { source: '/portfolio', destination: '/journal', permanent: true },
+            { source: '/proposal', destination: '/proposal-photography-sicily', permanent: true },
+            { source: '/villa-igiea-wedding', destination: '/journal/villa-igiea-wedding', permanent: true },
             { source: '/proposal-in-sicily-kevin-and-safia', destination: '/journal/proposal-sicily-kevin-safia', permanent: true },
             { source: '/engagement-session-at-villa-igiea', destination: '/journal/engagement-villa-igiea', permanent: true },
             { source: '/discover-the-wedding-at-villa-alliata-cardillo', destination: '/journal/villa-alliata-cardillo-wedding', permanent: true },
