@@ -20,7 +20,6 @@ import {
   ADS_PILLARS_PROPOSAL,
   ADS_LOCATIONS_PROPOSAL,
   ADS_HOW_IT_WORKS,
-  ADS_TESTIMONIALS,
 } from '@/lib/constants'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -212,21 +211,23 @@ export default async function ProposalAdsPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="ads-section">
-        <div style={{ maxWidth: 1100, margin: '0 auto', textAlign: 'center' }}>
-          <h2 className="ads-h2">Words From <em>Happy Couples</em></h2>
-          <div className="ads-testimonials-grid" style={{ marginTop: 48 }}>
-            {(data?.testimonials || ADS_TESTIMONIALS).map((t: any, i: number) => (
-              <div key={i} className="ads-testimonial-card">
-                <div className="ads-testimonial-stars">★★★★★</div>
-                <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
-                <p className="ads-testimonial-author">{t.flag} {t.author}</p>
-                <p className="ads-testimonial-location">{t.location}</p>
-              </div>
-            ))}
+      {data?.testimonials?.length > 0 && (
+        <section className="ads-section">
+          <div style={{ maxWidth: 1100, margin: '0 auto', textAlign: 'center' }}>
+            <h2 className="ads-h2">Words From <em>Happy Couples</em></h2>
+            <div className="ads-testimonials-grid" style={{ marginTop: 48 }}>
+              {data.testimonials.map((t: any, i: number) => (
+                <div key={i} className="ads-testimonial-card">
+                  <div className="ads-testimonial-stars">★★★★★</div>
+                  <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="ads-testimonial-author">{t.flag} {t.author}</p>
+                  <p className="ads-testimonial-location">{t.location}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Form — customized for proposals */}
       <AdsForm

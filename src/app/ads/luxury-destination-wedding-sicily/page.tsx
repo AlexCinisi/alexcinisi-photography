@@ -13,7 +13,6 @@ import { urlFor } from '@/lib/sanity/image'
 
 import {
   ADS_TRUST_BAR_WEDDING,
-  ADS_TESTIMONIALS,
   ADS_INVESTMENT_WEDDING,
   ADS_PILLARS_WEDDING,
 } from '@/lib/constants'
@@ -227,21 +226,23 @@ export default async function LuxuryWeddingAdsPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="ads-section-grey">
-        <div style={{ maxWidth: 1100, margin: '0 auto', textAlign: 'center' }}>
-          <h2 className="ads-h2">Words From <em>International Couples</em></h2>
-          <div className="ads-testimonials-grid" style={{ marginTop: 48 }}>
-            {(data?.testimonials || ADS_TESTIMONIALS).map((t: any, i: number) => (
-              <div key={i} className="ads-testimonial-card">
-                <div className="ads-testimonial-stars">★★★★★</div>
-                <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
-                <p className="ads-testimonial-author">{t.flag} {t.author}</p>
-                <p className="ads-testimonial-location">{t.location}</p>
-              </div>
-            ))}
+      {data?.testimonials?.length > 0 && (
+        <section className="ads-section-grey">
+          <div style={{ maxWidth: 1100, margin: '0 auto', textAlign: 'center' }}>
+            <h2 className="ads-h2">Words From <em>International Couples</em></h2>
+            <div className="ads-testimonials-grid" style={{ marginTop: 48 }}>
+              {data.testimonials.map((t: any, i: number) => (
+                <div key={i} className="ads-testimonial-card">
+                  <div className="ads-testimonial-stars">★★★★★</div>
+                  <p className="ads-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
+                  <p className="ads-testimonial-author">{t.flag} {t.author}</p>
+                  <p className="ads-testimonial-location">{t.location}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Form */}
       <AdsForm

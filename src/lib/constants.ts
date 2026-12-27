@@ -33,27 +33,6 @@ export const ADS_TRUST_BAR_PROPOSAL = [
   { label: 'IT · EN', sublabel: 'Bilingual' },
 ]
 
-export const ADS_TESTIMONIALS = [
-  {
-    quote: 'The light, the atmosphere, the emotions — everything was real and effortless. Alex made us feel comfortable, and the photos are pure magic.',
-    author: 'Julia',
-    flag: '🇺🇸',
-    location: 'Noto, Sicily',
-  },
-  {
-    quote: 'Alex captured our wedding with elegance and sensitivity. Every image feels natural, timeless and deeply emotional.',
-    author: 'Chiara & Luca',
-    flag: '🇮🇹',
-    location: 'Scopello, Sicily',
-  },
-  {
-    quote: "We couldn't have imagined a more perfect experience. Alex captured our day so naturally — we relive it every time we look at the photos.",
-    author: 'Anna & Mark',
-    flag: '🇬🇧',
-    location: 'Palermo, Sicily',
-  },
-]
-
 export const ADS_INVESTMENT_WEDDING = {
   startingPrice: '€2,500',
   range: 'Most couples invest between €2,500 – €3,500 for complete coverage.',

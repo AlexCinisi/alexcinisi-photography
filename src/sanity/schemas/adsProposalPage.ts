@@ -4,7 +4,6 @@ import {
   ADS_PILLARS_PROPOSAL,
   ADS_LOCATIONS_PROPOSAL,
   ADS_HOW_IT_WORKS,
-  ADS_TESTIMONIALS,
   ADS_TRUST_BAR_PROPOSAL
 } from '../../lib/constants'
 
@@ -263,7 +262,6 @@ export default defineType({
         })
       ],
       validation: Rule => Rule.max(3),
-      initialValue: ADS_TESTIMONIALS,
     }),
 
     // FORM

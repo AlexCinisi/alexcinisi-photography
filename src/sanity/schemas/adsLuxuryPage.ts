@@ -2,7 +2,6 @@ import { defineType, defineField, defineArrayMember } from 'sanity'
 import {
   ADS_INVESTMENT_WEDDING,
   ADS_PILLARS_WEDDING,
-  ADS_TESTIMONIALS,
   ADS_TRUST_BAR_WEDDING
 } from '../../lib/constants'
 
@@ -258,7 +257,6 @@ export default defineType({
         })
       ],
       validation: Rule => Rule.max(3),
-      initialValue: ADS_TESTIMONIALS,
     }),
 
     // FORM
