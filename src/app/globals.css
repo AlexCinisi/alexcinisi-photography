@@ -2890,10 +2890,11 @@ footer {
 .journal-card:hover .journal-card-img img {
   transform: scale(1.03);
 }
-.journal-card-info h3 {
+.journal-card-info h2 {
   font-family: 'Red Hat Display', sans-serif;
   font-weight: 400;
   font-size: .82rem;
+  line-height: normal; /* la regola base h2 è 1.06: qui stringerebbe le schede */
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink);

@@ -34,6 +34,7 @@ const jost = Jost({
 
 export async function generateMetadata(): Promise<Metadata> {
     const data = await sanityClient.fetch(siteLogoQuery).catch(() => null);
+    const faviconUrl = data?.favicon?.asset?.url;
 
     return {
         metadataBase: new URL('https://alexcinisiphotography.com'),
@@ -44,13 +45,15 @@ export async function generateMetadata(): Promise<Metadata> {
         description:
             "Luxury destination wedding photographer based in Sicily. Editorial film & digital photography for refined couples worldwide.",
         icons: {
-            icon: data?.favicon?.asset?.url
-                ? [
-                    { url: data.favicon.asset.url, sizes: '32x32', type: 'image/png' },
-                    { url: data.favicon.asset.url, sizes: '16x16', type: 'image/png' },
-                ]
-                : '/favicon.ico',
-            apple: data?.appleTouchIcon?.asset?.url || data?.favicon?.asset?.url || '/apple-icon.png',
+            icon: !faviconUrl
+                ? '/favicon.ico'
+                : faviconUrl.endsWith('.svg')
+                    ? [{ url: faviconUrl, sizes: 'any', type: 'image/svg+xml' }]
+                    : [
+                        { url: faviconUrl, sizes: '32x32', type: 'image/png' },
+                        { url: faviconUrl, sizes: '16x16', type: 'image/png' },
+                    ],
+            apple: data?.appleTouchIcon?.asset?.url || faviconUrl || '/apple-icon.png',
         },
         openGraph: {
             title: "Alex Cinisi Photography — Luxury Wedding Photographer in Sicily",

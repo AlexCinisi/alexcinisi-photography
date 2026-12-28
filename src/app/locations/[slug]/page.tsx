@@ -241,7 +241,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           label={data.calloutLabel}
           title={<span dangerouslySetInnerHTML={{ __html: data.calloutTitle }} />}
           content={data.calloutText ? <PortableText value={data.calloutText} /> : null}
-          imageAlt={data.calloutImage?.alt}
+          imageAlt={`Wedding photography at ${data.venueName}, ${data.region || 'Sicily'}`}
           image={data.calloutImage}
         />
       )}

@@ -79,7 +79,7 @@ export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
                   )}
                 </div>
                 <div className="journal-card-info">
-                  <h3>{post.coupleName}</h3>
+                  <h2>{post.coupleName}</h2>
                   <p>{post.location}</p>
                 </div>
               </Link>
