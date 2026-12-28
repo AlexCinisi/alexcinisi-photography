@@ -91,6 +91,21 @@ export default function ContactForm({
     // Refs for scrolling to errors
     const formRef = useRef<HTMLFormElement>(null);
 
+    // Turnstile pesa oltre 1 MB: si carica quando il modulo è a una schermata di
+    // distanza, o al primo focus. Una volta montato resta montato.
+    const [turnstileNeeded, setTurnstileNeeded] = useState(false);
+    useEffect(() => {
+        const form = formRef.current;
+        if (!form) return;
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            setTurnstileNeeded(true);
+            observer.disconnect();
+        }, { rootMargin: '100% 0px' });
+        observer.observe(form);
+        return () => observer.disconnect();
+    }, []);
+
     // Derivare tutto dalla variant
     const isCompact = variant === 'compact';
     const isFull = variant === 'full';
@@ -312,7 +327,7 @@ export default function ContactForm({
     );
 
     const formContent = (
-        <form onSubmit={handleSubmit} onPointerDown={handlePointerDown} ref={formRef}>
+        <form onSubmit={handleSubmit} onPointerDown={handlePointerDown} onFocus={() => setTurnstileNeeded(true)} ref={formRef}>
             {/* ── ABOUT YOU ── */}
             {showGroupLabels && <div className="form-group-label">About you</div>}
 
@@ -488,16 +503,18 @@ export default function ContactForm({
 
             {/* Cloudflare Turnstile — verifica anti-bot */}
             <div style={{ gridColumn: '1 / -1', marginTop: '8px' }}>
-                <Turnstile
-                    sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
-                    onVerify={(token, widget) => {
-                        turnstileWidget.current = widget;
-                        setTurnstileToken(token);
-                    }}
-                    onExpire={() => setTurnstileToken('')}
-                    theme="light"
-                    size="flexible"
-                />
+                {turnstileNeeded && (
+                    <Turnstile
+                        sitekey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
+                        onVerify={(token, widget) => {
+                            turnstileWidget.current = widget;
+                            setTurnstileToken(token);
+                        }}
+                        onExpire={() => setTurnstileToken('')}
+                        theme="light"
+                        size="flexible"
+                    />
+                )}
             </div>
 
             <button
