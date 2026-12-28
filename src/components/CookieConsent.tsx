@@ -259,7 +259,7 @@ export default function CookieConsent() {
 
   // Sulle pagine legali il banner non deve coprire la fine del testo.
   useEffect(() => {
-    if (!visible || !['/privacy', '/cookie-policy'].includes(pathname)) return
+    if (!visible || !['/privacy', '/it/privacy', '/cookie-policy'].includes(pathname)) return
     document.body.style.paddingBottom = `${(bannerRef.current?.offsetHeight ?? 0) + 100}px`
     return () => {
       document.body.style.paddingBottom = ''

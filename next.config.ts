@@ -56,7 +56,8 @@ const nextConfig: NextConfig = {
             { source: '/giorgio-alessia', destination: '/journal/villa-alliata-cardillo-wedding', permanent: true },
             // WordPress locale prefixes → homepage
             { source: '/it', destination: '/', permanent: true },
-            { source: '/it/:path*', destination: '/:path*', permanent: true },
+            // Tranne /it/privacy, che è una pagina vera
+            { source: '/it/:path((?!privacy$).*)', destination: '/:path', permanent: true },
             { source: '/en', destination: '/', permanent: true },
             { source: '/en/:path*', destination: '/:path*', permanent: true },
             // WordPress category pages → journal

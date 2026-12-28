@@ -3964,14 +3964,16 @@ a.journal-credit-name:hover {
   transform: rotate(45deg);
 }
 
-.legal-body a {
+.legal-body a,
+.legal-meta a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.25s;
 }
 
-.legal-body a:hover {
+.legal-body a:hover,
+.legal-meta a:hover {
   color: var(--accent-dk);
 }
 

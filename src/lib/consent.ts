@@ -2,8 +2,8 @@
 
 export const CONSENT_COOKIE = 'cookie_consent'
 export const CONSENT_DAYS = 190 // "almeno 6 mesi" possono essere 184 giorni
-// Cambia quando cambia il testo del banner: chi aveva già scelto lo rivede una volta.
-export const CONSENT_VERSION = '1.2'
+// Cambia quando cambia il testo del banner o dell'informativa: chi aveva già scelto lo rivede una volta.
+export const CONSENT_VERSION = '2.0'
 
 // Google Analytics con avviso e rifiuto, prima della scelta, nei Paesi qui sotto.
 // Prima di mettere true: in Tag Manager il tag di Clarity deve chiedere anche
