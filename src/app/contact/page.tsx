@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { client } from '@/lib/sanity/client';
 import { contactPageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { bookingBaseYear, weddingDatePlaceholder } from '@/lib/availability';
-import { urlFor } from '@/lib/sanity/image';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import ContactForm from '@/components/sections/ContactForm';
 import FinalCTA from '@/components/sections/FinalCTA';
+import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export const revalidate = 3600;
@@ -82,13 +81,12 @@ export default async function ContactPage() {
       {data?.heroImage && (
         <section className={`hero hero--contact ${heroTextDark ? 'hero--dark-text' : ''}`}>
           <div className="hero-bg">
-            <Image
-              src={urlFor(data.heroImage).fit('crop').crop('focalpoint').width(2400).quality(85).auto('format').url()}
+            <HeroImage
+              image={data.heroImage}
               alt={data.heroImage.alt || 'Contact Alex Cinisi Photography'}
-              fill
-              sizes="100vw"
-              style={{ objectFit: 'cover' }}
-              priority
+              width={2400}
+              phone={PHONE_UNDER_BREADCRUMB}
+              position="50% 50%"
             />
           </div>
           <div className="hero-content" style={{ maxWidth: 600 }}>

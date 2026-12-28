@@ -3,13 +3,14 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
+import { urlFor } from '@/lib/sanity/image';
 import {
   journalPostBySlugQuery,
   allJournalSlugsQuery,
 } from '@/lib/sanity/queries';
 import { PortableText } from '@portabletext/react';
 import Breadcrumb from '@/components/sections/Breadcrumb';
+import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import FinalCTA from '@/components/sections/FinalCTA';
 
@@ -201,11 +202,6 @@ function getImageDimensions(img: GalleryImage, targetWidth: number = 2400) {
 function getBlurData(img: GalleryImage): string | undefined {
   return img.asset?.metadata?.lqip || undefined;
 }
-
-/* ──────────────────────────────────────
-   Import hotspot helper (same used in HeroLocation)
-   ────────────────────────────────────── */
-// Using getHotspotPosition imported from '@/lib/sanity/image'
 
 /* ──────────────────────────────────────
    Page Component
@@ -471,26 +467,15 @@ export default async function JournalPostPage({
         {/* Background image — identical to HeroLocation */}
         <div className="hero-bg">
           {post.heroImage ? (
-            <Image
-              src={urlFor(post.heroImage)
-                .fit('crop')
-                .crop('focalpoint')
-                .width(2400)
-                .auto('format')
-                .quality(80)
-                .url()}
+            <HeroImage
+              image={post.heroImage}
               alt={
                 post.heroImage?.alt ||
                 `${post.coupleName} wedding at ${post.location}`
               }
-              fill
-              sizes="100vw"
-              style={{
-                objectFit: 'cover',
-                objectPosition: getHotspotPosition(post.heroImage),
-              }}
-              priority={true}
+              width={2400}
               quality={80}
+              phone={PHONE_UNDER_BREADCRUMB}
             />
           ) : (
             <div

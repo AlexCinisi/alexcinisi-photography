@@ -1,6 +1,5 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import HeroImage, { PHONE_FULL } from '@/components/ui/HeroImage'
 
 interface SvcHeroProps {
   image?: any
@@ -23,12 +22,7 @@ export default function SvcHero({
     <section className="svc-hero">
       <div className="svc-hero-bg">
         {image?.asset && (
-          <Image
-            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(80).url()}
-            alt={image.alt || lines.join(' ') || ''}
-            fill priority quality={80} sizes="100vw"
-            style={{ objectFit: 'cover', objectPosition: getHotspotPosition(image) }}
-          />
+          <HeroImage image={image} alt={image.alt || lines.join(' ') || ''} width={2400} quality={80} phone={PHONE_FULL} />
         )}
       </div>
       <div className="svc-hero-content">

@@ -2711,15 +2711,15 @@ footer {
   background: linear-gradient(to right, rgba(30,29,27,0.75) 0%, rgba(30,29,27,0.4) 50%, transparent 100%);
 }
 
-/* Home sul telefono: velo più scuro solo dietro al testo, e testo sopra la barra fissa.
-   Vale anche con heroTextDark, il cui velo laterale su uno schermo stretto non basta. */
+/* Hero sul telefono: velo più scuro solo dietro al testo, e testo sopra la barra fissa.
+   Resta fuori la storia con testo scuro, che vuole la foto chiara. */
 @media (max-width: 767px) {
-  .hero--home .hero-bg::after {
+  .hero:not(.hero--journal.hero--dark-text) .hero-bg::after {
     background: none;
   }
 
   /* Agganciato al testo, non allo schermo: copre l'occhiello anche sui telefoni corti */
-  .hero--home .hero-content::before {
+  .hero:not(.hero--journal.hero--dark-text) .hero-content::before {
     content: '';
     position: absolute;
     inset: -200px 0 0;
@@ -2727,15 +2727,31 @@ footer {
     background: linear-gradient(to bottom, transparent 0, rgba(17, 17, 16, .6) 200px);
   }
 
-  .hero--home .hero-eyebrow,
-  .hero--home .hero-sub,
-  .hero--home .btn-text {
+  .hero .hero-eyebrow,
+  .hero .hero-content .f-label,
+  .hero .hero-sub,
+  .hero .btn-text,
+  .hero:not(.hero--dark-text) .journal-hero-subtitle,
+  .hero:not(.hero--dark-text) .journal-hero-meta {
     color: rgba(250, 250, 248, .9);
   }
 
-  .hero--home .hero-content {
+  .hero .hero-content {
     width: 100%;
+    padding-bottom: 32px;
+  }
+
+  .hero--home .hero-content {
     padding-bottom: 96px;
+  }
+
+  /* Dove sopra c'è il percorso (118 px), la hero finisce dove comincia la barra (71 px) */
+  .hero.hero--location,
+  .hero.hero--journal,
+  .hero.hero--about,
+  .hero.hero--contact {
+    min-height: calc(100svh - 189px);
+    padding-bottom: 0;
   }
 }
 
@@ -4838,6 +4854,10 @@ a.journal-credit-name:hover {
 .svc-hero h1 .svc-serif { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
 .svc-hero-sub { font-weight: 300; font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
 .svc-hero-actions { margin-top: 0; }
+@media (max-width: 767px) {
+  .svc-hero-bg::after { background: rgba(30,29,27,0.68); }
+  .svc-hero .svc-eyebrow { color: rgba(250, 250, 248, .9); }
+}
 
 /* ── INTRO ── */
 .svc-intro { background: var(--off-white); }

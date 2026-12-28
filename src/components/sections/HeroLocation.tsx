@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
+import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 
 interface HeroLocationProps {
   image?: any;
@@ -30,17 +29,12 @@ export default function HeroLocation({
       {/* Background image — identical pattern to Hero.tsx */}
       <div className="hero-bg">
         {image ? (
-          <Image
-            src={urlFor(image).fit('crop').crop('focalpoint').width(2400).auto('format').quality(80).url()}
+          <HeroImage
+            image={image}
             alt={image.alt || `${titleL1} — luxury wedding venue photography`}
-            fill
-            sizes="100vw"
-            style={{
-              objectFit: 'cover',
-              objectPosition: getHotspotPosition(image)
-            }}
-            priority={true}
+            width={2400}
             quality={80}
+            phone={PHONE_UNDER_BREADCRUMB}
           />
         ) : (
           <div className="iph" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', zIndex: 1 }}>

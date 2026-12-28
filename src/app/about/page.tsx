@@ -8,6 +8,7 @@ import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
 import FAQ from '@/components/sections/FAQ';
 import FinalCTA from '@/components/sections/FinalCTA';
+import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export const revalidate = 3600;
@@ -146,19 +147,12 @@ export default async function AboutPage() {
       {data?.heroFullImage && (
         <section className={`hero hero--about ${data?.heroTextDark ? 'hero--dark-text' : ''}`}>
           <div className="hero-bg">
-            <Image
-              src={urlFor(data.heroFullImage)
-                .fit('crop')
-                .crop('focalpoint')
-                .width(2400)
-                .quality(85)
-                .auto('format')
-                .url()}
+            <HeroImage
+              image={data.heroFullImage}
               alt={data.heroFullImage.alt || 'Alex Cinisi — Wedding Photographer in Sicily'}
-              fill
-              sizes="100vw"
-              style={{ objectFit: 'cover' }}
-              priority
+              width={2400}
+              phone={PHONE_UNDER_BREADCRUMB}
+              position="50% 50%"
             />
           </div>
           <div className="hero-content" style={{ maxWidth: 600 }}>
