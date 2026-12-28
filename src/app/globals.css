@@ -1570,7 +1570,7 @@ nav.scrolled .nav-logo img {
   top: 0;
   height: 100vh;
   width: 100%;
-  overflow: hidden;
+  overflow: clip; /* non hidden: con hidden il Tab sposta scrollLeft e le schede escono dallo schermo */
   background: var(--pearl);
   will-change: background-color;
 }

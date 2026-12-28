@@ -162,10 +162,30 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
             }
         }
 
+        // Tastiera: porta la pagina alla posizione della scheda che riceve il focus.
+        // Solo :focus-visible: un clic del mouse a metà fra due schede non deve spostare la pagina.
+        function onFocusIn(e: FocusEvent) {
+            const target = e.target as HTMLElement;
+            if (!target.matches(':focus-visible')) return;
+
+            const cards = Array.from(frame!.children);
+            const index = cards.findIndex(card => card.contains(target));
+            if (index < 0) return;
+
+            const scrollDistance = section!.offsetHeight - window.innerHeight;
+            const progress = cards.length > 1 ? index / (cards.length - 1) : 0;
+            window.scrollTo({ top: section!.offsetTop + progress * scrollDistance, behavior: 'instant' });
+            updateScroll();
+        }
+
         window.addEventListener('scroll', onScroll, { passive: true });
+        frame.addEventListener('focusin', onFocusIn);
         updateScroll(); // initial position
 
-        return () => window.removeEventListener('scroll', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            frame.removeEventListener('focusin', onFocusIn);
+        };
     }, []);
 
     // Zoom-out effect on mobile story cards (IntersectionObserver)
@@ -261,7 +281,11 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                                         <span className="story-card-badge">{getBadge(story)}</span>
                                         <h3 className="story-card-couple">{story.coupleName}</h3>
                                         <span className="story-card-venue">{story.location}</span>
-                                        <Link href={`/journal/${slug}`} className="story-card-cta">
+                                        <Link
+                                            href={`/journal/${slug}`}
+                                            className="story-card-cta"
+                                            aria-label={`Explore this story: ${story.coupleName}`}
+                                        >
                                             Explore This Story &rarr;
                                         </Link>
                                     </div>
