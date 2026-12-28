@@ -55,6 +55,7 @@ export default function PrivacyPage() {
               <li>Instagram handle (optional)</li>
               <li>A description of your wedding story and vision</li>
               <li>Service preferences (wedding photography, elopement, couple session)</li>
+              <li>How you found us (optional)</li>
             </ul>
 
             <h3>3b. Data collected automatically</h3>
@@ -89,6 +90,11 @@ export default function PrivacyPage() {
                     <td>Responding to your enquiry and providing a proposal</td>
                     <td>Name, email, phone, wedding details</td>
                     <td>Art. 6(1)(b) — Performance of a contract or pre-contractual measures</td>
+                  </tr>
+                  <tr>
+                    <td>Understanding how couples find us</td>
+                    <td>Your answer to &quot;How did you find me?&quot;, if you give one</td>
+                    <td>Art. 6(1)(f) — Our legitimate interest in knowing which channels bring enquiries</td>
                   </tr>
                   <tr>
                     <td>Website analytics (understanding traffic and behaviour)</td>

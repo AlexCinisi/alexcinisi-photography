@@ -7,6 +7,16 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
 
+const HOW_FOUND_OPTIONS = [
+    'Google',
+    'Instagram',
+    'A friend or family member',
+    'Wedding planner or venue',
+    'ChatGPT or another AI assistant',
+    'Wedding directory',
+    'Other',
+];
+
 interface ContactFormProps {
     variant?: 'compact' | 'full';     // DEFAULT: 'compact'
     datePlaceholder?: string;         // esempio di data: l'anno lo calcola la pagina, non questo file
@@ -45,10 +55,9 @@ export default function ContactForm({
         weddingDate: '',
         location: venueValue,
         guestCount: '',         // non usato, ma mantenuto per backward compat API
-        howFound: '',           // non usato
+        howFound: '',
         budget: '',             // non usato
         vision: '',
-        interests: [] as string[],
         privacyConsent: false
     });
 
@@ -94,10 +103,6 @@ export default function ContactForm({
         ? 'Tell Me About Your Wedding →'
         : 'Request Your Bespoke Proposal →';
 
-    const interestsList = isCompact
-        ? ['Wedding Photography', 'Elopement', 'Couple Session']
-        : ['Wedding Photography', 'Elopement', 'Couple Session', 'Film Photography'];
-
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
@@ -109,18 +114,6 @@ export default function ContactForm({
                 return newErrors;
             });
         }
-    };
-
-    const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { value, checked } = e.target;
-        setFormData(prev => {
-            // For interests checkboxes
-            if (checked) {
-                return { ...prev, interests: [...prev.interests, value] };
-            } else {
-                return { ...prev, interests: prev.interests.filter(item => item !== value) };
-            }
-        });
     };
 
     // Special handler for privacy consent since it has a specific name
@@ -280,7 +273,6 @@ export default function ContactForm({
                 howFound: '',
                 budget: '',
                 vision: '',
-                interests: [],
                 privacyConsent: false
             });
         } catch (error) {
@@ -419,13 +411,14 @@ export default function ContactForm({
                 {errorMsg('vision')}
             </div>
 
-            <div className="check-group" style={{ gridColumn: '1 / -1' }}>
-                {interestsList.map((interest) => (
-                    <label key={interest} className="check-lbl">
-                        <input type="checkbox" value={interest} onChange={handleCheckboxChange} checked={formData.interests.includes(interest)} />
-                        {interest}
-                    </label>
-                ))}
+            <div className="fg full" style={{ gridColumn: '1 / -1' }}>
+                {label('howFound', 'How Did You Find Me?')}
+                <select id={fieldId('howFound')} name="howFound" value={formData.howFound} onChange={handleInputChange}>
+                    <option value="">Choose an option</option>
+                    {HOW_FOUND_OPTIONS.map((option) => (
+                        <option key={option} value={option}>{option}</option>
+                    ))}
+                </select>
             </div>
 
             {/* Honeypot — campo invisibile per catturare bot */}

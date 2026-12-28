@@ -169,7 +169,7 @@ export async function POST(request: Request) {
       <p><strong>Instagram:</strong> ${escapeHtml(data.instagram || 'Not provided')}</p>
       <p><strong>Partner's Instagram:</strong> ${escapeHtml(data.partnerInstagram || 'Not provided')}</p>
       <p><strong>Planner:</strong> ${escapeHtml(data.planner || 'Not provided')}</p>
-      <p><strong>Interests:</strong> ${escapeHtml(Array.isArray(data.interests) ? data.interests.join(', ') : 'None selected')}</p>
+      ${data.howFound ? `<p><strong>How they found you:</strong> ${escapeHtml(data.howFound)}</p>` : ''}
       <br/>
       <h3>Vision / Story:</h3>
       <p style="white-space: pre-wrap;">${escapeHtml(data.vision || 'No details provided.')}</p>
