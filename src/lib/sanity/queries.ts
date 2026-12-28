@@ -503,5 +503,9 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0] {
   availabilityRolloverMonth,
   availabilityItems[] { year, status, substatus, dotClass },
   availabilityText,
+  collectionPrice,
+  collectionPriceRange,
+  collectionIncludes,
+  collectionEnhancements,
   adsFormUrgency
 }`

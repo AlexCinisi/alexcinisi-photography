@@ -5,6 +5,7 @@ import { isStudioPath } from './OutsideStudio'
 import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
+import { COLLECTION_FALLBACK, priceDigits } from '@/lib/collection'
 
 const buildBusinessSchema = (logoUrl?: string) => ({
     "@context": "https://schema.org",
@@ -63,7 +64,7 @@ const buildBusinessSchema = (logoUrl?: string) => ({
                 priceSpecification: {
                     "@type": "PriceSpecification",
                     priceCurrency: "EUR",
-                    minPrice: "2500",
+                    price: priceDigits(COLLECTION_FALLBACK.price),
                 },
             },
         ],

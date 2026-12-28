@@ -6,6 +6,7 @@ import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, homePageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
+import { resolveCollection, priceDigits } from '@/lib/collection';
 import { PortableText } from '@portabletext/react';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroLocation from '@/components/sections/HeroLocation';
@@ -69,6 +70,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
 
   if (!data) notFound();
 
+  // Prezzo, inclusioni ed extra: uguali per tutte le location, da Impostazioni sito
+  const collection = resolveCollection(settings);
+
   // Le prime due altre venue, già in ordine di `priority`
   const otherVenues = (allLocations || []).filter((v: any) => v.slug?.current && v.slug.current !== slug).slice(0, 2);
 
@@ -112,16 +116,14 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       "@id": "https://alexcinisiphotography.com/#business"
     },
     "location": venueLocation,
-    ...(data.investmentPrice && {
-      "offers": {
-        "@type": "Offer",
-        "priceSpecification": {
-          "@type": "PriceSpecification",
-          "priceCurrency": "EUR",
-          "minPrice": data.investmentPrice.replace(/[^0-9]/g, '')
-        }
+    "offers": {
+      "@type": "Offer",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "priceCurrency": "EUR",
+        "price": priceDigits(collection.price)
       }
-    })
+    }
   };
 
   // === SCHEMA MARKUP — FAQPage ===
@@ -245,15 +247,14 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       )}
 
       {/* Investment */}
-      {data.investmentPrice && (
-        <Investment
-          heading={data.investmentHeading || undefined}
-          price={data.investmentPrice}
-          priceRange={data.investmentRange || ''}
-          includes={data.investmentIncludes || []}
-          ctaText={data.investmentCTAText || `Request Your ${data.venueName} Proposal`}
-        />
-      )}
+      <Investment
+        heading={data.investmentHeading || undefined}
+        price={collection.price}
+        priceRange={collection.priceRange}
+        includes={collection.includes}
+        enhancements={collection.enhancements}
+        ctaText={`Request Your ${data.venueName} Proposal`}
+      />
 
       {/* Process + About — these use no location-specific data */}
       <ProcessSteps />

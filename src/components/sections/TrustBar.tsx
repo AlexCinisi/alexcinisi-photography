@@ -14,7 +14,7 @@ const defaultItems: TrustBarItem[] = [
     { number: '30+', label: <>International<br />Weddings</> },
     { number: '15+', label: <>Countries<br />Served</> },
     { number: '2', label: <>Photographers<br />Included</> },
-    { number: '8h', label: <>Full Day<br />Coverage</> },
+    { number: 'Full Day', label: 'Coverage' },
     { number: 'Film', label: <>&amp; Digital<br />Artistry</> },
 ];
 

@@ -304,17 +304,18 @@ export default defineType({
 
     // === INVESTMENT ===
     defineField({ name: 'investmentHeading', title: 'Section Heading (H2)', type: 'string', fieldset: 'investment', description: 'e.g. "Villa Igiea Luxury Wedding — Investment". Leave empty to use the default heading.' }),
-    defineField({ name: 'investmentPrice', title: 'Starting Price', type: 'string', fieldset: 'investment', description: 'e.g. "€ 2,500"' }),
-    defineField({ name: 'investmentRange', title: 'Price Range Text', type: 'string', fieldset: 'investment', description: 'e.g. "Most couples invest between €2,500 – €3,500"' }),
+    defineField({ name: 'investmentPrice', title: 'Starting Price', type: 'string', fieldset: 'investment', hidden: true, description: 'Non più usato: prezzo, fascia e inclusioni si gestiscono in Impostazioni sito › Collezione.' }),
+    defineField({ name: 'investmentRange', title: 'Price Range Text', type: 'string', fieldset: 'investment', hidden: true, description: 'Non più usato: prezzo, fascia e inclusioni si gestiscono in Impostazioni sito › Collezione.' }),
     defineField({
       name: 'investmentIncludes',
       title: 'What\'s Included',
       type: 'array',
       fieldset: 'investment',
       of: [{ type: 'string' }],
-      description: 'Each item appears as a bullet point.',
+      hidden: true,
+      description: 'Non più usato: prezzo, fascia e inclusioni si gestiscono in Impostazioni sito › Collezione.',
     }),
-    defineField({ name: 'investmentCTAText', title: 'CTA Text', type: 'string', fieldset: 'investment', description: 'e.g. "Request Your Villa Igiea Proposal"' }),
+    defineField({ name: 'investmentCTAText', title: 'CTA Text', type: 'string', fieldset: 'investment', hidden: true, description: 'Non più usato: prezzo, fascia e inclusioni si gestiscono in Impostazioni sito › Collezione.' }),
 
     // === FAQ ===
     defineField({ name: 'faqHeading', title: 'Section Heading (H2)', type: 'string', fieldset: 'faq', description: 'e.g. "Questions About Your Villa Igiea Luxury Wedding". Leave empty to use the default heading.' }),

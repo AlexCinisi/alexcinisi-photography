@@ -1,3 +1,5 @@
+import { COLLECTION_FALLBACK } from './collection';
+
 export const PORTFOLIO_HOME = [
   { coupleName: 'Marina & James', location: 'Villa Valguarnera · Bagheria', ratio: '3/4', gallery: 6 },
   { coupleName: 'Sophie & David', location: 'Taormina · Full Day', ratio: '4/5', gallery: 8 },
@@ -34,16 +36,9 @@ export const ADS_TRUST_BAR_PROPOSAL = [
 ]
 
 export const ADS_INVESTMENT_WEDDING = {
-  startingPrice: '€2,500',
-  range: 'Most couples invest between €2,500 – €3,500 for complete coverage.',
-  includes: [
-    'Full wedding day coverage (8+ hours)',
-    '300–500 edited high-resolution images',
-    'Premium 30×20cm wedding album included',
-    'Private online gallery with download & sharing',
-    'Pre-wedding consultation & location scouting',
-    'Sneak peek delivery within 48–72 hours',
-  ],
+  startingPrice: COLLECTION_FALLBACK.price,
+  range: COLLECTION_FALLBACK.priceRange,
+  includes: COLLECTION_FALLBACK.includes,
 }
 
 export const ADS_INVESTMENT_PROPOSAL = {

@@ -616,7 +616,7 @@ nav.scrolled .nav-logo img {
   padding: 26px 64px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   gap: 20px;
   background: var(--pearl);
   flex-wrap: wrap;

@@ -3,6 +3,7 @@ import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { homePageQuery, featuredPortfolioQuery, featuredTestimonialsQuery, featuredJournalPostsQuery, homepageLocationsQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
+import { resolveCollection } from '@/lib/collection';
 
 // ISR: rigenera la pagina ogni 60 secondi per riflettere i contenuti Sanity
 export const revalidate = 3600;
@@ -99,6 +100,7 @@ export default async function Home() {
         client.fetch(homepageLocationsQuery).catch(() => null),
         client.fetch(siteSettingsQuery).catch(() => null),
     ]);
+    const collection = resolveCollection(settings);
 
     return (
         <main>
@@ -191,7 +193,12 @@ export default async function Home() {
             <AboutSection image={homePage?.aboutImage} alt={homePage?.aboutImage?.alt} />
             <FilmSection image={homePage?.filmSectionImage} alt={homePage?.filmSectionImage?.alt} />
             <Testimonials items={testimonials} />
-            <Investment />
+            <Investment
+                price={collection.price}
+                priceRange={collection.priceRange}
+                includes={collection.includes}
+                enhancements={collection.enhancements}
+            />
             <PhotoPause
                 image={homePage?.photoBreakImage2}
                 alt={homePage?.photoBreakImage2?.alt || 'Luxury destination wedding in Sicily'}

@@ -14,6 +14,7 @@ export default defineType({
 
   fieldsets: [
     { name: 'availability', title: '🟢 Disponibilità — un posto solo per tutto il sito', options: { collapsible: true, collapsed: false } },
+    { name: 'collection', title: '💶 Collezione pubblica — vale per la home e per tutte le location', options: { collapsible: true, collapsed: false } },
     { name: 'urgency', title: '🟡 Urgenza dei form ads', options: { collapsible: true, collapsed: true } },
   ],
 
@@ -84,6 +85,27 @@ export default defineType({
       initialValue: 'I accept a limited number of weddings each year to ensure every couple receives my full creative attention and bespoke service. Peak season dates fill 12–18 months in advance.',
     }),
 
+    // ──── COLLEZIONE ────
+    // Fino a dicembre 2026 prezzo, fascia e inclusioni vivevano in sei copie
+    // (Investment.tsx per la home + un set per ogni location page) ed erano
+    // già divergenti: €5.000 contro €3.500, drone sì o no, uno o due fotografi.
+    defineField({
+      name: 'collectionPrice', title: 'Prezzo della collezione mostrata', type: 'string', fieldset: 'collection',
+      description: 'Come appare sul sito, es. "€ 2,500". È la giornata intera con due fotografi e album 30×20: non è il prezzo minimo.',
+    }),
+    defineField({
+      name: 'collectionPriceRange', title: 'Frase della fascia', type: 'string', fieldset: 'collection',
+      description: 'Es. "Most couples invest between €2,500 – €3,500". Da ricalcolare quando i contratti sono tutti caricati.',
+    }),
+    defineField({
+      name: 'collectionIncludes', title: 'Cosa è incluso', type: 'array', of: [{ type: 'string' }], fieldset: 'collection',
+      description: 'Una voce per riga, in inglese. Vale per la home e per tutte le location page.',
+    }),
+    defineField({
+      name: 'collectionEnhancements', title: 'Extra su richiesta', type: 'array', of: [{ type: 'string' }], fieldset: 'collection',
+      description: 'Una voce per riga. Niente riferimenti a una regione: valgono anche per la Puglia.',
+    }),
+
     // ──── URGENZA ADS ────
     defineField({
       name: 'adsFormUrgency', title: 'Urgenza sotto il form delle ads', type: 'string', fieldset: 'urgency',
@@ -93,6 +115,6 @@ export default defineType({
   ],
 
   preview: {
-    prepare: () => ({ title: 'Impostazioni sito', subtitle: 'Disponibilità e urgenza — valgono su tutto il sito' }),
+    prepare: () => ({ title: 'Impostazioni sito', subtitle: 'Disponibilità, collezione e urgenza — valgono su tutto il sito' }),
   },
 })

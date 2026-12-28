@@ -206,7 +206,7 @@ export default async function LuxuryWeddingAdsPage() {
       <section className="ads-section" style={{ textAlign: 'center' }}>
         <div className="ads-eyebrow"><span>Your Investment</span></div>
         <h2 className="ads-h2">Transparent Pricing for <em>Refined Couples</em></h2>
-        <p className="ads-investment-price">From {data?.investmentStartingPrice || ADS_INVESTMENT_WEDDING.startingPrice}</p>
+        <p className="ads-investment-price">{data?.investmentStartingPrice || ADS_INVESTMENT_WEDDING.startingPrice}</p>
         <p className="ads-investment-range">{data?.investmentRange || ADS_INVESTMENT_WEDDING.range}</p>
         <div className="ads-investment-divider" />
         <ul className="ads-investment-list">
