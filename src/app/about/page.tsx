@@ -235,7 +235,7 @@ export default async function AboutPage() {
               it even becomes one.
             </p>
             <p>
-              I photograph 15 weddings a year. Not because I can&rsquo;t do more
+              I photograph a limited number of weddings each year. Not because I can&rsquo;t do more
               — but because your wedding deserves someone who has already studied
               your timeline, scouted your venue&rsquo;s light, and thought about
               your story before the day even begins.
@@ -445,9 +445,9 @@ export default async function AboutPage() {
               a story with light, composition, and emotion at its center.
             </p>
             <p>
-              I&rsquo;m a member of ANFM (Associazione Nazionale Fotografi
-              Matrimonialisti) and my work has been featured on Wezoree&rsquo;s
-              curated guide to Sicily&rsquo;s finest wedding venues.
+              I&rsquo;m listed as ANFM Selected by the Associazione Nazionale
+              Fotografi Matrimonialisti, and couples review my work on Wezoree,
+              where I&rsquo;m among the top 30 wedding photographers in Sicily.
             </p>
             <p>
               But the credential I value most is this: I know Sicily. Not from a
@@ -459,7 +459,7 @@ export default async function AboutPage() {
               From intimate elopements in Scopello to grand celebrations at
               Villa Igiea, from Baroque Noto to the clifftop terraces of
               Taormina — every Sicilian venue has its own character, its own
-              light, its own story. And I&rsquo;ve photographed in most of them.
+              light, its own story. And I&rsquo;ve photographed in many of them.
             </p>
             <p>
               When you hire me, you&rsquo;re not getting a photographer who
@@ -479,8 +479,6 @@ export default async function AboutPage() {
               <span>Marie Claire</span>
               <span>L&rsquo;Officiel</span>
               <span>La Cucina Italiana</span>
-              <span>Wezoree</span>
-              <span>ANFM</span>
             </div>
           </RevealOnScroll>
         </div>

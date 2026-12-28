@@ -202,7 +202,7 @@ export default async function SicilyWeddingGuidePage() {
           )}
           <div className="guide-about-copy">
             <div className="ads-eyebrow ads-eyebrow--left"><span>{data?.aboutLabel || 'A note from Alex'}</span></div>
-            <p>{data?.aboutBody || "I was born in Sicily, and I've spent my life learning how the light moves here. For years I've photographed weddings across the island — and in 15+ countries — for couples who want their day documented, not directed. My work sits somewhere between reportage and editorial: quiet, intuitive, human. It has been featured in Vogue Italia, Marie Claire and L'Officiel, but the recognition I care about most comes from couples who tell me they barely noticed the camera. That's the point."}</p>
+            <p>{data?.aboutBody || "I was born in Sicily, and I've spent my life learning how the light moves here. For years I've photographed weddings across Sicily, in the rest of Italy and in Greece, for couples who want their day documented, not directed. My work sits somewhere between reportage and editorial: quiet, intuitive, human. It has been featured in Vogue Italia, Marie Claire and L'Officiel, but the recognition I care about most comes from couples who tell me they barely noticed the camera. That's the point."}</p>
           </div>
         </RevealOnScroll>
       </section>

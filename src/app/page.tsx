@@ -30,7 +30,7 @@ import FinalCTA from "@/components/sections/FinalCTA";
 // Default values (usati quando Sanity è vuoto)
 const DEFAULT_TITLE = 'Alex Cinisi Photography | Luxury Wedding Photographer in Sicily';
 const DEFAULT_DESCRIPTION =
-  "Luxury destination wedding photographer based in Sicily. Editorial film & digital photography for refined couples. Published in Vogue Italia, Marie Claire, L'Officiel. Available worldwide — 15 weddings per year.";
+  "Luxury destination wedding photographer based in Sicily. Editorial film & digital photography for refined couples. Published in Vogue Italia, Marie Claire, L'Officiel. Available worldwide.";
 const DEFAULT_OG_IMAGE = 'https://alexcinisiphotography.com/og-image.jpg';
 const SITE_URL = 'https://alexcinisiphotography.com';
 

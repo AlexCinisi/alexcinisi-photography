@@ -135,7 +135,7 @@ export default defineType({
 
     // ──── ABOUT ────
     defineField({ name: 'aboutLabel', title: 'Etichetta', type: 'string', fieldset: 'about', initialValue: 'A note from Alex' }),
-    defineField({ name: 'aboutBody', title: 'Testo (100 parole)', type: 'text', rows: 8, fieldset: 'about', initialValue: "I was born in Sicily, and I've spent my life learning how the light moves here. For years I've photographed weddings across the island — and in 15+ countries — for couples who want their day documented, not directed. My work sits somewhere between reportage and editorial: quiet, intuitive, human. It has been featured in Vogue Italia, Marie Claire and L'Officiel, but the recognition I care about most comes from couples who tell me they barely noticed the camera. That's the point." }),
+    defineField({ name: 'aboutBody', title: 'Testo (100 parole)', type: 'text', rows: 8, fieldset: 'about', initialValue: "I was born in Sicily, and I've spent my life learning how the light moves here. For years I've photographed weddings across Sicily, in the rest of Italy and in Greece, for couples who want their day documented, not directed. My work sits somewhere between reportage and editorial: quiet, intuitive, human. It has been featured in Vogue Italia, Marie Claire and L'Officiel, but the recognition I care about most comes from couples who tell me they barely noticed the camera. That's the point." }),
     defineField({
       name: 'aboutPortrait', title: 'Ritratto B&W', type: 'image', options: { hotspot: true }, fieldset: 'about',
       fields: [ defineField({ name: 'alt', title: 'Alt Text', type: 'string', validation: (Rule) => Rule.required() }) ],

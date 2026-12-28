@@ -11,8 +11,8 @@ interface TrustBarProps {
 }
 
 const defaultItems: TrustBarItem[] = [
-    { number: '30+', label: <>International<br />Weddings</> },
-    { number: '15+', label: <>Countries<br />Served</> },
+    { number: '50+', label: 'Weddings' },
+    { number: 'EN · IT', label: 'Languages' },
     { number: '2', label: <>Photographers<br />Included</> },
     { number: 'Full Day', label: 'Coverage' },
     { number: 'Film', label: <>&amp; Digital<br />Artistry</> },

@@ -69,7 +69,7 @@ export async function generateMetadata(): Promise<Metadata> {
             card: "summary_large_image",
             title: "Alex Cinisi Photography — Luxury Wedding Photographer Sicily",
             description:
-                "Editorial destination wedding photography in Sicily. 30+ international weddings captured with timeless artistry.",
+                "Editorial destination wedding photography in Sicily. 50+ weddings photographed since 2019.",
         },
     };
 }

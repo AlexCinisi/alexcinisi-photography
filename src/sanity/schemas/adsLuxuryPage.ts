@@ -326,7 +326,7 @@ export default defineType({
       fieldset: 'seo',
       rows: 3,
       validation: Rule => Rule.max(160).warning('La descrizione dovrebbe essere lunga al massimo 160 caratteri.'),
-      initialValue: 'Editorial wedding photography for refined couples. Film & digital. Only 15 weddings per year. Based in Sicily, available worldwide.',
+      initialValue: 'Editorial wedding photography for refined couples. Film & digital. A limited number of weddings each year. Based in Sicily, available worldwide.',
     }),
     defineField({
       name: 'ogImage',

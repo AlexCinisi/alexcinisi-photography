@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const data = await client.fetch(adsLuxuryPageQuery).catch(() => null)
 
   const title = data?.metaTitle || 'Luxury Destination Wedding Photography Sicily | Alex Cinisi'
-  const description = data?.metaDescription || 'Editorial wedding photography for refined couples. Film & digital. Only 15 weddings per year. Based in Sicily, available worldwide.'
+  const description = data?.metaDescription || 'Editorial wedding photography for refined couples. Film & digital. A limited number of weddings each year. Based in Sicily, available worldwide.'
   
   return {
     title: {

@@ -82,7 +82,7 @@ export default defineType({
     }),
     defineField({
       name: 'availabilityText', title: 'Paragrafo della sezione', type: 'text', rows: 3, fieldset: 'availability',
-      initialValue: 'I accept a limited number of weddings each year to ensure every couple receives my full creative attention and bespoke service. Peak season dates fill 12–18 months in advance.',
+      initialValue: 'I accept a limited number of weddings each year to ensure every couple receives my full creative attention and bespoke service. Peak-season weekends (May–October) are the first to go.',
     }),
 
     // ──── COLLEZIONE ────

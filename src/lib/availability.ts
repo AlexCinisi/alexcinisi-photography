@@ -32,7 +32,7 @@ export const AVAILABILITY_FALLBACK: AvailabilityItemInput[] = [
 ]
 
 export const AVAILABILITY_TEXT_FALLBACK =
-  'I accept a limited number of weddings each year to ensure every couple receives my full creative attention and bespoke service. Peak season dates fill 12–18 months in advance.'
+  'I accept a limited number of weddings each year to ensure every couple receives my full creative attention and bespoke service. Peak-season weekends (May–October) are the first to go.'
 
 // Novembre e non settembre: la stagione siciliana arriva a ottobre, e finché
 // dura ha senso che il sito parli ancora dell'anno in corso. Deciso da Alex il

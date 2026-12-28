@@ -16,8 +16,6 @@ const FALLBACK_NAMES = [
   'Marie Claire',
   "L'Officiel",
   'La Cucina Italiana',
-  'Wezoree',
-  'ANFM',
 ];
 
 export default function PressBar({ logos }: PressBarProps) {

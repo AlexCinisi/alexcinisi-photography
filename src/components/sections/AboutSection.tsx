@@ -54,8 +54,8 @@ export default function AboutSection({ image, alt }: AboutSectionProps) {
                     <div className="trait-cell"><span className="trait-val">IT · EN</span><span className="trait-lbl">Bilingual</span></div>
                     <div className="trait-cell"><span className="trait-val">Film</span><span className="trait-lbl">&amp; Digital</span></div>
                     <div className="trait-cell"><span className="trait-val">Editorial</span><span className="trait-lbl">Style</span></div>
-                    <div className="trait-cell"><span className="trait-val">30+</span><span className="trait-lbl">Weddings</span></div>
-                    <div className="trait-cell"><span className="trait-val">15+</span><span className="trait-lbl">Countries</span></div>
+                    <div className="trait-cell"><span className="trait-val">50+</span><span className="trait-lbl">Weddings</span></div>
+                    <div className="trait-cell"><span className="trait-val">Full Day</span><span className="trait-lbl">Coverage</span></div>
                 </div>
             </RevealOnScroll>
         </div>
