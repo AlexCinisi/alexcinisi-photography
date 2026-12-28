@@ -2711,6 +2711,34 @@ footer {
   background: linear-gradient(to right, rgba(30,29,27,0.75) 0%, rgba(30,29,27,0.4) 50%, transparent 100%);
 }
 
+/* Home sul telefono: velo più scuro solo dietro al testo, e testo sopra la barra fissa.
+   Vale anche con heroTextDark, il cui velo laterale su uno schermo stretto non basta. */
+@media (max-width: 767px) {
+  .hero--home .hero-bg::after {
+    background: none;
+  }
+
+  /* Agganciato al testo, non allo schermo: copre l'occhiello anche sui telefoni corti */
+  .hero--home .hero-content::before {
+    content: '';
+    position: absolute;
+    inset: -200px 0 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, transparent 0, rgba(17, 17, 16, .6) 200px);
+  }
+
+  .hero--home .hero-eyebrow,
+  .hero--home .hero-sub,
+  .hero--home .btn-text {
+    color: rgba(250, 250, 248, .9);
+  }
+
+  .hero--home .hero-content {
+    width: 100%;
+    padding-bottom: 96px;
+  }
+}
+
 /* Journal post hero variant — 100vh, centered text bottom */
 .hero--journal {
   min-height: 100vh;

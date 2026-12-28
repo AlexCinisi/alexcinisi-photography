@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
+import HeroImage from '@/components/ui/HeroImage';
 
 interface HeroProps {
     image?: any;
@@ -10,20 +9,12 @@ interface HeroProps {
 
 export default function Hero({ image, alt, darkText }: HeroProps) {
     return (
-        <section className={`hero ${darkText ? 'hero--dark-text' : ''}`}>
+        <section className={`hero hero--home ${darkText ? 'hero--dark-text' : ''}`}>
             <div className="hero-bg">
                 {image ? (
-                    <Image
-                        src={urlFor(image).fit('crop').crop('focalpoint').width(3840).auto('format').quality(90).url()}
+                    <HeroImage
+                        image={image}
                         alt={alt || 'Luxury destination wedding photography in Sicily by Alex Cinisi'}
-                        fill
-                        sizes="100vw"
-                        style={{
-                            objectFit: 'cover',
-                            objectPosition: getHotspotPosition(image)
-                        }}
-                        priority={true}
-                        quality={75}
                     />
                 ) : (
                     <div className="iph" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)' }}>
