@@ -72,6 +72,7 @@ export default function PrivacyPage() {
               <li>Advertising-related data: clicks on our Meta advertisements, browsing actions on our website following an ad click, and engagement events such as form submissions or contact actions (via Meta Pixel, only with marketing cookie consent)</li>
               <li>Estimated age, gender and interests, in aggregated form, if you are signed in to Google and have ads personalisation turned on in your Google account (via Google signals)</li>
             </ul>
+            <p>Vercel, which hosts our website, also counts visits and measures page speed for us, for all visitors and without advertising or tracking cookies. It records the page opened, the page you came from, your browser, device and operating system, connection speed and approximate location. Visits are told apart by a code that lasts no more than 24 hours, and are not linked to your name or IP address.</p>
 
             <h3>3c. Data we do NOT collect</h3>
             <p>We do not collect sensitive personal data as defined by Article 9 GDPR (racial or ethnic origin, political opinions, religious beliefs, health data, sexual orientation, biometric data, etc.).</p>
@@ -114,6 +115,11 @@ export default function PrivacyPage() {
                       <td>Art. 6(1)(f) — Our legitimate interest in understanding how the website is used. You can object at any time, from the banner or from &quot;Cookie Preferences&quot;</td>
                     </tr>
                   )}
+                  <tr>
+                    <td>Counting visits and measuring page speed</td>
+                    <td>The data listed above for Vercel</td>
+                    <td>Art. 6(1)(f) — Our legitimate interest in knowing how our website is used and works</td>
+                  </tr>
                   <tr>
                     <td>Keeping proof of your cookie consent, and counting refusals</td>
                     <td>A random number, date and time, categories accepted, policy version, country and, if you change your mind, when. No IP address and no browser details. For refusals, only a daily count</td>
@@ -198,7 +204,7 @@ export default function PrivacyPage() {
                   </tr>
                   <tr>
                     <td>Vercel Inc.</td>
-                    <td>Website hosting</td>
+                    <td>Website hosting, visit counts and page speed</td>
                     <td>United States</td>
                     <td>EU-US Data Privacy Framework</td>
                   </tr>
