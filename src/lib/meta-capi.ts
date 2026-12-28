@@ -6,7 +6,7 @@ interface CapiLeadEventParams {
   firstName?: string;
   eventId: string;
   eventSourceUrl: string;
-  clientIpAddress?: string;
+  clientIpAddress: string;
   clientUserAgent: string;
   fbp?: string;
   fbc?: string;
@@ -57,12 +57,9 @@ export async function sendMetaLeadEvent(
   // User data — all PII hashed, fbp/fbc raw (no hashing per Meta spec)
   const userData: Record<string, unknown> = {
     em: [hashSha256(params.email)],
-    client_user_agent: params.clientUserAgent, // obbligatorio per Meta, l'IP no
+    client_ip_address: params.clientIpAddress,
+    client_user_agent: params.clientUserAgent,
   };
-
-  if (params.clientIpAddress) {
-    userData.client_ip_address = params.clientIpAddress;
-  }
 
   if (params.phone && params.phone.length > 0) {
     userData.ph = [hashSha256(normalizePhone(params.phone))];

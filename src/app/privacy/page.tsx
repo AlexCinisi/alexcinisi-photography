@@ -123,11 +123,6 @@ export default function PrivacyPage() {
                     <td>Art. 6(1)(a) — Your explicit consent</td>
                   </tr>
                   <tr>
-                    <td>Measuring our ads and showing them to you on Meta (Facebook, Instagram), if you tick the optional box in our contact form, whatever you chose in the cookie banner</td>
-                    <td>Your email address, phone number and name in hashed form (SHA-256), your browser type, the page you wrote from, and the fact and time of your enquiry. Sent once, from our server. No IP address and no cookies, unless you also accepted Marketing cookies</td>
-                    <td>Art. 6(1)(a) — Your consent. To withdraw it, write to <a href="mailto:info@alexcinisiphotography.com">info@alexcinisiphotography.com</a></td>
-                  </tr>
-                  <tr>
                     <td>Measuring our advertising on Google and showing it to people who have visited this website, when we run ads on Google</td>
                     <td>Browsing data, advertising identifiers</td>
                     <td>Art. 6(1)(a) — Your explicit consent</td>
@@ -215,7 +210,7 @@ export default function PrivacyPage() {
                   </tr>
                   <tr>
                     <td>Meta Platforms Ireland Ltd.</td>
-                    <td>Advertising measurement, remarketing audiences, ad optimisation (Meta Pixel and, if you tick the optional box, contact form data)</td>
+                    <td>Advertising measurement, remarketing audiences, ad optimisation (Meta Pixel)</td>
                     <td>Ireland (EU); data may be transferred to United States</td>
                     <td>EU-US Data Privacy Framework</td>
                   </tr>

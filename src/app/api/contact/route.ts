@@ -7,7 +7,6 @@ import { isAllowedOrigin } from '@/lib/origin-guard';
 import { escapeHtml } from '@/lib/escape-html';
 import { containsWebAddress } from '@/lib/web-address';
 import { sendMetaLeadEvent, extractMetaCookies } from '@/lib/meta-capi';
-import { ADS_CONSENT_TEXT, ADS_CONSENT_VERSION } from '@/lib/ads-consent';
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -43,11 +42,6 @@ function hasMarketingConsent(cookieHeader: string | null): boolean {
   } catch {
     return false;
   }
-}
-
-// Solo la pagina: i parametri possono contenere l'identificativo di un clic pubblicitario.
-function withoutQuery(url: string): string {
-  return url.split(/[?#]/)[0];
 }
 
 export async function POST(request: Request) {
@@ -191,9 +185,6 @@ export async function POST(request: Request) {
       <p><strong>Time on page before submitting:</strong> ${Number(data.timeOnPage) || 0} seconds</p>
       <p><strong>Submitted at:</strong> ${timestamp}</p>
       <p><strong>Security:</strong> Turnstile ✓ · Honeypot ✓ · Rate limit ✓ · Zod ✓ · CSRF ✓</p>
-      <br/>
-      <p><strong>Optional Meta ads box:</strong> ${data.metaAdsConsent ? 'YES, ticked' : 'No, not ticked'} · ${new Date().toISOString()} · text version ${ADS_CONSENT_VERSION}</p>
-      ${data.metaAdsConsent ? `<p>&ldquo;Optional. ${escapeHtml(ADS_CONSENT_TEXT)}&rdquo;</p>` : ''}
     `;
 
     const ownerMessage = {
@@ -259,22 +250,17 @@ export async function POST(request: Request) {
     await Promise.all([clientEmailPromise, siteAlertPromise]);
 
     // ─── META CAPI: server-side Lead event (GDPR-gated) ───
-    // Due sì diversi, ognuno con i suoi dati:
-    // - Marketing nel banner: anche IP, cookie di Meta e indirizzo completo. Decide la
-    //   scelta salvata in cookie_consent, non _fbp: quel cookie può restare nel browser
-    //   anche dopo una revoca.
-    // - Casella del modulo: vale da sola, anche dopo un no al banner, ma manda solo
-    //   quello che dice il suo testo (ads-consent.ts). Niente IP e niente cookie.
+    // Invia evento a Meta SOLO SE l'utente ha accettato cookie Marketing.
+    // Decide la scelta salvata in cookie_consent, non _fbp: quel cookie può restare
+    // nel browser anche dopo una revoca.
     // Parte dopo la risposta, dentro after(): senza, Vercel congela la funzione appena
     // risponde e l'evento si perde. Se fallisce, il modulo non se ne accorge.
     const cookieHeader = request.headers.get('cookie');
     const marketingConsent = hasMarketingConsent(cookieHeader);
     const { fbp, fbc } = extractMetaCookies(cookieHeader);
 
-    const bannerConsent = marketingConsent && Boolean(fbp);
-
-    if ((bannerConsent || data.metaAdsConsent) && data.eventId) {
-      const pageUrl = data.pageUrl || 'https://alexcinisiphotography.com/contact';
+    if (marketingConsent && fbp && data.eventId) {
+      // Consenso Marketing presente + event_id disponibile → invia a CAPI
       const clientIp =
         request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
         request.headers.get('x-real-ip') ||
@@ -285,16 +271,18 @@ export async function POST(request: Request) {
         phone: data.phone,
         firstName: data.name,
         eventId: data.eventId,
-        eventSourceUrl: bannerConsent ? pageUrl : withoutQuery(pageUrl),
+        eventSourceUrl: data.pageUrl || 'https://alexcinisiphotography.com/contact',
+        clientIpAddress: clientIp,
         clientUserAgent: data.userAgent || request.headers.get('user-agent') || '',
-        ...(bannerConsent && { clientIpAddress: clientIp, fbp, fbc }),
+        fbp,
+        fbc,
       }).catch((error) => {
         // Log l'errore ma non bloccare la risposta
         console.error('[Meta CAPI] Lead event failed (non-blocking):', errorType(error));
       }));
-    } else if (!marketingConsent && !data.metaAdsConsent) {
-      console.log('[Meta CAPI] Skipped: no Marketing cookies and optional box not ticked');
-    } else if (!bannerConsent && !data.metaAdsConsent) {
+    } else if (!marketingConsent) {
+      console.log('[Meta CAPI] Skipped: user did not consent to Marketing cookies');
+    } else if (!fbp) {
       console.log('[Meta CAPI] Skipped: missing _fbp cookie');
     } else {
       console.warn('[Meta CAPI] Skipped: missing eventId from client (deduplication impossible)');
