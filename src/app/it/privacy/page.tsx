@@ -70,17 +70,18 @@ export default function InformativaPrivacyPage() {
             </ul>
 
             <h3>3b. Quando usate il portale clienti</h3>
+            <p>Stiamo passando da un portale clienti esterno al nostro. I punti qui sotto descrivono il nostro portale, su clients.alexcinisiphotography.com. Se il vostro link apre il portale esterno, i dati sono trattati lì dal fornitore indicato nella sezione 6.</p>
             <ul>
               <li>La proposta che prepariamo per voi, le opzioni che scegliete e, se rinunciate, il motivo (facoltativo)</li>
-              <li>Data e ora della prima e dell&apos;ultima apertura di ogni pagina del portale, per sapere se avete visto la proposta o il contratto. Non registriamo l&apos;apertura delle nostre email e non usiamo pixel di tracciamento: il clic su un link in una email conta solo come apertura della pagina del portale.</li>
-              <li>Il vostro indirizzo IP serve per poco, in memoria, a proteggere il portale dagli abusi (limitando i tentativi ripetuti) e non viene salvato, salvo nel registro della firma qui sotto.</li>
+              <li>Data e ora della prima e dell&apos;ultima apertura delle pagine della proposta e del contratto, per sapere se le avete viste. Non registriamo l&apos;apertura delle nostre email e non usiamo pixel di tracciamento: il clic su un link in una email conta solo come apertura della pagina del portale.</li>
+              <li>Il vostro indirizzo IP serve per poco, in memoria, a proteggere il portale dagli abusi (limitando i tentativi ripetuti) e non viene salvato, salvo nel registro della firma qui sotto, che comincia quando scrivete i vostri dati per il contratto.</li>
               <li>Mentre leggete e firmate un contratto, il vostro browser ricorda fin dove avete letto e pochi dettagli tecnici, solo finché non chiudete la scheda.</li>
             </ul>
 
             <h3>3c. Quando prenotate</h3>
             <ul>
               <li>Nomi legali, indirizzo, codice fiscale, email e telefono di chi firma il contratto, il profilo Instagram se ce lo date, l&apos;intestatario della fattura, e i dati dell&apos;azienda se prenota un&apos;azienda</li>
-              <li>Il registro della firma: il testo firmato, il fatto che lo avete letto fino in fondo, il nome che avete scritto, le scelte che avete fatto (compresa quella sulla pubblicazione delle foto), data e ora, indirizzo IP e browser, e l&apos;impronta digitale del documento, tenuti per provare la firma</li>
+              <li>Il registro della firma: il testo firmato, il nome che avete scritto, le scelte che avete fatto (compresa quella sulla pubblicazione delle foto), data e ora e indirizzo IP. Nel nostro portale registriamo anche che avete letto il contratto fino in fondo, il browser e l&apos;impronta digitale del documento. Lo teniamo per provare la firma.</li>
               <li>Il piano pagamenti, i pagamenti fatti e gli eventuali rimborsi. Non vediamo né conserviamo i dati della vostra carta: i pagamenti passano dai fornitori elencati sotto.</li>
               <li>Dal questionario: programma della giornata, luoghi e indirizzi, tipo di cerimonia, wedding planner, lista delle foto, nomi e ruoli dei familiari e degli invitati da fotografare, e le situazioni familiari delicate che volete farci sapere. Per le sessioni di coppia e le proposte di matrimonio, anche come vi siete conosciuti, come sarete vestiti e che cosa vi mette a disagio davanti all&apos;obiettivo; per una proposta, il nome della persona a cui la fate e di chi vi aiuta. Per battesimi, comunioni e compleanni, nome ed età di chi si festeggia e nomi dei genitori.</li>
               <li>Le foto e i video che realizziamo al vostro evento</li>
@@ -100,10 +101,10 @@ export default function InformativaPrivacyPage() {
               <li>Età, genere e interessi stimati, in forma aggregata, se avete effettuato l&apos;accesso a Google e nel vostro account è attiva la personalizzazione degli annunci (con Google signals)</li>
             </ul>
             <p>Vercel, che ospita il sito, conta anche le visite e misura la velocità delle pagine per noi, per tutti i visitatori e senza cookie pubblicitari o di tracciamento. Registra la pagina aperta, quella di provenienza, browser, dispositivo e sistema operativo, velocità della connessione e posizione approssimativa. Le visite si distinguono con un codice che dura al massimo 24 ore, e non sono collegate al vostro nome o indirizzo IP.</p>
-            <p>Il portale clienti non usa cookie di statistica, di pubblicità né di tracciamento.</p>
+            <p>Il nostro portale clienti non usa cookie di statistica, di pubblicità né di tracciamento.</p>
 
             <h3>3e. Categorie particolari di dati</h3>
-            <p>Il tipo di cerimonia e i suoi luoghi (per esempio un matrimonio in chiesa, un battesimo o una comunione) possono rivelare convinzioni religiose, che il GDPR protegge come categoria particolare di dati (art. 9). Li chiediamo nel questionario solo per preparare e fotografare la vostra giornata: li usiamo solo per questo e li comunichiamo solo ai collaboratori che lavorano all&apos;evento, oltre ai fornitori dei nostri sistemi (sezione 6). Il tipo di cerimonia indicato nel questionario lo cancelliamo 30 giorni dopo l&apos;evento; se ci prenotate per un battesimo o una comunione, il servizio è scritto nel contratto, che teniamo 10 anni (sezione 8); il luogo della cerimonia fa parte del programma della giornata, e lo teniamo quanto il resto del programma (sezione 8).</p>
+            <p>Il tipo di cerimonia e i suoi luoghi (per esempio un matrimonio in chiesa, un battesimo o una comunione) possono rivelare convinzioni religiose, che il GDPR protegge come categoria particolare di dati (art. 9). Li chiediamo nel questionario solo per preparare e fotografare la vostra giornata: li usiamo solo per questo e li comunichiamo solo ai collaboratori che lavorano all&apos;evento, oltre ai fornitori dei nostri sistemi (sezione 6). Il tipo di cerimonia indicato nel questionario lo cancelliamo al primo controllo mensile dopo 30 giorni dall&apos;evento; se ci prenotate per un battesimo o una comunione, il servizio è scritto nel contratto, che teniamo 10 anni (sezione 8); il luogo della cerimonia fa parte del programma della giornata, e lo teniamo quanto il resto del programma (sezione 8).</p>
             <p>Non chiediamo dati sulla salute. Vi preghiamo di non scriverli nei messaggi né nel questionario; se lo fate, li usiamo solo per organizzare la giornata e li cancelliamo insieme ai dati del questionario (sezione 8).</p>
             <p>Le nostre gallerie online non usano il riconoscimento dei volti: non trattiamo dati biometrici.</p>
 
@@ -155,11 +156,11 @@ export default function InformativaPrivacyPage() {
               <li>analizzare il traffico del sito per migliorare sito e servizi;</li>
               <li>adempiere agli obblighi di legge e fiscali.</li>
             </ul>
-            <p>Usiamo strumenti di scrittura assistita dall&apos;intelligenza artificiale per le bozze di alcuni messaggi, sia a chi ci scrive una richiesta sia a chi ha già prenotato, e per ordinare le nostre note di lavoro. Quando la prima risposta a una richiesta è scritta in automatico, il vostro indirizzo email e il telefono vengono tolti prima che il testo arrivi allo strumento; negli altri casi il testo di un messaggio che ci avete mandato può arrivare allo strumento come lo avete scritto. I messaggi preparati così li legge e li manda sempre una persona.</p>
+            <p>Usiamo strumenti di scrittura assistita dall&apos;intelligenza artificiale per le bozze di alcuni messaggi, sia a chi ci scrive una richiesta sia a chi ha già prenotato, e per ordinare le nostre note di lavoro. Quando la prima risposta a una richiesta è scritta in automatico, lo strumento non riceve l&apos;indirizzo email e il telefono che scrivete nel modulo; un filtro automatico toglie anche gli indirizzi email e la maggior parte dei numeri di telefono dal testo del messaggio, ma qualcuno può sfuggirgli. Negli altri casi il testo di un messaggio che ci avete mandato può arrivare allo strumento come lo avete scritto. I messaggi preparati così li legge e li manda sempre una persona.</p>
             <p>Non prendiamo decisioni automatizzate né facciamo profilazione che produca effetti giuridici su di voi.</p>
 
             <h3>Pubblicazione delle vostre foto</h3>
-            <p>Con il consenso dato nel contratto possiamo pubblicare una selezione di foto e video della vostra giornata nel portfolio, sul sito, sul blog, sui social e nel materiale promozionale, e mandarla a riviste e concorsi. Potete rifiutarlo alla firma, senza costi in più, e revocarlo in qualsiasi momento dopo: smettiamo di pubblicare contenuti nuovi e togliamo i post esistenti dal nostro sito e dai nostri canali entro 30 giorni. I contenuti già condivisi da altri, o il materiale già stampato o mandato a riviste e concorsi, possono sfuggire al nostro controllo. Evitiamo le immagini in cui i minori sono chiaramente riconoscibili, salvo l&apos;autorizzazione dei genitori o dei tutori. Battesimi, comunioni e compleanni si pubblicano solo se chi firma spunta la casella apposita. Senza una revoca, i post pubblicati restano online senza limite di tempo.</p>
+            <p>Con il consenso dato nel contratto possiamo pubblicare una selezione di foto e video della vostra giornata nel portfolio, sul sito, sul blog, sui social e nel materiale promozionale, e mandarla a riviste e concorsi. Potete rifiutarlo senza costi in più, alla firma o scrivendoci prima di firmare, e revocarlo in qualsiasi momento dopo: smettiamo di pubblicare contenuti nuovi e togliamo i post esistenti dal nostro sito e dai nostri canali entro 30 giorni. I contenuti già condivisi da altri, o il materiale già stampato o mandato a riviste e concorsi, possono sfuggire al nostro controllo. Evitiamo le immagini in cui i minori sono chiaramente riconoscibili, salvo l&apos;autorizzazione dei genitori o dei tutori. Battesimi, comunioni e compleanni si pubblicano solo con l&apos;autorizzazione esplicita di chi firma. Senza una revoca, i post pubblicati restano online senza limite di tempo.</p>
 
             <h2>6. Destinatari e responsabili del trattamento</h2>
             <p>I vostri dati vanno solo ai destinatari qui sotto, e a ciascuno solo quelli che gli servono. I fornitori tecnologici trattano i dati per nostro conto come responsabili del trattamento, secondo le loro condizioni sul trattamento dei dati; quelli segnati &quot;titolare autonomo&quot; decidono come usarli secondo la propria informativa. Il laboratorio di stampa e i collaboratori del nostro team ricevono i dati solo per fare il lavoro che chiediamo loro.</p>
@@ -168,7 +169,7 @@ export default function InformativaPrivacyPage() {
               rows={[
                 ["Google (Google Workspace: email e calendario)", "La nostra posta di lavoro; il calendario con i vostri nomi, la data che ci avete chiesto, e orario, luogo, programma e lista delle foto della vostra giornata", "Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Resend", "Consegna dei messaggi del modulo di contatto alla nostra casella, della conferma automatica a voi e della nostra guida, se la chiedete", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
-                ["Cloudflare", "Dominio, sicurezza, il controllo che protegge i moduli del sito dai bot (Turnstile) e il collegamento protetto al portale clienti, che gira su un nostro server in Italia", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
+                ["Cloudflare", "Dominio, sicurezza, il controllo che protegge i moduli del sito dai bot (Turnstile) e il collegamento protetto al nostro portale clienti, che gira su un nostro server in Italia", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
                 ["Anthropic Ireland, Limited", "Bozze dei nostri messaggi e note di lavoro scritte con l'IA, come dice la sezione 5. Titolare autonomo per il proprio servizio.", "Irlanda (UE); dati trasferiti negli Stati Uniti", "Clausole contrattuali standard"],
                 ["Stripe", "Pagamenti con carta e online. Titolare autonomo per la prevenzione delle frodi.", "Irlanda (UE) e Stati Uniti", "EU-US Data Privacy Framework"],
                 ["PayPal", "Pagamenti, se scegliete PayPal. Titolare autonomo.", "Lussemburgo (UE)", "—"],
@@ -183,13 +184,15 @@ export default function InformativaPrivacyPage() {
                 ["Apple (iCloud)", "Copie cifrate dei nostri backup, che Apple non può leggere; notifiche sul telefono senza nomi", "Irlanda (UE)", "—"],
                 ["Meta Platforms Ireland Ltd.", "Messaggi che ci mandate su Instagram e WhatsApp; le nostre pagine social; misurazione della pubblicità, pubblici di remarketing e ottimizzazione degli annunci (Meta Pixel). Titolare autonomo per le sue piattaforme.", "Irlanda (UE); i dati possono essere trasferiti negli Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Lens & Vows", "Se avete prenotato su Lens & Vows: la piattaforma dove avete prenotato e pagato. Titolare autonomo.", "Portogallo (UE)", "—"],
+                ["Matrimonio.com", "Se ci avete scritto da Matrimonio.com: la piattaforma da cui avete mandato la richiesta. Titolare autonomo.", "Spagna (UE)", "—"],
                 ["Google (Google Analytics 4, Google Tag Manager)", "Statistiche del sito, gestione dei tag e, con il vostro consenso, misurazione della pubblicità e pubblici", "Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Microsoft Corporation (Clarity)", "Mappe di calore e registrazioni delle sessioni", "Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Vercel Inc.", "Hosting del sito, conteggio delle visite e velocità delle pagine", "Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Upstash", "Database per il registro dei consensi ai cookie e per contare per poco tempo gli invii dei moduli per indirizzo IP, per fermare gli abusi", "Irlanda (UE); la società ha sede negli Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
+                ["Canva", "Impaginazione dei nostri post, con le foto che avete accettato di pubblicare", "Australia", "Clausole contrattuali standard"],
                 ["Sanity", "Gestione dei contenuti del sito e invio delle immagini che vedete sul sito, per cui riceve il vostro indirizzo IP", "Norvegia (SEE) e Stati Uniti", "Paese del SEE; Clausole contrattuali standard"],
                 ["Cal.com", "Prenotazione di una chiamata con noi, se la prenotate", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
-                ["Precedente fornitore del portale clienti (prenotazioni ancora gestite lì)", "Preventivi, contratti, questionari e piani di pagamento", "Australia", "Nessuna decisione di adeguatezza: trasferimento necessario all'esecuzione del vostro contratto (art. 49, par. 1, lett. b, GDPR)"],
+                ["Fornitore del portale clienti esterno (finché la vostra prenotazione non passa al nostro portale)", "Preventivi, contratti, questionari e piani di pagamento", "Australia", "Nessuna decisione di adeguatezza: trasferimento necessario all'esecuzione del vostro contratto (art. 49, par. 1, lett. b, GDPR)"],
                 ["Il nostro commercialista", "Contabilità e dichiarazioni. Titolare autonomo.", "Italia", "—"],
                 ["Fotografi, videomaker e montatori del nostro team", "Chi lavora al vostro evento riceve orario, luogo, programma e lista delle foto; chi monta riceve i video", "Italia", "—"],
                 ["Riviste, blog e concorsi", "Una selezione di foto, solo con il vostro consenso alla pubblicazione", "Dipende dalla testata", "Il vostro consenso"],
@@ -204,11 +207,11 @@ export default function InformativaPrivacyPage() {
             <p>Se il quadro giuridico dei trasferimenti cambia, adotteremo misure adeguate a mantenere la protezione dei vostri dati.</p>
 
             <h2>8. Conservazione dei dati</h2>
-            <p>Teniamo ogni tipo di dato solo finché serve, poi lo cancelliamo o lo rendiamo anonimo. I dati scaduti si cancellano una volta al mese.</p>
+            <p>Teniamo ogni tipo di dato per i periodi qui sotto. Una volta al mese controlliamo che cosa è scaduto e lo cancelliamo a mano o lo rendiamo anonimo: la cancellazione può quindi arrivare qualche settimana dopo la fine del periodo. Cancelliamo prima se ce lo chiedete e la legge lo permette.</p>
             <LegalTable
               head={["Dati", "Per quanto"]}
               rows={[
-                ["Richieste che non diventano un contratto, da ogni canale, e richieste della guida", "12 mesi dalla chiusura della richiesta, e mai oltre 24 mesi dal suo arrivo. Dopo restano solo statistiche anonime (canale, mese e anno, tipo di servizio e collezione, budget, motivo della chiusura)."],
+                ["Richieste che non diventano un contratto, da ogni canale, e richieste della guida", "12 mesi dalla chiusura della richiesta, e mai oltre 24 mesi dal suo arrivo. Dopo possiamo tenere solo statistiche anonime (canale, mese e anno, tipo di servizio e collezione, budget, motivo della chiusura)."],
                 ["Contratto, registro della firma, piano pagamenti e pagamenti, nomi legali, dati di fatturazione, e la scheda di ciò che abbiamo venduto e consegnato (nel contratto ci sono anche il luogo e il tipo di servizio)", "10 anni dalla fine del rapporto (la più tardiva tra la consegna finale e l'ultimo pagamento), come chiedono le leggi civili e fiscali italiane; più a lungo solo durante una controversia aperta"],
                 ["Tipo di cerimonia e dinamiche familiari dal questionario", "30 giorni dopo l'evento"],
                 ["Il resto del questionario, compreso il luogo della cerimonia, il programma, la lista delle foto e le nostre note sulla giornata", "12 mesi dopo la consegna finale; se la prenotazione è annullata, 12 mesi dall'annullamento"],
@@ -219,12 +222,12 @@ export default function InformativaPrivacyPage() {
                 ["Aperture delle pagine del portale clienti", "Come la richiesta o la prenotazione a cui appartengono"],
                 ["Accesso al portale clienti (il vostro link privato)", "Spento 12 mesi dopo la consegna finale, o prima se la richiesta è chiusa o la prenotazione annullata"],
                 ["Galleria online", "12 mesi dopo la consegna finale"],
-                ["File originali (RAW), che non si consegnano", "6 mesi dopo la consegna finale"],
+                ["File originali (RAW), che non si consegnano", "Almeno 6 mesi dopo la consegna finale; dopo possiamo cancellarli"],
                 ["Foto e video finiti nel nostro archivio", "10 anni dalla fine del rapporto, come il contratto; quelle pubblicate come nella riga qui sotto"],
                 ["Foto pubblicate", "Finché sono pubblicate, salvo revoca del consenso (sezione 5)"],
                 ["Recensioni mostrate sul sito", "Finché sono pubbliche sulla piattaforma, o finché non ci chiedete di toglierle"],
                 ["Invii dei moduli contati per indirizzo IP", "Fino a due ore"],
-                ["Copie di sicurezza cifrate", "Copie giornaliere per 30 giorni. Il nostro backup locale cifrato può tenere copie più vecchie; se mai si usa, le cancellazioni si rifanno prima di qualsiasi uso."],
+                ["Copie di sicurezza cifrate", "Le 30 copie giornaliere più recenti. Il nostro backup locale cifrato può tenere copie più vecchie; se mai si usa, le cancellazioni si rifanno prima di qualsiasi uso."],
                 ["Dati statistici (GA4)", "14 mesi (impostazione di GA4); 2 mesi per età, genere e interessi"],
                 ["Registrazioni delle sessioni (Clarity)", "30 giorni per le registrazioni; 9 mesi per clic e mappe di calore (impostazione predefinita di Microsoft Clarity)"],
                 ["Preferenze sui cookie", `${CONSENT_DAYS} giorni (6 mesi, secondo le linee guida del Garante), sul vostro dispositivo e nel nostro registro dei consensi`],
@@ -266,18 +269,18 @@ export default function InformativaPrivacyPage() {
             <p>Adottiamo misure tecniche e organizzative adeguate a proteggere i vostri dati da accessi, modifiche, divulgazioni o distruzioni non autorizzate. Tra queste:</p>
             <ul>
               <li>cifratura HTTPS di tutti i dati in transito, sul sito e nel portale clienti;</li>
-              <li>dischi cifrati, e contatti conservati cifrati nel nostro sistema;</li>
-              <li>il portale clienti su un nostro server in Italia, raggiungibile solo con un collegamento protetto, con un link privato per ogni prenotazione che possiamo spegnere in qualsiasi momento;</li>
+              <li>dischi cifrati sui nostri computer; nel nostro sistema i contatti sono salvati cifrati;</li>
+              <li>il nostro portale clienti su un nostro server in Italia, raggiungibile solo con un collegamento protetto, con un link privato per ogni prenotazione che possiamo spegnere in qualsiasi momento;</li>
               <li>accesso ai dati personali limitato al Titolare; i collaboratori ricevono solo quello che dice la sezione 6;</li>
               <li>i messaggi preparati con l&apos;IA li legge e li manda sempre una persona; partono da sole solo le email di servizio, per esempio per confermare che la richiesta è arrivata, che il contratto è firmato o che un pagamento o un rimborso è andato a buon fine;</li>
               <li>copie di sicurezza cifrate, con il ripristino provato;</li>
-              <li>un registro di ogni modifica ai vostri dati;</li>
+              <li>un registro di ogni modifica ai dati nel nostro sistema;</li>
               <li>una verifica della sicurezza ogni sei mesi.</li>
             </ul>
             <p>Se una violazione dei dati mette a rischio i vostri diritti, la notifichiamo al Garante entro 72 ore e, se il rischio è elevato, ve lo comunichiamo senza ritardo.</p>
 
             <h2>13. Familiari, invitati e bambini</h2>
-            <p>Se ci date nomi e ruoli di familiari o invitati, o il nome della persona a cui fate la proposta o di chi vi aiuta, li usiamo solo per preparare e fotografare la vostra giornata, e li cancelliamo con il questionario (sezione 8). Se ci raccontate una situazione familiare delicata, la usiamo solo per rispettarla quel giorno, e la cancelliamo 30 giorni dopo l&apos;evento: diteci solo quello che ci aiuta. Fate loro sapere che vale questa informativa (dopo la sorpresa, se c&apos;è): hanno i vostri stessi diritti (sezione 9).</p>
+            <p>Se ci date nomi e ruoli di familiari o invitati, o il nome della persona a cui fate la proposta o di chi vi aiuta, li usiamo solo per preparare e fotografare la vostra giornata, e li cancelliamo con il questionario (sezione 8). Se ci raccontate una situazione familiare delicata, la usiamo solo per rispettarla quel giorno, e la cancelliamo al primo controllo mensile dopo 30 giorni dall&apos;evento: diteci solo quello che ci aiuta. Fate loro sapere che vale questa informativa (dopo la sorpresa, se c&apos;è): hanno i vostri stessi diritti (sezione 9).</p>
             <p>I nostri servizi li prenotano adulti. Quando si festeggia un minore, il genitore che firma ci dà nome ed età del bambino o della bambina, e decide su ogni pubblicazione. Non raccogliamo consapevolmente altri dati di minori; se pensate che sia successo, scriveteci e li cancelleremo subito.</p>
 
             <h2>14. Modifiche a questa informativa</h2>

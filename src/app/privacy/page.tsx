@@ -70,17 +70,18 @@ export default function PrivacyPage() {
             </ul>
 
             <h3>3b. When you use the client portal</h3>
+            <p>We are moving from an external client portal to our own. The points below describe our own portal, at clients.alexcinisiphotography.com. If your link opens the external portal, your data is handled there by the provider listed in section 6.</p>
             <ul>
               <li>The proposal we prepare for you, the options you choose, and your reason if you decline (optional)</li>
-              <li>The date and time each page of the portal is first and last opened, so we know whether you have seen our proposal or contract. We do not record openings of our emails and use no tracking pixels: clicking a link in an email simply counts as opening the portal page.</li>
-              <li>Your IP address is used briefly in memory to protect the portal from abuse (limiting repeated attempts) and is not stored, except in the signature record below.</li>
+              <li>The date and time the proposal and contract pages are first and last opened, so we know whether you have seen them. We do not record openings of our emails and use no tracking pixels: clicking a link in an email simply counts as opening the portal page.</li>
+              <li>Your IP address is used briefly in memory to protect the portal from abuse (limiting repeated attempts) and is not stored, except in the signature record below, which starts when you fill in your details for the contract.</li>
               <li>While you read and sign a contract, your browser remembers how far you have read and a few technical details, only until you close the tab.</li>
             </ul>
 
             <h3>3c. When you book with us</h3>
             <ul>
               <li>Legal names, address, tax code, email and phone number of the people who sign the contract, their Instagram handle if they share it, the name the invoice is made out to, and company details if a company books</li>
-              <li>The signature record: the text you signed, the fact that you read it to the end, the name you typed, the choices you made (including the one about publishing your photographs), date and time, IP address and browser, and a digital fingerprint of the document, kept to prove the signature</li>
+              <li>The signature record: the text you signed, the name you typed, the choices you made (including the one about publishing your photographs), date and time, and IP address. In our own portal we also record that you read the contract to the end, your browser, and a digital fingerprint of the document. We keep it to prove the signature.</li>
               <li>Your payment plan, the payments made and any refunds. We never see or store your card details: payments are handled by the payment providers listed below.</li>
               <li>From your questionnaire: timeline of the day, places and addresses, type of ceremony, your wedding planner, the shot list, the names and roles of the family members and guests you want photographed, and any delicate family situation you want us to know about. For couple sessions and proposals, also how you met, what you will wear and anything that makes you uncomfortable in front of the camera; for a proposal, the name of the person you are proposing to and of anyone helping you. For baptisms, communions and birthdays, the name and age of the person celebrated, and the parents&apos; names.</li>
               <li>The photographs and films we create at your event</li>
@@ -100,10 +101,10 @@ export default function PrivacyPage() {
               <li>Estimated age, gender and interests, in aggregated form, if you are signed in to Google and have ads personalisation turned on in your Google account (via Google signals)</li>
             </ul>
             <p>Vercel, which hosts our website, also counts visits and measures page speed for us, for all visitors and without advertising or tracking cookies. It records the page opened, the page you came from, your browser, device and operating system, connection speed and approximate location. Visits are told apart by a code that lasts no more than 24 hours, and are not linked to your name or IP address.</p>
-            <p>The client portal does not use analytics, advertising or tracking cookies.</p>
+            <p>Our own client portal does not use analytics, advertising or tracking cookies.</p>
 
             <h3>3e. Special categories of data</h3>
-            <p>The type of ceremony and its places (for example a church wedding, a baptism or a communion) may reveal religious beliefs, which the GDPR protects as a special category of data (Article 9). We ask for them in the questionnaire only to prepare and photograph your day: we use them only for that and share them only with the collaborators working at the event, besides the providers that run our systems (section 6). We delete the type of ceremony you choose in the questionnaire 30 days after the event; if you book us for a baptism or a communion, the contract names the service and is kept for 10 years (section 8); the place of the ceremony is part of the plan of your day, and we keep it as long as the rest of the plan (section 8).</p>
+            <p>The type of ceremony and its places (for example a church wedding, a baptism or a communion) may reveal religious beliefs, which the GDPR protects as a special category of data (Article 9). We ask for them in the questionnaire only to prepare and photograph your day: we use them only for that and share them only with the collaborators working at the event, besides the providers that run our systems (section 6). We delete the type of ceremony you choose in the questionnaire at our first monthly check after 30 days from the event; if you book us for a baptism or a communion, the contract names the service and is kept for 10 years (section 8); the place of the ceremony is part of the plan of your day, and we keep it as long as the rest of the plan (section 8).</p>
             <p>We do not ask for health data. Please do not include it in your messages or questionnaire; if you do, we will use it only to organise your day and delete it with the questionnaire details (section 8).</p>
             <p>Our online galleries do not use facial recognition: we process no biometric data.</p>
 
@@ -155,11 +156,11 @@ export default function PrivacyPage() {
               <li>analyse website traffic to improve our site and services;</li>
               <li>comply with legal and tax obligations.</li>
             </ul>
-            <p>We use AI-assisted writing tools to draft some of our messages, both to couples who write to us and to clients who have booked, and to organise our work notes. When the first reply to an enquiry is drafted automatically, your email address and phone number are removed before the text reaches the tool; in the other cases, the text of a message you sent us may reach it as you wrote it. A person always reviews and sends the messages drafted this way.</p>
+            <p>We use AI-assisted writing tools to draft some of our messages, both to couples who write to us and to clients who have booked, and to organise our work notes. When the first reply to an enquiry is drafted automatically, the tool does not receive the email address and phone number you enter in the form; an automatic filter also removes email addresses and most phone numbers from the text of your message, but it may miss some. In the other cases, the text of a message you sent us may reach it as you wrote it. A person always reviews and sends the messages drafted this way.</p>
             <p>We do not use automated decision-making or profiling that produces legal effects on you.</p>
 
             <h3>Publication of your photographs</h3>
-            <p>With your consent in the contract, we may publish a selection of photographs and films of your day in our portfolio, on our website, blog and social media and in promotional material, and submit them to magazines and competitions. You can refuse it when you sign at no extra cost, and you can withdraw it at any time afterwards: we will stop publishing new content and remove the existing posts from our own website and channels within 30 days. Content that others have already shared, or material already printed or sent to magazines and competitions, may be beyond our control. We avoid images in which children can be clearly identified, unless their parents or guardians authorise them. Baptisms, communions and birthdays are published only if the person who signs ticks the box for it. Without a withdrawal, published posts stay online with no time limit.</p>
+            <p>With your consent in the contract, we may publish a selection of photographs and films of your day in our portfolio, on our website, blog and social media and in promotional material, and submit them to magazines and competitions. You can refuse it at no extra cost, when you sign or by writing to us before you sign, and you can withdraw it at any time afterwards: we will stop publishing new content and remove the existing posts from our own website and channels within 30 days. Content that others have already shared, or material already printed or sent to magazines and competitions, may be beyond our control. We avoid images in which children can be clearly identified, unless their parents or guardians authorise them. Baptisms, communions and birthdays are published only with the explicit authorisation of the person who signs. Without a withdrawal, published posts stay online with no time limit.</p>
 
             <h2>6. Data Recipients and Processors</h2>
             <p>Your data is shared only with the recipients below, and only with the data each one needs. Our technology providers act as data processors on our behalf, under their data processing terms; those marked &quot;independent controller&quot; decide how to use the data under their own privacy policy. Our print laboratory and the collaborators of our team receive the data only to do the work we ask of them.</p>
@@ -168,7 +169,7 @@ export default function PrivacyPage() {
               rows={[
                 ["Google (Google Workspace: email and calendar)", "Our business email; the calendar with your names, the date you asked us about, and the time, place, plan and shot list of your day", "United States", "EU-US Data Privacy Framework"],
                 ["Resend", "Delivery of contact form submissions to our inbox, of the automatic confirmation to you, and of our guide if you ask for it", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
-                ["Cloudflare", "Domain, security, the check that protects our website forms from bots (Turnstile), and the secure connection to our client portal, which runs on our own server in Italy", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
+                ["Cloudflare", "Domain, security, the check that protects our website forms from bots (Turnstile), and the secure connection to our own client portal, which runs on our own server in Italy", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
                 ["Anthropic Ireland, Limited", "AI-assisted drafting of our messages and work notes, as described in section 5. Independent controller for its own service.", "Ireland (EU); data transferred to the United States", "Standard Contractual Clauses"],
                 ["Stripe", "Card and online payments. Independent controller for fraud prevention.", "Ireland (EU) and United States", "EU-US Data Privacy Framework"],
                 ["PayPal", "Payments, if you choose PayPal. Independent controller.", "Luxembourg (EU)", "—"],
@@ -183,13 +184,15 @@ export default function PrivacyPage() {
                 ["Apple (iCloud)", "Encrypted copies of our backups, which Apple cannot read; phone notifications without names", "Ireland (EU)", "—"],
                 ["Meta Platforms Ireland Ltd.", "Instagram and WhatsApp messages you send us; our social media pages; advertising measurement, remarketing audiences and ad optimisation (Meta Pixel). Independent controller for its platforms.", "Ireland (EU); data may be transferred to the United States", "EU-US Data Privacy Framework"],
                 ["Lens & Vows", "If you booked through Lens & Vows: the platform where you booked and paid. Independent controller.", "Portugal (EU)", "—"],
+                ["Matrimonio.com", "If you wrote to us through Matrimonio.com: the platform where you sent your request. Independent controller.", "Spain (EU)", "—"],
                 ["Google (Google Analytics 4, Google Tag Manager)", "Website analytics, tag management and, with your consent, advertising measurement and audiences", "United States", "EU-US Data Privacy Framework"],
                 ["Microsoft Corporation (Clarity)", "Heatmaps and session recordings", "United States", "EU-US Data Privacy Framework"],
                 ["Vercel Inc.", "Website hosting, visit counts and page speed", "United States", "EU-US Data Privacy Framework"],
                 ["Upstash", "Database for the cookie consent record, and for counting form submissions per IP address for a short time, to block abuse", "Ireland (EU); the company is based in the United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
+                ["Canva", "Layouts of our social media posts, with photographs you have agreed to publish", "Australia", "Standard Contractual Clauses"],
                 ["Sanity", "Website content management, and delivery of the images you see on our website, for which it receives your IP address", "Norway (EEA) and United States", "EEA member; Standard Contractual Clauses"],
                 ["Cal.com", "Scheduling a call with us, if you book one", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
-                ["Previous client portal provider (bookings still managed there)", "Quotes, contracts, questionnaires and payment schedules", "Australia", "No adequacy decision: transfer necessary for the performance of your contract (Art. 49(1)(b) GDPR)"],
+                ["Client portal provider (until your booking moves to our own portal)", "Quotes, contracts, questionnaires and payment schedules", "Australia", "No adequacy decision: transfer necessary for the performance of your contract (Art. 49(1)(b) GDPR)"],
                 ["Our accountant", "Accounting and tax returns. Independent controller.", "Italy", "—"],
                 ["Photographers, videographers and video editors of our team", "Those working at your event receive its time, place, plan and shot list; editors receive the footage", "Italy", "—"],
                 ["Magazines, blogs and competitions", "A selection of photographs, only with your consent to publication", "Depends on the publication", "Your consent"],
@@ -204,11 +207,11 @@ export default function PrivacyPage() {
             <p>Should the legal framework for international transfers change, we will take appropriate measures to ensure continued adequate protection of your data.</p>
 
             <h2>8. Data Retention</h2>
-            <p>We keep each kind of data only as long as it is needed, then delete it or make it anonymous. Expired data is deleted once a month.</p>
+            <p>We keep each kind of data for the periods below. Once a month we check what has expired and delete it by hand or make it anonymous, so a deletion may come a few weeks after the end of the period. We delete it earlier if you ask and the law allows it.</p>
             <LegalTable
               head={["Data", "Retention period"]}
               rows={[
-                ["Enquiries that do not lead to a contract, from any channel, and requests for our guide", "12 months after the enquiry is closed, and never more than 24 months after it arrived. After that we keep only anonymous statistics (channel, month and year, type of service and collection, budget, reason it was closed)."],
+                ["Enquiries that do not lead to a contract, from any channel, and requests for our guide", "12 months after the enquiry is closed, and never more than 24 months after it arrived. After that we may keep only anonymous statistics (channel, month and year, type of service and collection, budget, reason it was closed)."],
                 ["Contract, signature record, payment plan and payments, legal names, billing details, and the record of what we sold and delivered (the contract also names the venue and the type of service)", "10 years after the end of our relationship (the later of the final delivery and the last payment), as required by Italian civil and tax law; longer only during an open dispute"],
                 ["Type of ceremony and family dynamics from the questionnaire", "30 days after the event"],
                 ["The rest of the questionnaire, including the place of the ceremony, the timeline, the shot list and our notes on your day", "12 months after the final delivery; if the booking is cancelled, 12 months after the cancellation"],
@@ -219,12 +222,12 @@ export default function PrivacyPage() {
                 ["Openings of the client portal pages", "As the enquiry or the booking they belong to"],
                 ["Access to the client portal (your private link)", "Switched off 12 months after the final delivery, or earlier if your enquiry is closed or your booking is cancelled"],
                 ["Online gallery", "12 months after the final delivery"],
-                ["Original files (RAW), which are not delivered", "6 months after the final delivery"],
+                ["Original files (RAW), which are not delivered", "At least 6 months after the final delivery; after that we may delete them"],
                 ["Edited photographs and films in our archive", "10 years after the end of our relationship, like the contract; published ones as in the row below"],
                 ["Published photographs", "As long as they are published, unless you withdraw your consent (section 5)"],
                 ["Reviews shown on our website", "As long as they are public on the platform, or until you ask us to remove them"],
                 ["Form submissions counted per IP address", "Up to two hours"],
-                ["Encrypted backups", "Daily copies for 30 days. Our local encrypted backup may keep older copies; if it is ever used, deletions are applied again before any use."],
+                ["Encrypted backups", "The 30 most recent daily copies. Our local encrypted backup may keep older copies; if it is ever used, deletions are applied again before any use."],
                 ["Analytics data (GA4)", "14 months (configured in GA4 settings); 2 months for age, gender and interests"],
                 ["Session recordings (Clarity)", "30 days for recordings; 9 months for clicks and heatmaps (Microsoft Clarity default)"],
                 ["Cookie consent preferences", `${CONSENT_DAYS} days (6 months, per Italian Data Protection Authority guidelines), on your device and in our consent record`],
@@ -267,18 +270,18 @@ export default function PrivacyPage() {
             <p>We implement appropriate technical and organisational measures to protect your personal data against unauthorised access, alteration, disclosure or destruction. These include:</p>
             <ul>
               <li>HTTPS encryption for all data in transit, on the website and in the client portal;</li>
-              <li>encrypted disks, and contact details stored encrypted in our own system;</li>
-              <li>the client portal on our own server in Italy, reachable only through a secure connection, with a private link for each booking that we can switch off at any time;</li>
+              <li>encrypted disks on our computers; in our own system, contact details are stored encrypted;</li>
+              <li>our own client portal on our server in Italy, reachable only through a secure connection, with a private link for each booking that we can switch off at any time;</li>
               <li>access to personal data limited to the Data Controller; our collaborators receive only what section 6 says;</li>
               <li>messages drafted with AI always read and sent by a person; only service emails leave automatically, for example to confirm that your enquiry has arrived, that your contract is signed, or that a payment or a refund has gone through;</li>
               <li>encrypted backups, with restoring tested;</li>
-              <li>a record of every change made to your data;</li>
+              <li>a record of every change made to the data in our own system;</li>
               <li>a security review every six months.</li>
             </ul>
             <p>If a data breach occurs that puts your rights at risk, we will notify the Italian Data Protection Authority within 72 hours and, if the risk is high, inform you without delay.</p>
 
             <h2>13. Family Members, Guests and Children</h2>
-            <p>If you give us the names and roles of family members or guests, or the name of the person you are proposing to or of someone helping you, we use them only to prepare and photograph your day, and delete them with the questionnaire (section 8). If you tell us about a delicate family situation, we use it only to respect it on the day, and delete it 30 days after the event: please share only what helps us. Please let them know that this policy applies (after the surprise, if there is one); they have the same rights as you (section 9).</p>
+            <p>If you give us the names and roles of family members or guests, or the name of the person you are proposing to or of someone helping you, we use them only to prepare and photograph your day, and delete them with the questionnaire (section 8). If you tell us about a delicate family situation, we use it only to respect it on the day, and delete it at our first monthly check after 30 days from the event: please share only what helps us. Please let them know that this policy applies (after the surprise, if there is one); they have the same rights as you (section 9).</p>
             <p>Our services are booked by adults. When the person celebrated is a child, the parent who signs gives us the child&apos;s name and age, and decides about any publication. We do not knowingly collect other data from minors; if you believe we have, please contact us and we will promptly delete it.</p>
 
             <h2>14. Changes to This Policy</h2>
