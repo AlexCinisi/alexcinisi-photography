@@ -538,3 +538,51 @@ test('la copia riesce anche con slug doppi o strani', async () => {
 test('un campo ripetuto in una voce di elenco si ferma', async () => {
   await fermato(file('s.md', STORIA_NUOVA.replace('name: Anna', 'name: Anna | name: Bea')), /"name" scritto due volte/);
 });
+
+test('un paragrafo si toglie solo con il suo testo', async () => {
+  for (const oggi of [{ style: 'normal' }, 'normal', { markDefs: [] }]) {
+    uscita = '';
+    assert.equal(await giro(modifiche({ campo: 'venueIntroText[p1]', oggi, togli: true })), 1);
+    assert.match(uscita, /diverso da quello atteso/);
+  }
+  assert.equal(await giro(modifiche({ campo: 'venueIntroText[p1]', oggi: 'Couples find they way here.', togli: true })), 0, uscita);
+  assert.deepEqual(bozza().venueIntroText.map((b) => b._key), ['p2']);
+});
+
+test('un numero prima della valuta non è un prezzo, e non ne nasconde uno', async () => {
+  lago.get(LOC).faqs[2].answer = 'From €2,500, or €350.';
+  const m = (nuovo) => modifiche({ campo: 'galleryIntroNote', oggi: '', nuovo });
+  for (const t of ['With a 30×20 €2,500 album', 'From 2026 €2,500', 'It is 2.500 € in all']) {
+    await lancia(['leggi']);
+    uscita = '';
+    assert.equal(await lancia(['prova', m(t)]), 0, `${t}\n${uscita}`);
+  }
+  await fermato(m('For 350 €9,999 in all'), /prezzo/);
+});
+
+test('il nome del sito: avviso se resta, ammesso dove il codice non lo aggiunge', async () => {
+  assert.equal(await giro(modifiche({ campo: 'metaTitle', oggi: 'Castle Wedding Photographer | Alex Cinisi', nuovo: 'Castle — Alex Cinisi Photography' })), 0, uscita);
+  assert.match(uscita, /⚠ metaTitle: il nome del sito c'è ancora/);
+  ricevute = [];
+  lago.set('home', { _id: 'home', _type: 'homePage', _rev: 'r1', metaTitle: 'Sicily' });
+  assert.equal(await giro(file('h.json', { documento: 'home', modifiche: [{ campo: 'metaTitle', oggi: 'Sicily', nuovo: 'Sicily | Alex Cinisi' }] })), 0, uscita);
+});
+
+test('link scritti male e cancelletti in fondo: errore; un anno a inizio riga è un paragrafo', () => {
+  for (const testo of ['[a [b] c](https://example.com)', '[x] (https://example.com)', '[x][1]', '## T ##']) assert.throws(() => daMarkdown(testo), undefined, testo);
+  const [b] = daMarkdown('2026. A year by the sea [sic] (really).');
+  assert.equal(b.listItem, undefined);
+  assert.equal(b.children[0].text, '2026. A year by the sea [sic] (really).');
+  assert.equal(daMarkdown('1. one\n2. two').filter((x) => x.listItem === 'number').length, 2);
+});
+
+test('una storia aperta da Alex dopo la copia, con lo stesso slug, ferma quella nuova', async () => {
+  const f = file('storia.md', STORIA_NUOVA);
+  await lancia(['leggi']);
+  assert.equal(await lancia(['prova', f]), 0, uscita);
+  lago.set('drafts.di-alex', { _id: 'drafts.di-alex', _type: 'journalPost', _rev: 'alex', slug: { current: 'emma-james' } });
+  uscita = '';
+  assert.equal(await lancia(['scrivi', f]), 1);
+  assert.match(uscita, /c'è già/);
+  assert.equal(ricevute.length, 0);
+});

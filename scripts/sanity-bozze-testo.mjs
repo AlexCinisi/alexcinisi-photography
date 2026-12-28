@@ -70,6 +70,9 @@ function blocco(stile, testo, indice, elenco) {
   const strano = NON_PREVISTI.exec(testo.replace(/\]\([^\s]*\)/g, ']'));
   if (strano) throw new Error(`formato non previsto: ${strano[0].trim()}`);
   const { pezzi, link } = inLinea(testo);
+  // Quello che resta di un link scritto male: "[a [b] c](…)", "[x] (https://…)", "[x][1]"
+  const resto = /\]\s?\((?:https?:|mailto:|\/)|\]\[/.exec(pezzi.map((p) => p.testo).join(''));
+  if (resto) throw new Error(`link scritto male in: ${testo.slice(0, 60)}`);
   const chiave = impronta(`${indice} ${stile} ${testo}`);
   return {
     _key: chiave,
@@ -93,18 +96,20 @@ export function daMarkdown(markdown) {
   for (const grezza of markdown.split('\n')) {
     const riga = grezza.trim();
     const eraVoce = dopoVoce;
-    dopoVoce = /^(?:[->]|\d+\.)\s/.test(riga);
+    // Oltre due cifre non è un elenco: "2026. A year" è un paragrafo
+    dopoVoce = /^(?:[->]|\d{1,2}\.)\s/.test(riga);
     let m;
     if (/\S(?: {2,}|\\)$/.test(grezza)) throw new Error(`a capo forzato non previsto: ${riga.slice(0, 60)}`);
-    if (/^\s/.test(grezza) && /^(?:[-*+]|\d+[.)])\s/.test(riga)) throw new Error(`gli elenchi dentro altri elenchi non sono previsti: ${riga.slice(0, 60)}`);
+    if (/^\s/.test(grezza) && /^(?:[-*+]|\d{1,2}[.)])\s/.test(riga)) throw new Error(`gli elenchi dentro altri elenchi non sono previsti: ${riga.slice(0, 60)}`);
     if (!riga) chiudi();
     else if (/^#\s/.test(riga)) throw new Error(`"# " è il titolo della pagina, che è già un campo: usa "## ". Riga: ${riga}`);
     else if (/^(<|\||```|---)/.test(riga)) throw new Error(`formato non previsto: ${riga.slice(0, 60)}`);
+    else if (/^#.*\s#+$/.test(riga)) throw new Error(`togli i cancelletti in fondo: ${riga.slice(0, 60)}`);
     else if ((m = /^(#{2,4})\s+(.+)/.exec(riga))) (chiudi(), metti(`h${m[1].length}`, m[2]));
     else if ((m = /^>\s+(.+)/.exec(riga))) (chiudi(), metti('blockquote', m[1]));
     else if ((m = /^-\s+(.+)/.exec(riga))) (chiudi(), metti('normal', m[1], 'bullet'));
-    else if ((m = /^\d+\.\s+(.+)/.exec(riga))) (chiudi(), metti('normal', m[1], 'number'));
-    else if (/^(?:[#>+=~_]|[-*]\s|-\S|\d+[.)](?:\s|$)|\*{3})/.test(riga)) throw new Error(`formato non previsto: ${riga.slice(0, 60)}`);
+    else if ((m = /^\d{1,2}\.\s+(.+)/.exec(riga))) (chiudi(), metti('normal', m[1], 'number'));
+    else if (/^(?:[#>+=~_]|[-*]\s|-\S|\d{1,2}[.)](?:\s|$)|\*{3})/.test(riga)) throw new Error(`formato non previsto: ${riga.slice(0, 60)}`);
     else if (eraVoce) throw new Error(`una voce sta su una riga sola; prima di un paragrafo lascia una riga vuota: ${riga.slice(0, 60)}`);
     else paragrafo.push(riga);
   }

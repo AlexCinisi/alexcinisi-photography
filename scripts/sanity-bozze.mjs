@@ -25,6 +25,8 @@ import { documentoNuovo, testoConLink, testoDi } from './sanity-bozze-testo.mjs'
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STUDIO = 'https://alexcinisiphotography.com/studio/intent/edit';
 const TIPI_NUOVI = ['journalPost', 'locationPage', 'testimonial'];
+// Qui il layout non aggiunge il nome del sito al title
+const TITLE_INTERO = /^(?:homePage|ads\w+|guideLandingPage)$/;
 const TIPI_TESTO = ['string', 'text', 'url', 'date'];
 // Li scrive Sanity: non fanno parte del contenuto
 const DI_SISTEMA = ['_rev', '_updatedAt', '_createdAt', '_system'];
@@ -107,6 +109,8 @@ function sostituisci(testo, oggi, nuovo) {
 }
 
 function riconosci(elemento, definizione, atteso) {
+  // Un paragrafo si riconosce solo dal suo testo: lo stile ce l'hanno uguale quasi tutti
+  if (blocco(definizione, elemento)) return !vuoto(atteso) && testoDi(elemento) === atteso;
   // La chiave è già nel percorso e il tipo è uguale per tutti: da soli non confermano niente
   const { _key, _type, ...dentro } = elemento;
   if (atteso && typeof atteso === 'object') {
@@ -114,7 +118,6 @@ function riconosci(elemento, definizione, atteso) {
     return voci.length > 0 && voci.every(([k, v]) => isDeepStrictEqual(dentro[k], v));
   }
   if (vuoto(atteso)) return false;
-  if (blocco(definizione, elemento)) return testoDi(elemento) === atteso;
   return [elemento.asset?._ref, elemento.image?.asset?._ref, ...Object.values(dentro)].includes(atteso);
 }
 
@@ -186,8 +189,9 @@ const VIETATE = /\b(?:(?:beautiful|stunning|gorgeous|perfect|breathtaking|amazin
 // "€2,500", "2.500 €", "$3k", "EUR 2,500 – 3,500", "9,999 euros"
 const CIFRA = '\\d(?:[\\d.,]*\\d)?k?';
 const VALUTA = '(?:€|\\$|£|\\b(?:EUR|USD|GBP|AUD)\\b)';
+// In "30×20 €2,500" la valuta è della cifra che la segue, non di quella prima
 const PREZZO = new RegExp(
-  `${VALUTA}\\s?${CIFRA}(?:\\s?[–—-]\\s?${VALUTA}?\\s?${CIFRA})?|${CIFRA}(?:\\s?[–—-]\\s?${CIFRA})?\\s?(?:${VALUTA}|(?:euros?|dollars?|pounds?)\\b)`, 'gi');
+  `${VALUTA}\\s?${CIFRA}(?:\\s?[–—-]\\s?${VALUTA}?\\s?${CIFRA})?|${CIFRA}(?:\\s?[–—-]\\s?${CIFRA})?\\s?(?:${VALUTA}(?!\\s?\\d)|(?:euros?|dollars?|pounds?)\\b)`, 'gi');
 const SIGLE = [[/€|eur/i, '€'], [/£|gbp|pound/i, '£'], [/\$|usd|aud|dollar/i, '$']];
 /** Ogni prezzo in una forma sola: "€2500". */
 const prezzi = (testo) => (testo.match(PREZZO) ?? []).flatMap((p) => {
@@ -217,7 +221,10 @@ export function controlla({ tipo, campo, definizione, prima, dopo }, contesto) {
     [/\b(?:AIOS|Studio Ninja)\b/gi, 'nomina uno strumento interno'],
   ]) if (conta(regex, dopo) > conta(regex, prima)) errori.push(messaggio);
   const conNome = /(?:[|–—:·-]\s*Alex Cinisi)|(?:^\s*Alex Cinisi(?: Photography)?\s*[|–—:·-])/i;
-  if (nome === 'metaTitle' && conNome.test(dopo) && !conNome.test(prima ?? '')) errori.push('il nome del sito lo aggiunge già il codice');
+  if (nome === 'metaTitle' && !TITLE_INTERO.test(tipo) && conNome.test(dopo)) {
+    if (conNome.test(prima ?? '')) avvisi.push('il nome del sito c\'è ancora: il codice lo aggiunge già');
+    else errori.push('il nome del sito lo aggiunge già il codice');
+  }
   const nuoviPrezzi = prezzi(dopo).filter((p) => !prezzi(prima ?? '').includes(p) && !contesto.prezziNoti.has(p));
   if (nuoviPrezzi.length) errori.push(`prezzo che non c'è in nessun testo pubblicato: ${nuoviPrezzi.join(', ')}`);
 
@@ -341,7 +348,9 @@ async function pianifica(file, sullaBozza, amb) {
     };
     const { id, documento } = documentoNuovo(testo, schemi, TIPI_NUOVI, riferimento);
     const piano = { id, tipo: documento._type, nuovo: true, atteso: { _id: idBozza(id), ...documento }, voci: [], saltate: [], errori: [], avvisi: [] };
-    const doppio = [...copia.documenti.values()].find((d) => d._type === documento._type && documento.slug && d.slug?.current === documento.slug.current);
+    // Si guarda Sanity adesso, non la copia: Alex può aver aperto una storia con lo stesso slug
+    const oggi = await amb.client.fetch('*[_type == $tipo]{_id, _type, slug}', { tipo: documento._type }, { perspective: amb.chiave ? 'raw' : 'published' });
+    const doppio = documento.slug && oggi.some((d) => d._type === documento._type && d.slug?.current === documento.slug.current);
     const [online, bozza] = await Promise.all([amb.client.getDocument(id), amb.chiave ? amb.client.getDocument(idBozza(id)) : undefined]);
     if (doppio || online || bozza) piano.errori.push('questo documento c\'è già: per cambiarlo serve un file di modifiche');
     for (const campo of schemi.get(documento._type).fields) {

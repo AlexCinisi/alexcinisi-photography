@@ -10,7 +10,7 @@
 | 2 | `node scripts/sanity-bozze.mjs prova <file>` | Mostra "oggi → nuovo", gli avvisi e gli errori. Non scrive niente |
 | 3 | Alex dice sì alla tabella | |
 | 4 | `node scripts/sanity-bozze.mjs scrivi <file>` | Crea le bozze, le rilegge e stampa il link a Studio |
-| 5 | Alex rilegge e pubblica | |
+| 5 | Alex rilegge e pubblica, o butta la bozza | Poi si rifà `leggi`: fino ad allora i controlli sui doppioni contano ancora le bozze di prima |
 
 `leggi`, `prova` e `alt` funzionano senza chiave. `scrivi` vuole `SANITY_BOZZE_TOKEN` in `.env.local`.
 
@@ -35,7 +35,7 @@ I file con le modifiche stanno in `.sanity-bozze/`, che git ignora. Il repo è p
 - Fra parentesi quadre c'è la `_key` dell'elemento, che si legge nella copia.
 - `oggi` è obbligatorio. Se in Sanity c'è altro, la voce si salta e viene detto. Per un campo vuoto si scrive `""`.
 - `parte` cambia solo quel pezzo di testo, che deve comparire una volta sola. Nei paragrafi salva grassetti e link.
-- In `togli`, `oggi` può essere il testo del paragrafo, il riferimento della foto o alcuni campi dell'elemento.
+- In `togli`, `oggi` è il testo intero, per un paragrafo. Per gli altri elementi può essere il riferimento della foto o alcuni campi.
 
 ## Un documento nuovo: un file `.md`
 
@@ -61,6 +61,7 @@ Un paragrafo con **grassetto**, *corsivo* e [un link](https://example.com).
 
 - Il testo accetta `##`, `###`, `####`, `>`, elenchi con `-` e `1.`, una voce per riga. Il resto dà errore.
 - Se il tipo ha più campi di testo lungo, una riga `=== nomeDelCampo ===` dice dove va quello che segue.
+- I link si scrivono interi, anche quelli verso pagine del sito.
 - Le foto le carica Alex nella bozza.
 
 ## Gli alt
@@ -75,7 +76,7 @@ Se la bozza l'ha aperta Alex, per esempio per caricare le foto, si aggiunge `--s
 - Una bozza aperta da Alex, senza `--sulla-bozza`.
 - Un campo che non è nello schema, uno slug da cambiare, un campo obbligatorio svuotato.
 - Un segnaposto `[DA VERIFICARE` o `[ALEX`.
-- Se li aggiunge il testo nuovo: una parola vietata, "24 hours", un prezzo, in qualsiasi valuta, che non c'è in nessun testo pubblicato, il nome del sito in un title.
+- Se li aggiunge il testo nuovo: una parola vietata, "24 hours", un prezzo, in qualsiasi valuta, che non c'è in nessun testo pubblicato, il nome del sito in un title (non vale per home, landing delle ads e guida, dove il codice non lo aggiunge).
 - Title, description o alt uguali a quelli di un'altra pagina o foto, bozze comprese; un alt che comincia con "A photo of".
 
 Il testo di una recensione si riporta fedele: lì si ferma solo sui segnaposto.
