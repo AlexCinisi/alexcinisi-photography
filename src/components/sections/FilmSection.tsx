@@ -90,8 +90,8 @@ export default function FilmSection({ image, alt }: FilmSectionProps) {
             <RevealOnScroll className="film-copy">
                 <div className="f-label" style={{ marginBottom: '22px' }}>Film &amp; Digital</div>
                 <h2 className="h2" style={{ color: 'var(--off-white)', marginBottom: '22px' }}>The Best of<br /><em>Both Worlds</em></h2>
-                <p>Every wedding receives the richness of digital mastery — vibrant colours, flawless detail, fast turnaround. For those who want something even more special, medium-format film adds an unmistakable warmth, grain, and timelessness that digital cannot replicate.</p>
-                <p>Film photography is available as a bespoke enhancement to any package. The two mediums complement each other beautifully — giving you a gallery that feels both contemporary and eternal.</p>
+                <p>Digital holds the whole day, in true colour and fine detail. Film slows the pace: a Canon AE-1 Program, 35mm, Kodak Portra 400. The grain is soft, the skin tones are warm, and the light looks the way you remember it.</p>
+                <p>I reach for it in the quiet moments: a glance before the ceremony, late sun on a dress. Side by side, film and digital tell the same day at two different speeds.</p>
                 <Link href="#invest" className="btn-fill" style={{ background: 'var(--off-white)', color: 'var(--ink)', marginTop: '22px' }}>See Investment Details</Link>
             </RevealOnScroll>
         </div>

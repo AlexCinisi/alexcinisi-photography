@@ -156,7 +156,7 @@ export default async function Home() {
                             '@type': 'Service',
                             name: 'Full Wedding Day Coverage',
                             description:
-                              'Full-day wedding coverage, from getting ready to the end of the party. Film & digital. 300–500 individually edited images.',
+                              'Full-day wedding coverage, from getting ready to the end of the party. 300–500 individually edited images.',
                           },
                         },
                       ],

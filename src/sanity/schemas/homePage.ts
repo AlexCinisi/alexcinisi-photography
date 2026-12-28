@@ -149,7 +149,7 @@ export default defineType({
       title: 'Film Section Image',
       type: 'image',
       fieldset: 'sections',
-      description: 'Foto che rappresenta il tuo lavoro in pellicola. Formato ideale: 2:3 portrait (medium format), min. 1000×1500px.',
+      description: 'Foto che rappresenta il tuo lavoro in pellicola. Formato ideale: 2:3 portrait (35mm), min. 1000×1500px.',
       options: { hotspot: true },
       fields: [
         {

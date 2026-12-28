@@ -36,7 +36,7 @@ const FALLBACK_FAQ = [
   },
   {
     q: 'What does a typical wedding day look like with you?',
-    a: "I arrive early — usually during the getting-ready moments — and stay through the last dance. I work discreetly alongside your day, never interrupting the flow. You'll receive both digital and film photographs, each individually edited. A preview arrives within 72 hours, the full gallery within 8–10 weeks.",
+    a: "I arrive early — usually during the getting-ready moments — and stay through the last dance. I work discreetly alongside your day, never interrupting the flow. Every photograph is individually edited. A preview arrives within 72 hours, the full gallery within 8–10 weeks.",
   },
   {
     q: 'Can I see a full wedding gallery before booking?',
@@ -343,21 +343,21 @@ export default async function AboutPage() {
           </RevealOnScroll>
           <RevealOnScroll delay="d2">
             <p>
-              Alongside my digital cameras, I bring a Canon AE-1 Program to
-              every wedding. It&rsquo;s a 35mm film camera from the early 1980s,
+              Alongside my digital cameras, I shoot with a Canon AE-1 Program.
+              It&rsquo;s a 35mm film camera from the early 1980s,
               loaded with Kodak Portra 400 — a film stock loved for the way it
               renders skin tones in warm, natural light.
             </p>
             <p>
-              There are moments during your day — a quiet glance before the
-              ceremony, the way the late afternoon catches your dress — where I
-              set down the digital and pick up the Canon. These frames won&rsquo;t
-              be instant. They&rsquo;ll arrive weeks later, developed in a lab,
+              There are moments in a wedding day — a quiet glance before the
+              ceremony, the way the late afternoon catches a dress — where I
+              set down the digital and pick up the Canon. Film frames aren&rsquo;t
+              instant. They come back weeks later, developed in a lab,
               with a warmth and grain that digital can&rsquo;t replicate.
             </p>
             <p>
-              You&rsquo;ll know which ones they are the moment you see them.
-              They&rsquo;re the photographs that feel less like a photo and more
+              You know a film frame the moment you see it.
+              It feels less like a photo and more
               like holding a piece of that day in your hands. The kind your
               grandmother would frame on her wall.
             </p>

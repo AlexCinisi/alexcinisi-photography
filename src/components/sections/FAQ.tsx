@@ -38,7 +38,7 @@ const defaultItems: FAQItemData[] = [
     },
     {
         q: "Do you speak Italian and English?",
-        a: "Yes, I'm fluent in both Italian and English. I work regularly with international couples and local families alike, and communication is always smooth and personal.",
+        a: "Yes. I work in English and Italian with couples and planners, and in Italian with local families and vendors.",
     },
 ];
 
