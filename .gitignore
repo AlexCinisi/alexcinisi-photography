@@ -8,3 +8,4 @@ next-env.d.ts
 ds-bundle/
 .claude/
 .env*
+.sanity-bozze/
