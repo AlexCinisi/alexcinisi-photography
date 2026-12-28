@@ -77,32 +77,37 @@ export async function sendMetaLeadEvent(
     userData.fbc = params.fbc;
   }
 
-  const payload: Record<string, unknown> = {
-    data: [
-      {
-        event_name: 'Lead',
-        event_time: eventTime,
-        event_id: params.eventId,
-        event_source_url: params.eventSourceUrl,
-        action_source: 'website',
-        user_data: userData,
-        custom_data: {
-          content_name: 'Wedding Inquiry Form',
-          content_category: 'Contact',
-          currency: 'EUR',
-          value: 1.0,
-        },
+  const events = [
+    {
+      event_name: 'Lead',
+      event_time: eventTime,
+      event_id: params.eventId,
+      event_source_url: params.eventSourceUrl,
+      action_source: 'website',
+      user_data: userData,
+      custom_data: {
+        content_name: 'Wedding Inquiry Form',
+        content_category: 'Contact',
+        currency: 'EUR',
+        value: 1.0,
       },
-    ],
-  };
+    },
+  ];
+
+  // Il token sta nel corpo e non nell'indirizzo, che finisce più facilmente nei log.
+  // Campi di modulo, come negli esempi di Meta per la Conversions API.
+  const body = new URLSearchParams({
+    data: JSON.stringify(events),
+    access_token: accessToken,
+  });
 
   // Test event code (only in development/staging — set via env var when needed)
   const testEventCode = process.env.META_TEST_EVENT_CODE;
   if (testEventCode && testEventCode.length > 0) {
-    payload.test_event_code = testEventCode;
+    body.set('test_event_code', testEventCode);
   }
 
-  const url = `https://graph.facebook.com/v25.0/${pixelId}/events?access_token=${accessToken}`;
+  const url = `https://graph.facebook.com/v25.0/${pixelId}/events`;
 
   // Timeout 3000ms — CAPI è "fire and forget", non vogliamo bloccare la risposta utente
   const controller = new AbortController();
@@ -111,8 +116,8 @@ export async function sendMetaLeadEvent(
   try {
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body,
       signal: controller.signal,
     });
 
@@ -123,7 +128,8 @@ export async function sendMetaLeadEvent(
     if (!response.ok) {
       console.error('[Meta CAPI] Request failed:', {
         status: response.status,
-        error: result.error,
+        type: result.error?.type,
+        code: result.error?.code,
         fbtrace_id: result.fbtrace_id,
       });
     } else {
@@ -139,7 +145,7 @@ export async function sendMetaLeadEvent(
     if (error instanceof Error && error.name === 'AbortError') {
       console.error('[Meta CAPI] Request timeout after 3000ms');
     } else {
-      console.error('[Meta CAPI] Network error:', error);
+      console.error('[Meta CAPI] Network error:', error instanceof Error ? error.name : 'unknown');
     }
     throw error;
   }

@@ -18,12 +18,14 @@ export async function verifyTurnstile(token: string): Promise<boolean> {
         secret: secretKey,
         response: token,
       }),
+      // Senza un limite, se Cloudflare resta appeso chi invia il modulo aspetta senza fine
+      signal: AbortSignal.timeout(5000),
     });
 
     const data = await response.json();
     return data.success === true;
   } catch (error) {
-    console.error('Turnstile verification failed:', error);
+    console.error('Turnstile verification failed:', error instanceof Error ? error.name : 'unknown');
     return false;
   }
 }

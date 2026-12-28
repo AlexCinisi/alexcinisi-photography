@@ -33,8 +33,10 @@ async function sendSiteAlert(reason: string) {
 export async function GET(request: Request) {
   // Verifica che la richiesta venga davvero da Vercel Cron
   // Vercel passa automaticamente il CRON_SECRET come Authorization header
+  // Senza la variabile si rifiuta tutto: altrimenti passerebbe "Bearer undefined"
+  const cronSecret = process.env.CRON_SECRET;
   const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json(
       { error: 'Unauthorized' },
       { status: 401 }
