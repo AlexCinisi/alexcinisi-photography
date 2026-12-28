@@ -32,11 +32,11 @@ export const metadata: Metadata = {
 const FALLBACK_FAQ = [
   {
     q: 'Do you travel for destination weddings outside Sicily?',
-    a: "Yes. While I'm based in Sicily and know this island intimately, I photograph weddings across Italy and internationally — from Lake Como to the Amalfi Coast, from Puglia to destinations worldwide. My approach and attention remain the same wherever your wedding takes place.",
+    a: "Yes. I'm based in Sicily and know this island intimately, and I also photograph weddings across Italy and in Greece, and further afield on request. My approach and attention remain the same wherever your wedding takes place.",
   },
   {
     q: 'What does a typical wedding day look like with you?',
-    a: "I arrive early — usually during the getting-ready moments — and stay through the last dance. I work discreetly alongside your day, never interrupting the flow. You'll receive both digital and film photographs, each individually edited. A sneak peek arrives within 48–72 hours, the full gallery within 6–8 weeks.",
+    a: "I arrive early — usually during the getting-ready moments — and stay through the last dance. I work discreetly alongside your day, never interrupting the flow. You'll receive both digital and film photographs, each individually edited. A preview arrives within 72 hours, the full gallery within 8–10 weeks.",
   },
   {
     q: 'Can I see a full wedding gallery before booking?',

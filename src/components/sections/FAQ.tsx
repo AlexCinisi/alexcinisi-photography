@@ -14,19 +14,19 @@ interface FAQProps {
 const defaultItems: FAQItemData[] = [
     {
         q: "How much does a luxury wedding photographer in Sicily cost?",
-        a: "My starting investment is €2,500 for full-day coverage including two photographers, drone aerial photography, 300–500 edited images, a premium album, and private gallery. Most couples invest between €2,500 and €5,000 depending on coverage hours and enhancements.",
+        a: "The collection in the Investment section above covers the full wedding day with two photographers, and includes an album. A wedding video, a welcome dinner or a larger album can be added. After our call, your proposal lists every option with its investment.",
     },
     {
         q: "How far in advance should we book?",
-        a: "Most couples book 12–18 months ahead, especially for peak season (May–October). Sicily's most popular venues fill quickly. I occasionally have last-minute availability — reach out and let's see what's possible.",
+        a: "As soon as your venue is confirmed: peak-season weekends (May–October) are the first to go. If your date is closer, write to me anyway. I'll tell you honestly if I'm free.",
     },
     {
         q: "Do you travel for destination weddings outside Sicily?",
-        a: "Absolutely. While Sicily is home, I've covered weddings across 15+ countries. Travel costs for destinations outside Sicily are included in your personalised proposal — no hidden fees.",
+        a: "Yes. Sicily is home, and I also photograph weddings across Italy and in Greece. Travel and accommodation are agreed with you and written in your proposal.",
     },
     {
         q: "What is the best time of year to get married in Sicily?",
-        a: "Late spring (May–June) and early autumn (September–October) offer the most beautiful light and comfortable temperatures. These months are ideal for outdoor ceremonies and golden hour portraits at Sicily's iconic venues.",
+        a: "Late spring (May–June) and early autumn (September–October) offer the softest light and the most comfortable temperatures. These months are ideal for outdoor ceremonies and golden-hour portraits.",
     },
     {
         q: "What wedding venues in Sicily do you photograph at?",
@@ -34,7 +34,7 @@ const defaultItems: FAQItemData[] = [
     },
     {
         q: "When will we receive our photos?",
-        a: "You receive a sneak peek of 30–50 images within 48–72 hours. Your complete gallery is delivered within 8–10 weeks, carefully edited to ensure every image meets the highest artistic standard.",
+        a: "Within 72 hours you'll have a preview to share. Your complete gallery is delivered within 8–10 weeks.",
     },
     {
         q: "Do you speak Italian and English?",
