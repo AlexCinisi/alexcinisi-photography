@@ -2383,7 +2383,9 @@ footer {
 .footer-logo img {
   height: 22px;
   width: auto;
-  opacity: .85;
+  /* Il logo è scuro su fondo scuro: diventa chiaro, con l'opacità dei testi accanto */
+  filter: brightness(0) invert(1);
+  opacity: .6;
 }
 
 .footer-copy {
@@ -3851,6 +3853,7 @@ a.journal-credit-name:hover {
 
 .footer-cookie-btn {
   font-size: 0.6rem;
+  font-weight: 300; /* come gli altri link: un button non eredita il peso */
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
