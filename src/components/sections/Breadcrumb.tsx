@@ -9,7 +9,7 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
     return (
-        <div className="breadcrumb" style={{ paddingTop: '90px' }}>
+        <div className="breadcrumb">
             {items.map((item, index) => (
                 <span key={index}>
                     {item.href ? (

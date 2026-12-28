@@ -42,8 +42,8 @@ export default async function JournalPage() {
         { label: 'Journal' }
       ]} />
 
-      <section className="s-white" style={{ paddingTop: 0 }}>
-        <div className="max pad">
+      <section className="s-white pad">
+        <div className="max">
           <RevealOnScroll>
             <div className="f-label">Journal</div>
             <h1 className="h2-lg" style={{ marginBottom: 16 }}>

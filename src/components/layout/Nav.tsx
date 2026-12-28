@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface NavProps {
     logo?: any;
@@ -11,6 +11,9 @@ interface NavProps {
 export default function Nav({ logo }: NavProps) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const navRef = useRef<HTMLElement>(null);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -30,9 +33,40 @@ export default function Nav({ logo }: NavProps) {
         document.body.style.overflow = '';
     };
 
+    // A menu aperto: Esc lo chiude, e il Tab gira solo tra la barra e le voci del menu.
+    useEffect(() => {
+        if (!menuOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                closeMenu();
+                buttonRef.current?.focus();
+                return;
+            }
+            if (e.key !== 'Tab') return;
+            const items = [navRef.current, overlayRef.current]
+                .flatMap((el) => Array.from(el?.querySelectorAll<HTMLElement>('a[href], button') ?? []))
+                .filter((el) => el.getClientRects().length > 0);
+            const first = items[0];
+            const last = items[items.length - 1];
+            const current = document.activeElement as HTMLElement;
+            if (!items.includes(current)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first)?.focus();
+            } else if (e.shiftKey && current === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && current === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [menuOpen]);
+
     return (
         <>
-            <nav id="nav" className={scrolled ? 'scrolled' : ''}>
+            <nav id="nav" ref={navRef} className={scrolled ? 'scrolled' : ''}>
                 <Link href="/" className="nav-logo">
                     {logo?.asset?.url ? (
                         <Image
@@ -51,7 +85,11 @@ export default function Nav({ logo }: NavProps) {
                     <button
                         className={`hamburger${menuOpen ? ' active' : ''}`}
                         id="hamburger"
+                        ref={buttonRef}
+                        type="button"
                         aria-label="Menu"
+                        aria-expanded={menuOpen}
+                        aria-controls="menuOverlay"
                         onClick={toggleMenu}
                     >
                         <span></span><span></span><span></span>
@@ -59,7 +97,7 @@ export default function Nav({ logo }: NavProps) {
                 </div>
             </nav>
 
-            <div className={`menu-overlay${menuOpen ? ' open' : ''}`} id="menuOverlay">
+            <div className={`menu-overlay${menuOpen ? ' open' : ''}`} id="menuOverlay" ref={overlayRef}>
                 <div className="menu-nav">
                     <ul className="menu-links">
                         <li><Link href="/journal" onClick={closeMenu}>Journal</Link></li>
@@ -71,7 +109,7 @@ export default function Nav({ logo }: NavProps) {
                 <div className="menu-footer">
                     <a href="https://www.instagram.com/alexcinisi" target="_blank" rel="noopener noreferrer">Instagram</a>
                     <a href="mailto:info@alexcinisiphotography.com">Email</a>
-                    <Link href="/privacy">Privacy</Link>
+                    <Link href="/privacy" onClick={closeMenu}>Privacy</Link>
                 </div>
             </div>
         </>

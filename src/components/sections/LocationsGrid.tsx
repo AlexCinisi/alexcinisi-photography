@@ -76,7 +76,7 @@ export default function LocationsGrid({ locations }: LocationsGridProps) {
           alignItems: 'center', textAlign: 'center', background: 'var(--ink)'
         }}>
           <div className="loc-card-city" style={{ color: 'var(--off-white)' }}>Worldwide</div>
-          <div className="loc-card-venues" style={{ color: 'rgba(250,250,248,.45)' }}>
+          <div className="loc-card-venues" style={{ color: 'rgba(250,250,248,.6)' }}>
             Italy · Greece · Available across Europe
           </div>
           <div className="loc-card-link" style={{ color: 'var(--accent)', justifyContent: 'center' }}>

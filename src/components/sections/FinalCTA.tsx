@@ -10,7 +10,7 @@ export default function FinalCTA() {
     return (
         <section className="s-ink pad">
             <RevealOnScroll className="final-cta-inner">
-                <div className="f-label" style={{ justifyContent: 'center', marginBottom: '24px', color: 'rgba(250,250,248,.35)' }}>Your Story Awaits</div>
+                <div className="f-label" style={{ justifyContent: 'center', marginBottom: '24px', color: 'rgba(250,250,248,.6)' }}>Your Story Awaits</div>
                 <h2 className="h2-lg" style={{ color: 'var(--off-white)', marginBottom: '20px' }}>
                     Fifty Years From Now,<br />You&apos;ll Open This Album<br /><em>And Fall In Love Again</em>
                 </h2>

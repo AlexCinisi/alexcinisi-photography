@@ -53,7 +53,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   display: flex;
   align-items: center;
 }
@@ -220,19 +220,20 @@ nav.scrolled .nav-logo img {
 }
 
 /* Hamburger Button */
+/* Area da toccare 44×44; il disegno resta 26×18 e i margini negativi non spostano niente */
 .hamburger {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  width: 26px;
-  height: 18px;
+  width: 44px;
+  height: 44px;
   position: relative;
   z-index: 202;
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
+  padding: 13px 9px;
+  margin: -13px -9px;
   cursor: pointer;
 }
 
@@ -383,7 +384,7 @@ nav.scrolled .nav-logo img {
   font-size: .6rem;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   text-decoration: none;
   transition: color .25s;
 }
@@ -576,6 +577,7 @@ nav.scrolled .nav-logo img {
 
 .btn-fill {
   display: inline-block;
+  text-align: center;
   background: var(--ink);
   color: var(--white);
   text-decoration: none;
@@ -641,7 +643,7 @@ nav.scrolled .nav-logo img {
   font-size: .66rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   line-height: 1.45;
 }
 
@@ -737,7 +739,7 @@ nav.scrolled .nav-logo img {
   font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   transition: color 0.3s;
 }
 .press-bar-text span:hover {
@@ -892,7 +894,7 @@ nav.scrolled .nav-logo img {
 }
 
 .about-copy .f-label {
-  color: rgba(250, 250, 248, .35);
+  color: rgba(250, 250, 248, .6);
 }
 
 .about-copy .h2,
@@ -969,7 +971,7 @@ nav.scrolled .nav-logo img {
   font-size: .58rem;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .4);
+  color: rgba(250, 250, 248, .6);
 }
 
 .manifesto-copy p {
@@ -1231,6 +1233,11 @@ nav.scrolled .nav-logo img {
   grid-template-columns: 55% 45%;
   min-height: 600px;
 }
+.about-philosophy-copy .h2,
+.about-film-copy .h2,
+.about-credentials-copy .h2 {
+  margin-bottom: 24px;
+}
 .about-philosophy-copy {
   padding: 100px 80px;
   display: flex;
@@ -1329,7 +1336,7 @@ nav.scrolled .nav-logo img {
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 /* CTA bridge */
@@ -1378,6 +1385,11 @@ nav.scrolled .nav-logo img {
   .about-film-copy,
   .about-credentials-copy {
     padding: 60px 24px;
+  }
+  .about-philosophy-copy .h2,
+  .about-film-copy .h2,
+  .about-credentials-copy .h2 {
+    margin-bottom: 20px;
   }
   .about-hero-copy .h1-about {
     font-size: 2rem;
@@ -1488,7 +1500,7 @@ nav.scrolled .nav-logo img {
 
 .tcard-auth span {
   font-size: .74rem;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 
@@ -1615,7 +1627,7 @@ nav.scrolled .nav-logo img {
   font-weight: 400;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .35);
+  color: rgba(250, 250, 248, .6);
 }
 
 .story-card-h-copy .story-card-couple {
@@ -1633,7 +1645,7 @@ nav.scrolled .nav-logo img {
   font-weight: 300;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .4);
+  color: rgba(250, 250, 248, .6);
 }
 
 .story-card-h-copy .story-card-cta {
@@ -1700,7 +1712,7 @@ nav.scrolled .nav-logo img {
 }
 
 .film-copy .f-label {
-  color: rgba(250, 250, 248, .35);
+  color: rgba(250, 250, 248, .6);
 }
 
 .film-copy .h2,
@@ -1768,7 +1780,7 @@ nav.scrolled .nav-logo img {
   font-size: .58rem;
   letter-spacing: .3em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 .price-big {
@@ -1855,7 +1867,7 @@ nav.scrolled .nav-logo img {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 /* ============================================
@@ -1908,7 +1920,7 @@ nav.scrolled .nav-logo img {
   font-size: .52rem;
   letter-spacing: .22em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: rgba(250, 250, 248, .6);
 }
 
 /* ============================================
@@ -1977,7 +1989,7 @@ nav.scrolled .nav-logo img {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   margin-top: auto;
   padding-top: 24px;
   display: flex;
@@ -2109,7 +2121,7 @@ nav.scrolled .nav-logo img {
 .avail-st span {
   display: block;
   font-size: .7rem;
-  color: var(--mid);
+  color: var(--charcoal);
   margin-top: 2px;
 }
 
@@ -2150,7 +2162,7 @@ nav.scrolled .nav-logo img {
   font-size: .58rem;
   letter-spacing: .25em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   min-width: 90px;
   padding-top: 2px;
 }
@@ -2192,7 +2204,7 @@ label {
   font-size: .58rem;
   letter-spacing: .25em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 input,
@@ -2301,7 +2313,7 @@ textarea {
   align-items: flex-start;
   gap: 12px;
   font-size: .72rem;
-  color: var(--mid);
+  color: var(--charcoal);
   line-height: 1.6;
   cursor: pointer;
 }
@@ -2419,7 +2431,7 @@ footer {
 
 .footer-copy {
   font-size: .68rem;
-  color: rgba(250, 250, 248, .28);
+  color: rgba(250, 250, 248, .6);
 }
 
 .footer-links {
@@ -2432,7 +2444,7 @@ footer {
   font-size: .6rem;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .32);
+  color: rgba(250, 250, 248, .6);
   text-decoration: none;
   transition: color .25s;
 }
@@ -2528,16 +2540,17 @@ footer {
    BREADCRUMB (Location pages)
    ============================================ */
 .breadcrumb {
-  padding: 12px 64px;
+  /* Sopra, lo spazio della barra del menu, che è fissa: 105 px, 83 sotto i 960 */
+  padding: 115px 64px 12px;
   background: var(--off-white);
   border-bottom: 1px solid var(--rule);
   font-size: .65rem;
   letter-spacing: .12em;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 .breadcrumb a {
-  color: var(--mid);
+  color: var(--charcoal);
   text-decoration: none;
   transition: color .2s;
 }
@@ -2548,7 +2561,14 @@ footer {
 
 .breadcrumb span {
   margin: 0 8px;
-  opacity: .5;
+}
+
+/* Link nei testi delle location */
+.venue-copy p a,
+.vc-copy p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* --- VENUE INTRO (Location pages) --- */
@@ -2638,7 +2658,7 @@ footer {
 }
 
 .vc-copy .f-label {
-  color: rgba(250, 250, 248, .35);
+  color: rgba(250, 250, 248, .6);
 }
 
 .vc-copy .f-label::before {
@@ -2851,7 +2871,7 @@ footer {
   font-size: .58rem;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--charcoal);
   padding-top: 28px;
   margin-bottom: 4px;
   border-top: 1px solid var(--rule);
@@ -2876,7 +2896,7 @@ footer {
   padding: 10px 20px;
   border: 1px solid var(--rule);
   background: transparent;
-  color: var(--mid);
+  color: var(--charcoal);
   cursor: pointer;
   transition: all .25s;
   font-family: 'Jost', sans-serif;
@@ -2927,7 +2947,7 @@ footer {
   font-style: italic;
   font-weight: 400;
   font-size: .85rem;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 /* --- JOURNAL POST --- */
@@ -2976,7 +2996,7 @@ footer {
   font-weight: 400;
   font-size: clamp(1.8rem, 3.5vw, 3rem);
   line-height: 1.25;
-  color: var(--mid);
+  color: var(--charcoal);
   text-align: center;
 }
 
@@ -3008,7 +3028,7 @@ footer {
   padding: 6px 0;
 }
 .journal-credit-role {
-  color: var(--mid);
+  color: var(--charcoal);
   min-width: 80px;
 }
 .journal-credit-name {
@@ -3056,7 +3076,7 @@ a.journal-credit-name:hover {
   font-style: italic;
   font-weight: 400;
   font-size: .85rem;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 /* === JOURNAL POST — Mobile === */
@@ -3134,7 +3154,7 @@ a.journal-credit-name:hover {
   font-style: italic;
   font-weight: 400;
   font-size: .9rem;
-  color: var(--mid);
+  color: var(--charcoal);
 }
 
 @media (max-width:960px) {
@@ -3395,7 +3415,7 @@ a.journal-credit-name:hover {
   }
 
   .breadcrumb {
-    padding: 12px 24px;
+    padding: 90px 24px 12px;
   }
 
   .venue-grid,
@@ -3876,7 +3896,7 @@ a.journal-credit-name:hover {
   font-size: 0.6rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, 0.32);
+  color: rgba(250, 250, 248, .6);
   text-decoration: none;
   transition: color 0.25s;
   background: none;
@@ -4881,7 +4901,7 @@ a.journal-credit-name:hover {
 
 /* ── LOCATIONS ── */
 .svc-locations { background: var(--pearl); }
-.svc-loc-intro { max-width: 56ch; margin: 18px auto 0; color: var(--mid); font-size: 1rem; line-height: 1.7; text-align: center; }
+.svc-loc-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
 .svc-loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
 .svc-loc-card { background: var(--white); overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform 0.3s ease; }
 a.svc-loc-card:hover { transform: translateY(-4px); }
@@ -4891,7 +4911,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-loc-body { padding: 24px 26px 28px; }
 .svc-loc-body h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
 .svc-loc-city { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk, #8C7D65); margin: 6px 0 13px; }
-.svc-loc-body p { font-size: 0.92rem; color: var(--mid); line-height: 1.65; }
+.svc-loc-body p { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; }
 
 /* ── PROCESS ── */
 .svc-process { background: var(--off-white); }
@@ -4923,6 +4943,8 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-seo .svc-body h2 em { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
 .svc-seo .svc-body h3 { font-size: 1.15rem; font-weight: 500; margin: 32px 0 13px; }
 .svc-seo .svc-body p { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
+.svc-seo .svc-body ul, .svc-seo .svc-body ol { padding-left: 1.2em; margin-bottom: 21px; }
+.svc-seo .svc-body li { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 8px; }
 .svc-seo .svc-body a { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
 .svc-seo-figure { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; margin: 40px 0; background: var(--pearl); }
 .svc-seo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; font-size: 0.8rem; color: var(--off-white); font-style: italic; background: linear-gradient(transparent, rgba(10,10,9,0.5)); }
@@ -4935,7 +4957,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-rel-img img { transition: opacity 0.3s ease; }
 .svc-rel-card:hover .svc-rel-img img { opacity: 0.85; }
 .svc-rel-title { font-size: 1.12rem; font-weight: 400; margin-top: 17px; }
-.svc-rel-loc { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--mid); margin-top: 5px; text-transform: uppercase; }
+.svc-rel-loc { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--charcoal); margin-top: 5px; text-transform: uppercase; }
 
 /* ── FINAL CTA (ink) ── */
 .svc-cta { background: var(--ink); color: #fff; text-align: center; }
@@ -5056,7 +5078,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .guide-intro-body p:last-child { margin-bottom: 0; }
 
 /* ── FIRST DECISION ── */
-.guide-decision-intro { max-width: 56ch; margin: 18px auto 0; color: var(--mid); font-size: 1rem; line-height: 1.7; text-align: center; }
+.guide-decision-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
 .decision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 48px; }
 .decision-card { background: var(--white); padding: 40px 36px; }
 .decision-letter { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 18px; }
@@ -5069,7 +5091,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .legal-row:last-child { border-bottom: none; }
 .legal-nat { padding: 24px 20px; border-right: 1px solid var(--rule); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
 .legal-req { padding: 24px 26px; font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; white-space: pre-line; }
-.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: 0.85rem; font-style: italic; color: var(--mid); }
+.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: 0.85rem; font-style: italic; color: var(--charcoal); }
 
 /* ── THE LIGHT — capitolo firma ── */
 .light-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
@@ -5078,12 +5100,12 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .light-pullquote { border-left: 2px solid var(--accent); padding-left: 24px; margin: 28px 0 0; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
 
 /* ── REGIONS ── */
-.guide-regions-intro { max-width: 56ch; margin: 18px auto 0; color: var(--mid); font-size: 1rem; line-height: 1.7; text-align: center; }
+.guide-regions-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
 .region-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 48px; }
 .region-card { display: flex; flex-direction: column; min-height: 254px; background: var(--white); border: 1px solid var(--rule); padding: 32px 34px; text-decoration: none; color: inherit; transition: transform 0.3s ease; }
 a.region-card:hover { transform: translateY(-4px); }
 .region-card h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 10px; }
-.region-card p { font-size: 0.92rem; color: var(--mid); line-height: 1.65; margin-bottom: 14px; }
+.region-card p { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; margin-bottom: 14px; }
 .region-airport { display: block; margin-top: auto; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
 
 /* ── TIMELINE — working backwards ── */

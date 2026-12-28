@@ -44,8 +44,8 @@ export default async function LocationsHubPage() {
         { label: 'Locations' }
       ]} />
 
-      <section className="s-white" style={{ paddingTop: 0 }}>
-        <div className="max pad">
+      <section className="s-white pad">
+        <div className="max">
           <RevealOnScroll>
             <div className="f-label">Locations</div>
             <h1 className="h2-lg" style={{ marginBottom: 16 }}>
