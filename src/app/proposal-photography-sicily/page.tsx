@@ -26,7 +26,8 @@ export const revalidate = 3600
 const CANONICAL = 'https://alexcinisiphotography.com/proposal-photography-sicily'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await client.fetch(proposalPageQuery).catch(() => null)
+  // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
+  const data = await client.fetch(proposalPageQuery)
   if (!data) {
     return { alternates: { canonical: CANONICAL }, robots: { index: false, follow: true } }
   }
@@ -53,7 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProposalPhotographySicily() {
-  const data = await client.fetch(proposalPageQuery).catch(() => null)
+  // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
+  const data = await client.fetch(proposalPageQuery)
   if (!data) {
     return (
       <main style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>

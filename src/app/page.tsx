@@ -36,9 +36,9 @@ const SITE_URL = 'https://alexcinisiphotography.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   // Fetch SEO fields from Sanity (solo i campi SEO, non tutto il documento)
+  // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
   const data = await client
-    .fetch(`*[_type == "homePage"][0] { metaTitle, metaDescription, ogImage { ..., "alt": alt } }`)
-    .catch(() => null);
+    .fetch(`*[_type == "homePage"][0] { metaTitle, metaDescription, ogImage { ..., "alt": alt } }`);
 
   const title = data?.metaTitle || DEFAULT_TITLE;
   const description = data?.metaDescription || DEFAULT_DESCRIPTION;
@@ -92,12 +92,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
+    // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
+    // Resta solo sulle impostazioni, che hanno una riserva innocua.
     const [homePage, portfolio, testimonials, featuredStories, locations, settings] = await Promise.all([
-        client.fetch(homePageQuery).catch(() => null),
-        client.fetch(featuredPortfolioQuery).catch(() => null),
-        client.fetch(featuredTestimonialsQuery).catch(() => null),
-        client.fetch(featuredJournalPostsQuery).catch(() => null),
-        client.fetch(homepageLocationsQuery).catch(() => null),
+        client.fetch(homePageQuery),
+        client.fetch(featuredPortfolioQuery),
+        client.fetch(featuredTestimonialsQuery),
+        client.fetch(featuredJournalPostsQuery),
+        client.fetch(homepageLocationsQuery),
         client.fetch(siteSettingsQuery).catch(() => null),
     ]);
     const collection = resolveCollection(settings);

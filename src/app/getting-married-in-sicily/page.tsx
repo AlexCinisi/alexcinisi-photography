@@ -25,7 +25,8 @@ export const revalidate = 3600
 const CANONICAL = 'https://alexcinisiphotography.com/getting-married-in-sicily'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await client.fetch(guidePageQuery).catch(() => null)
+  // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
+  const data = await client.fetch(guidePageQuery)
   if (!data) {
     return { alternates: { canonical: CANONICAL }, robots: { index: false, follow: true } }
   }
@@ -52,7 +53,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GettingMarriedInSicily() {
-  const data = await client.fetch(guidePageQuery).catch(() => null)
+  // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
+  const data = await client.fetch(guidePageQuery)
   if (!data) {
     return (
       <main style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
