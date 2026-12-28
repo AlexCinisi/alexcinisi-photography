@@ -20,6 +20,8 @@ export const contactSchema = z.object({
   privacyConsent: z.boolean().refine((val) => val === true, {
     message: 'You must accept the Privacy Policy',
   }),
+  // Casella facoltativa per Meta: assente vale "no", e la richiesta parte lo stesso.
+  metaAdsConsent: z.boolean().optional().default(false),
 
   // Honeypot — DEVE essere vuoto
   website: z.string().max(0).optional().default(''),

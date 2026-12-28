@@ -6,6 +6,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import { ADS_CONSENT_TEXT } from '@/lib/ads-consent';
 
 interface ContactFormProps {
     variant?: 'compact' | 'full';     // DEFAULT: 'compact'
@@ -49,7 +50,8 @@ export default function ContactForm({
         budget: '',             // non usato
         vision: '',
         interests: [] as string[],
-        privacyConsent: false
+        privacyConsent: false,
+        metaAdsConsent: false   // facoltativa: mai già spuntata, mai obbligatoria
     });
 
     const [trackingData, setTrackingData] = useState({
@@ -281,7 +283,8 @@ export default function ContactForm({
                 budget: '',
                 vision: '',
                 interests: [],
-                privacyConsent: false
+                privacyConsent: false,
+                metaAdsConsent: false
             });
         } catch (error) {
             console.error(error);
@@ -305,6 +308,57 @@ export default function ContactForm({
 
     const errorMsg = (field: string) => (
         formErrors[field] ? <p className="fg-error" id={`${fieldId(field)}-error`}>{formErrors[field]}</p> : null
+    );
+
+    const tickBox = (
+        field: string,
+        checked: boolean,
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
+        inputProps: React.InputHTMLAttributes<HTMLInputElement> = {},
+    ) => (
+        <label style={{
+            position: 'relative',
+            display: 'inline-block',
+            width: '20px',
+            height: '20px',
+            flexShrink: 0,
+            cursor: 'pointer'
+        }}>
+            <input
+                type="checkbox"
+                id={fieldId(field)}
+                name={field}
+                checked={checked}
+                onChange={onChange}
+                {...inputProps}
+                style={{
+                    opacity: 0,
+                    width: 0,
+                    height: 0,
+                    position: 'absolute'
+                }}
+            />
+            <span style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                height: '20px',
+                width: '20px',
+                backgroundColor: checked ? 'var(--ink, #1E1D1B)' : 'transparent',
+                border: '1px solid var(--ink, #1E1D1B)',
+                borderRadius: '2px', // Slight radius or 0 depending on design system
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.2s ease'
+            }}>
+                {checked && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}>
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                )}
+            </span>
+        </label>
     );
 
     const successMessage = (
@@ -443,55 +497,26 @@ export default function ContactForm({
             </div>
 
             <div className="priv-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', gridColumn: '1 / -1', marginTop: 12 }}>
-                <label style={{
-                    position: 'relative',
-                    display: 'inline-block',
-                    width: '20px',
-                    height: '20px',
-                    flexShrink: 0,
-                    cursor: 'pointer'
-                }}>
-                    <input
-                        type="checkbox"
-                        id={fieldId('privacyConsent')}
-                        name="privacyConsent"
-                        aria-label="I have read the Privacy Policy"
-                        checked={formData.privacyConsent}
-                        onChange={handlePrivacyChange}
-                        {...errorProps('privacyConsent')}
-                        style={{
-                            opacity: 0,
-                            width: 0,
-                            height: 0,
-                            position: 'absolute'
-                        }}
-                    />
-                    <span style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        height: '20px',
-                        width: '20px',
-                        backgroundColor: formData.privacyConsent ? 'var(--ink, #1E1D1B)' : 'transparent',
-                        border: '1px solid var(--ink, #1E1D1B)',
-                        borderRadius: '2px', // Slight radius or 0 depending on design system
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        transition: 'all 0.2s ease'
-                    }}>
-                        {formData.privacyConsent && (
-                            <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ width: '14px', height: '14px' }}>
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                        )}
-                    </span>
-                </label>
+                {tickBox('privacyConsent', formData.privacyConsent, handlePrivacyChange, {
+                    'aria-label': 'I have read the Privacy Policy',
+                    ...errorProps('privacyConsent'),
+                })}
                 <span style={{ fontSize: '0.78rem', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => handlePrivacyChange({ target: { checked: !formData.privacyConsent } } as any)}>
                     I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
                 </span>
             </div>
             <div style={{ gridColumn: '1 / -1' }}>{errorMsg('privacyConsent')}</div>
+
+            {/* Casella facoltativa per Meta: v. ads-consent.ts */}
+            <div className="priv-row" style={{ gap: '10px', gridColumn: '1 / -1', marginTop: 12 }}>
+                {tickBox('metaAdsConsent', formData.metaAdsConsent, (e) => {
+                    const { checked } = e.target;
+                    setFormData(prev => ({ ...prev, metaAdsConsent: checked }));
+                })}
+                <label htmlFor={fieldId('metaAdsConsent')} style={{ fontSize: '0.78rem', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)', textTransform: 'none', letterSpacing: 'normal' }}>
+                    <em>Optional.</em> {ADS_CONSENT_TEXT}
+                </label>
+            </div>
 
             {/* Cloudflare Turnstile — verifica anti-bot */}
             <div style={{ gridColumn: '1 / -1', marginTop: '8px' }}>
