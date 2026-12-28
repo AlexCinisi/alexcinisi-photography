@@ -57,6 +57,7 @@ export default function PrivacyPage() {
               <li>Service preferences (wedding photography, elopement, couple session)</li>
               <li>How you found us (optional)</li>
             </ul>
+            <p>When you send the form, we also receive the page you write from and the page you came from, how long you were on the page, your browser, type of device and language, and your approximate location (city, region and country, derived from your IP address).</p>
 
             <h3>3b. Data collected automatically</h3>
             <p>When you browse our website, the following data may be collected through cookies and similar technologies (only after you provide consent{ANALYTICS_NOTICE_LIVE && ', except Google Analytics for visitors from Australia, as explained in Section 4'}):</p>
@@ -95,6 +96,11 @@ export default function PrivacyPage() {
                     <td>Understanding how couples find us</td>
                     <td>Your answer to &quot;How did you find me?&quot;, if you give one</td>
                     <td>Art. 6(1)(f) — Our legitimate interest in knowing which channels bring enquiries</td>
+                  </tr>
+                  <tr>
+                    <td>Understanding the context of your enquiry, such as the right time to reply, and which pages bring enquiries</td>
+                    <td>Page you write from, page you came from, time on the page, browser, device, language, approximate location</td>
+                    <td>Art. 6(1)(f) — Our legitimate interest in replying usefully and improving our website</td>
                   </tr>
                   <tr>
                     <td>Website analytics (understanding traffic and behaviour)</td>

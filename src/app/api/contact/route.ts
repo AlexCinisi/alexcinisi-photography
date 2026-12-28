@@ -140,11 +140,15 @@ export async function POST(request: Request) {
     const country = request.headers.get('x-vercel-ip-country') || 'Unknown';
     const region = request.headers.get('x-vercel-ip-country-region') || '';
 
+    // Browser e lingua dalle intestazioni che arrivano comunque con l'invio:
+    // il modulo non li legge più dal dispositivo.
+    const ua = request.headers.get('user-agent') || '';
+    const browserLang = request.headers.get('accept-language')?.split(/[,;]/)[0].trim();
+
     // UA Parsing
-    const isMobile = /Mobile|iPhone|Android/i.test(data.userAgent || '');
+    const isMobile = /Mobile|iPhone|Android/i.test(ua);
     const deviceType = isMobile ? 'Mobile' : 'Desktop';
     let browserName = 'Other';
-    const ua = data.userAgent || '';
     if (ua.includes('Firefox')) browserName = 'Firefox';
     else if (ua.includes('Edg')) browserName = 'Edge';
     else if (ua.includes('Chrome')) browserName = 'Chrome';
@@ -181,7 +185,7 @@ export async function POST(request: Request) {
       <p><strong>Submitted from:</strong> ${escapeHtml(data.pageUrl || 'unknown')}</p>
       <p><strong>Came from:</strong> ${escapeHtml(data.referrer || 'unknown')}</p>
       <p><strong>Device:</strong> ${escapeHtml(`${deviceType} — ${browserName}`)}</p>
-      <p><strong>Browser language:</strong> ${escapeHtml(data.browserLang || 'unknown')}</p>
+      <p><strong>Browser language:</strong> ${escapeHtml(browserLang || 'unknown')}</p>
       <p><strong>Time on page before submitting:</strong> ${Number(data.timeOnPage) || 0} seconds</p>
       <p><strong>Submitted at:</strong> ${timestamp}</p>
       <p><strong>Security:</strong> Turnstile ✓ · Honeypot ✓ · Rate limit ✓ · Zod ✓ · CSRF ✓</p>
@@ -273,7 +277,7 @@ export async function POST(request: Request) {
         eventId: data.eventId,
         eventSourceUrl: data.pageUrl || 'https://alexcinisiphotography.com/contact',
         clientIpAddress: clientIp,
-        clientUserAgent: data.userAgent || request.headers.get('user-agent') || '',
+        clientUserAgent: ua,
         fbp,
         fbc,
       }).catch((error) => {

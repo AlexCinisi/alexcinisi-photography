@@ -64,8 +64,6 @@ export default function ContactForm({
     const [trackingData, setTrackingData] = useState({
         pageUrl: '',
         referrer: '',
-        userAgent: '',
-        browserLang: '',
         formStartTime: 0
     });
 
@@ -74,8 +72,6 @@ export default function ContactForm({
         setTrackingData({
             pageUrl: window.location.href.slice(0, 500),
             referrer: (document.referrer || 'Direct').slice(0, 500),
-            userAgent: navigator.userAgent.slice(0, 500),
-            browserLang: navigator.language || (navigator.languages && navigator.languages[0]) || 'unknown',
             formStartTime: Date.now()
         });
     }, []);
