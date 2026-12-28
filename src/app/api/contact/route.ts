@@ -4,8 +4,8 @@ import { contactSchema } from '@/lib/contact-schema';
 import { ratelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
-import { escapeHtml } from '@/lib/escape-html';
 import { clientEmail } from '@/lib/client-email';
+import { ownerEmail } from '@/lib/owner-email';
 import { sendMetaLeadEvent, extractMetaCookies } from '@/lib/meta-capi';
 
 const resend = process.env.RESEND_API_KEY
@@ -154,56 +154,31 @@ export async function POST(request: Request) {
     else if (ua.includes('Chrome')) browserName = 'Chrome';
     else if (ua.includes('Safari')) browserName = 'Safari';
 
-    const timestamp = new Date().toLocaleString('en-GB', {
-      timeZone: 'Europe/Rome',
-      day: '2-digit', month: 'short', year: 'numeric',
-      hour: '2-digit', minute: '2-digit', timeZoneName: 'short',
-    });
-
     // 1. Notification email to Owner
-    const adminEmailContent = `
-      <h2>New Wedding Enquiry</h2>
-      ${data.serviceType ? `<p><strong>Service Type:</strong> ${escapeHtml(data.serviceType)}</p>` : ''}
-      <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
-      <p><strong>Partner's Name:</strong> ${escapeHtml(data.partnerName || 'Not provided')}</p>
-      <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-      <p><strong>Phone:</strong> ${escapeHtml(data.phone || 'Not provided')}</p>
-      <p><strong>Wedding Date:</strong> ${escapeHtml(data.weddingDate || 'Not provided')}</p>
-      <p><strong>Location/Venue:</strong> ${escapeHtml(data.location || 'Not provided')}</p>
-      <p><strong>Instagram:</strong> ${escapeHtml(data.instagram || 'Not provided')}</p>
-      <p><strong>Partner's Instagram:</strong> ${escapeHtml(data.partnerInstagram || 'Not provided')}</p>
-      <p><strong>Planner:</strong> ${escapeHtml(data.planner || 'Not provided')}</p>
-      ${data.howFound ? `<p><strong>How they found you:</strong> ${escapeHtml(data.howFound)}</p>` : ''}
-      <br/>
-      <h3>Vision / Story:</h3>
-      <p style="white-space: pre-wrap;">${escapeHtml(data.vision || 'No details provided.')}</p>
-      <br/>
-      <p>────────────────────────</p>
-      <p><strong>TRACKING DATA</strong></p>
-      <p>────────────────────────</p>
-      <p><strong>Client location:</strong> ${escapeHtml(`${city}, ${region}, ${country}`)}</p>
-      <p><strong>Submitted from:</strong> ${escapeHtml(data.pageUrl || 'unknown')}</p>
-      <p><strong>Came from:</strong> ${escapeHtml(data.referrer || 'unknown')}</p>
-      <p><strong>Device:</strong> ${escapeHtml(`${deviceType} — ${browserName}`)}</p>
-      <p><strong>Browser language:</strong> ${escapeHtml(browserLang || 'unknown')}</p>
-      <p><strong>Time on page before submitting:</strong> ${Number(data.timeOnPage) || 0} seconds</p>
-      <p><strong>Submitted at:</strong> ${timestamp}</p>
-      <p><strong>Security:</strong> Turnstile ✓ · Honeypot ✓ · Rate limit ✓ · Zod ✓ · CSRF ✓</p>
-    `;
+    const { subject, html, timestamp } = ownerEmail(data, {
+      city,
+      region,
+      country,
+      timeZone: request.headers.get('x-vercel-ip-timezone'),
+      device: `${deviceType} — ${browserName}`,
+      browserLang: browserLang || '',
+      rateLimitChecked: Boolean(ratelimit) && !rateLimitIssue,
+      now: new Date(),
+    });
 
     const ownerMessage = {
       from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
       to: ['info@alexcinisiphotography.com'],
       replyTo: data.email,
-      subject: `New Wedding Enquiry — ${data.name} & ${data.partnerName || 'Partner'} · ${data.location || 'Unknown Location'}`,
-      html: adminEmailContent,
+      subject,
+      html,
     };
 
     // Parte per prima, e da sola. Resend restituisce l'errore invece di sollevarlo:
     // se non lo si legge, il modulo dice "inviata" per una richiesta persa.
-    const ownerEmail = await resend.emails.send(ownerMessage);
-    if (ownerEmail.error) {
-      console.error('[contact] Owner email not sent:', errorType(ownerEmail.error));
+    const ownerResult = await resend.emails.send(ownerMessage);
+    if (ownerResult.error) {
+      console.error('[contact] Owner email not sent:', errorType(ownerResult.error));
       return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
     }
 

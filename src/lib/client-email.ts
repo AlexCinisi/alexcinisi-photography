@@ -11,11 +11,16 @@ const SUBJECT = 'I have your message · Alex Cinisi Photography';
 const SITE_URL = 'https://alexcinisiphotography.com';
 const JOURNAL_URL = `${SITE_URL}/journal`;
 
-// Un nome da usare nel saluto, o null. "N/A" lo manda AdsForm, che non chiede il partner.
-function usableName(value: string): string | null {
+// Il nome su una riga, o null se manca. "N/A" lo manda AdsForm, che non chiede il partner.
+export function cleanName(value: string): string | null {
   const name = value.replace(/\s+/g, ' ').trim();
-  if (!/\p{L}/u.test(name) || /^n\/a$/i.test(name) || containsWebAddress(name)) return null;
-  return name;
+  return /\p{L}/u.test(name) && !/^n\/a$/i.test(name) ? name : null;
+}
+
+// Un nome da usare nel saluto alla coppia: mai un indirizzo web, v. web-address.ts
+function usableName(value: string): string | null {
+  const name = cleanName(value);
+  return name && !containsWebAddress(name) ? name : null;
 }
 
 function greetingFor(name: string, partnerName: string): string {
