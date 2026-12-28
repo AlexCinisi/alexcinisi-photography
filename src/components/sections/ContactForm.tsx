@@ -106,6 +106,15 @@ export default function ContactForm({
         return () => observer.disconnect();
     }, []);
 
+    // Dopo l'invio il modulo sparisce e la pagina si accorcia: senza questo chi ha
+    // inviato resta più in basso del ringraziamento e vede uno spazio vuoto.
+    const successRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (status !== 'success') return;
+        successRef.current?.focus({ preventScroll: true });
+        successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, [status]);
+
     // Derivare tutto dalla variant
     const isCompact = variant === 'compact';
     const isFull = variant === 'full';
@@ -315,7 +324,7 @@ export default function ContactForm({
     );
 
     const successMessage = (
-        <div style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0' }}>
+        <div ref={successRef} tabIndex={-1} style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0', outline: 'none' }}>
             <h3 className="h2">Thank you.</h3>
             <p style={{ fontSize: '.87rem', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
                 Your message has been received. I&apos;ll reply personally, usually within one working day.
