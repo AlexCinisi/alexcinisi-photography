@@ -11,10 +11,9 @@ import { guideLandingPageQuery, siteLogoQuery } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/image'
 import { copyrightLine } from '@/lib/copyright'
 
-// ⚠️ Guscio spoglio: LayoutShell non monta Nav, Footer, StickyMobileCTA né i
-// due JSON-LD su questa route (isBareShell). Ogni link è un'uscita da una
-// pagina il cui unico scopo è raccogliere un'email — per questo la chiusura
-// si porta dietro copyright e link legali: non c'è footer sotto di lei.
+// Senza menu né piè di pagina, perché sta fuori da (site). Ogni link è un'uscita da
+// una pagina il cui unico scopo è raccogliere un'email — per questo la chiusura si
+// porta dietro copyright e link legali: non c'è footer sotto di lei.
 //
 // Un solo form in tutta la pagina (brief §7.3): le tre CTA — header, hero,
 // chiusura — sono tre inviti alla stessa ancora, #guide-form.

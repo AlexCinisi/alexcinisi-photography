@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Red_Hat_Display, Bodoni_Moda, Jost } from "next/font/google";
 import "./globals.css";
-import LayoutShell from "@/components/layout/LayoutShell";
 import OutsideStudio from "@/components/layout/OutsideStudio";
 import { GoogleTagManager } from '@next/third-parties/google'
 import CookieConsent from '@/components/CookieConsent'
@@ -79,18 +78,14 @@ export async function generateMetadata(): Promise<Metadata> {
 import { client as sanityClient } from "@/lib/sanity/client";
 import { siteLogoQuery } from "@/lib/sanity/queries";
 
-// ISR: rigenera la pagina ogni ora per riflettere i contenuti Sanity (per il logo)
+// ISR: rigenera la pagina ogni ora, per l'icona del sito che sta in Sanity
 export const revalidate = 3600;
 
-export default async function RootLayout({
+export default function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const layoutData = await sanityClient.fetch(siteLogoQuery).catch(() => null);
-    const siteLogo = layoutData?.siteLogo;
-    const siteLogoFooter = layoutData?.siteLogoFooter;
-
     return (
         // data-scroll-behavior: da Next 16 serve questo per saltare in cima al cambio pagina,
         // altrimenti lo `scroll-behavior: smooth` di globals.css fa scorrere tutta la pagina.
@@ -99,10 +94,7 @@ export default async function RootLayout({
                 className={`${jost.variable} ${redhat.variable} ${bodoniModa.variable}`}
                 style={{ fontFamily: "var(--font-jost), sans-serif" }}
             >
-
-                <LayoutShell logo={siteLogo} logoFooter={siteLogoFooter}>
-                    {children}
-                </LayoutShell>
+                {children}
                 <OutsideStudio>
                     {/* Prima di GoogleTagManager: imposta il consenso negato */}
                     <CookieConsent />

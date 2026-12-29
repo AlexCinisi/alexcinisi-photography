@@ -6,7 +6,7 @@ Sito luxury wedding photography, pubblico USA/UK/AU. Custom CSS (NO Tailwind). S
 1. Task atomici: un concern, `npm run build` verde, un commit. I commit li fa Claude Code, il push solo Alex.
 2. Mai upgrade major automatici (next, sanity, @sanity/client, @next/third-parties): task dedicato.
 3. GTM (GTM-TF7NV8F) unico entry point tag terzi. Uniche eccezioni, già nel layout: @vercel/analytics e @vercel/speed-insights.
-4. Canonical: ogni nuova route indicizzabile dichiara il suo nei metadata. Il layout non ne mette uno.
+4. Una pagina con menu e piè di pagina va in `src/app/(site)/`; fuori da lì nasce spoglia, come la guida. Canonical: ogni nuova route indicizzabile dichiara il suo nei metadata. Il layout non ne mette uno.
 5. JSON-LD con <script> nativo, mai <Script> Next.
 6. Redirect in next.config.ts, NON in vercel.json (vercel.json = headers + cron).
 7. Env var Vercel senza virgolette (UrlError).

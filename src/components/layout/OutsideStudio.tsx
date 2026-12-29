@@ -2,12 +2,11 @@
 
 import { usePathname } from 'next/navigation'
 
-export function isStudioPath(pathname: string | null): boolean {
-  return pathname === '/studio' || !!pathname?.startsWith('/studio/')
-}
-
 // Lo Studio di Sanity gira nella stessa origine del sito, con la sessione di chi
-// pubblica: lì niente banner, misurazione né script di terzi.
+// pubblica: lì niente banner, misurazione né script di terzi. Sta nel layout generale,
+// e non in quello di (site), perché il consenso deve restare acceso da una pagina
+// all'altra: rimontato, ripartirebbe da "negato".
 export default function OutsideStudio({ children }: { children: React.ReactNode }) {
-  return isStudioPath(usePathname()) ? null : <>{children}</>
+  const pathname = usePathname()
+  return pathname === '/studio' || pathname?.startsWith('/studio/') ? null : <>{children}</>
 }

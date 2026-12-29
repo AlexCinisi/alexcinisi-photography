@@ -1,7 +1,5 @@
-'use client'
-
-import { usePathname } from 'next/navigation'
-import { isStudioPath } from './OutsideStudio'
+import { client } from '@/lib/sanity/client'
+import { siteLogoQuery } from '@/lib/sanity/queries'
 import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
@@ -75,43 +73,24 @@ const buildBusinessSchema = (logoUrl?: string) => ({
     },
 });
 
-interface LayoutShellProps {
-  children: React.ReactNode;
-  logo?: any;
-  logoFooter?: any;
-}
-
-export default function LayoutShell({ children, logo, logoFooter }: LayoutShellProps) {
-  const pathname = usePathname()
-  // Guscio spoglio: niente Nav, Footer né JSON-LD LocalBusiness.
-  // Oltre alle ads, le due pagine del funnel guida — ogni link è un'uscita
-  // da una pagina il cui unico scopo è raccogliere un'email.
-  // E lo Studio, che non è una pagina del sito.
-  const isBareShell = isStudioPath(pathname)
-    || pathname?.startsWith('/ads')
-    || pathname === '/sicily-wedding-guide'
-    || pathname === '/guide-confirmed'
-    || pathname === '/review'
+// Menu, piè di pagina e dati dello studio per Google. Li prendono le pagine in
+// src/app/(site) e la 404. Una pagina fuori da quella cartella nasce spoglia: così
+// sono la guida, il suo grazie, le recensioni e le landing.
+export default async function SiteShell({ children }: { children: React.ReactNode }) {
+  const data = await client.fetch(siteLogoQuery).catch(() => null)
+  const logo = data?.siteLogo
 
   return (
     <>
-      {!isBareShell && (
-        <>
-          <script
-              id="schema-local-business"
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBusinessSchema(logo?.asset?.url)) }}
-          />
-          <Nav logo={logo} />
-        </>
-      )}
+      <script
+        id="schema-local-business"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBusinessSchema(logo?.asset?.url)) }}
+      />
+      <Nav logo={logo} />
       {children}
-      {!isBareShell && (
-        <>
-          <Footer logo={logo} logoFooter={logoFooter} />
-          <StickyMobileCTA />
-        </>
-      )}
+      <Footer logo={logo} logoFooter={data?.siteLogoFooter} />
+      <StickyMobileCTA />
     </>
   )
 }

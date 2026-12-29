@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-// Pagina da mandare alle coppie fotografate. Guscio spoglio (LayoutShell) e
+// Pagina da mandare alle coppie fotografate. Senza menu né piè di pagina, e
 // fuori dai motori di ricerca. Regole di Google: nessun premio, nessuna domanda
 // "sei contento?" prima del link, nessun suggerimento su cosa scrivere.
 const GOOGLE_REVIEW_URL = 'https://g.page/r/CXXVynBvmzz3EBM/review'

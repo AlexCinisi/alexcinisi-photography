@@ -50,7 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
     'Alex Cinisi Photography — Luxury Wedding Photographer in Sicily';
 
   return {
-    title,
+    // absolute: porta già il nome dello studio, che il layout generale aggiungerebbe di nuovo
+    title: { absolute: title },
     description,
     alternates: {
       canonical: SITE_URL,

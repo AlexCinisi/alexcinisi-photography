@@ -4,9 +4,8 @@ import { client } from '@/lib/sanity/client'
 import { guideConfirmedQuery } from '@/lib/sanity/queries'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 
-// ⚠️ Guscio spoglio: LayoutShell NON monta Nav, Footer, StickyMobileCTA né i
-// due JSON-LD su questa route (isBareShell). La pagina è la finestra intera —
-// non c'è chrome che chiuda il fondo.
+// Senza menu né piè di pagina, perché sta fuori da (site): la pagina è la finestra
+// intera, e non c'è niente che chiuda il fondo.
 // Pagina di ringraziamento: raggiungibile solo via redirect da GuideForm.
 // L'evento CompleteRegistration è cablato in GTM sul page view di questa
 // route — nessun dataLayer.push nel form, per non contare due volte.
