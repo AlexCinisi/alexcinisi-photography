@@ -25,18 +25,18 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
- * KB misurati il 29/12/2026 sul server locale, dopo le correzioni di peso: [telefono, computer].
+ * KB misurati il 29/12/2026 sul server locale, con un solo corsivo: [telefono, computer].
  * Se una pagina ingrassa per scelta, si rimisura e si cambia la sua riga nello stesso commit.
  */
 export const MISURE = {
-  '/': [758, 1111],
-  '/locations/villa-igiea-wedding-photographer': [510, 1071],
-  '/journal/villa-igiea-wedding': [866, 1416],
-  '/contact': [503, 717],
-  '/proposal-photography-sicily': [477, 748],
-  '/about': [537, 790],
-  '/getting-married-in-sicily': [434, 730],
-  '/locations': [787, 956],
+  '/': [725, 1078],
+  '/locations/villa-igiea-wedding-photographer': [474, 1035],
+  '/journal/villa-igiea-wedding': [831, 1381],
+  '/contact': [470, 683],
+  '/proposal-photography-sicily': [443, 713],
+  '/about': [503, 755],
+  '/getting-married-in-sicily': [401, 697],
+  '/locations': [753, 922],
 };
 export const MARGINE = 1.2;
 
