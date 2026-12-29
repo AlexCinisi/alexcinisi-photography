@@ -1,3 +1,4 @@
+import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import HeroImage from '@/components/ui/HeroImage';
 
@@ -17,11 +18,8 @@ export default function Hero({ image, alt, darkText }: HeroProps) {
                         alt={alt || 'Luxury destination wedding photography in Sicily by Alex Cinisi'}
                     />
                 ) : (
-                    <div className="iph" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)' }}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" width={48} height={48}>
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                            <circle cx="12" cy="13" r="4" />
-                        </svg>
+                    <div className="iph">
+                        <PhotoIcon size={48} />
                         Full-Width Hero Photo
                     </div>
                 )}

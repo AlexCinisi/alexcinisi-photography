@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { PortableText } from '@portabletext/react'
 import { client } from '@/lib/sanity/client'
 import { proposalPageQuery } from '@/lib/sanity/queries'
-import { urlFor } from '@/lib/sanity/image'
 import { breadcrumbList, faqPage } from '@/lib/schema'
+import { svcMetadata } from '@/lib/svc-metadata'
 import JsonLd from '@/components/ui/JsonLd'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import PortfolioGrid from '@/components/sections/PortfolioGrid'
+import ComingSoon from '@/components/sections/ComingSoon'
 import SvcHero from '@/components/sections/SvcHero'
 import SvcIntro from '@/components/sections/SvcIntro'
 import SvcApproach from '@/components/sections/SvcApproach'
@@ -17,6 +16,7 @@ import SvcInvestment from '@/components/sections/SvcInvestment'
 import SvcRelated from '@/components/sections/SvcRelated'
 import ContactForm from '@/components/sections/ContactForm'
 import SvcCTA from '@/components/sections/SvcCTA'
+import SvcSeo from '@/components/sections/SvcSeo'
 import SvcFaq from '@/components/sections/SvcFaq'
 
 // Design autonomo namespace .svc-* (vedi blocco CSS in globals.css): fedele al mockup,
@@ -28,56 +28,25 @@ const CANONICAL = 'https://alexcinisiphotography.com/proposal-photography-sicily
 
 export async function generateMetadata(): Promise<Metadata> {
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
-  const data = await client.fetch(proposalPageQuery)
-  if (!data) {
-    return { alternates: { canonical: CANONICAL }, robots: { index: false, follow: true } }
-  }
-  const ogUrl = data.ogImage?.asset?.url || data.heroImage?.asset?.url
-  const ogAlt = data.ogImage?.alt || data.heroImage?.alt || data.heroHeading || data.title
-  return {
-    title: data.metaTitle || data.title,
-    description: data.metaDescription,
-    alternates: { canonical: CANONICAL },
-    openGraph: {
-      title: data.metaTitle || data.title,
-      description: data.metaDescription,
-      url: CANONICAL,
-      type: 'website',
-      images: ogUrl ? [{ url: ogUrl, width: 1200, height: 630, alt: ogAlt }] : [],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: data.metaTitle || data.title,
-      description: data.metaDescription,
-      images: ogUrl ? [ogUrl] : [],
-    },
-  }
+  return svcMetadata(await client.fetch(proposalPageQuery), CANONICAL, 'website')
 }
 
 export default async function ProposalPhotographySicily() {
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
   const data = await client.fetch(proposalPageQuery)
-  if (!data) {
-    return (
-      <main style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
-        <p>Page coming soon.</p>
-      </main>
-    )
-  }
-
-  const heroLines = (data.heroHeading || '').split('|').map((l: string) => l.trim()).filter(Boolean)
+  if (!data) return <ComingSoon />
 
   return (
     <main className="svc-page">
       <SvcHero
         image={data.heroImage}
         eyebrow={data.heroEyebrow}
-        headingLines={heroLines}
+        heading={data.heroHeading}
         subtitle={data.heroSubtitle}
         ctaText="Plan Your Proposal"
         ctaHref="#enquiry-form"
         fallbackEyebrow="Proposal Photography · Sicily"
-        fallbackHeading={['Proposal Photography', 'in Sicily']}
+        fallbackHeading="Proposal Photography|in Sicily"
       />
 
       <SvcIntro heading={data.introHeading} body={data.introBody} />
@@ -118,35 +87,7 @@ export default async function ProposalPhotographySicily() {
         </section>
       )}
 
-      {/* ─── SEO CONTENT ─── */}
-      {data.seoContent && (
-        <section className="svc-seo">
-          <div className="svc-wrap--narrow">
-            <RevealOnScroll className="svc-body">
-              <PortableText
-                value={data.seoContent}
-                components={{
-                  types: {
-                    image: ({ value }: any) => value?.asset ? (
-                      <figure className="svc-seo-figure">
-                        <Image
-                          src={urlFor(value).width(1600).auto('format').quality(85).url()}
-                          alt={value.alt || ''}
-                          fill sizes="(max-width: 860px) 100vw, 740px"
-                          placeholder={value.asset.metadata?.lqip ? 'blur' : 'empty'}
-                          blurDataURL={value.asset.metadata?.lqip}
-                          style={{ objectFit: 'cover' }}
-                        />
-                        {value.caption && <figcaption className="svc-seo-caption">{value.caption}</figcaption>}
-                      </figure>
-                    ) : null,
-                  },
-                }}
-              />
-            </RevealOnScroll>
-          </div>
-        </section>
-      )}
+      <SvcSeo body={data.seoContent} />
 
       {data.faqs?.length > 0 && (
         <SvcFaq label="Questions" heading={<>Before You <em>Ask</em></>} items={data.faqs} />

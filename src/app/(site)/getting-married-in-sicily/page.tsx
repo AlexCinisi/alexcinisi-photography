@@ -1,16 +1,15 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
-import { PortableText } from '@portabletext/react'
 import { client } from '@/lib/sanity/client'
 import { guidePageQuery } from '@/lib/sanity/queries'
-import { urlFor } from '@/lib/sanity/image'
 import { AUTHOR, breadcrumbList, faqPage } from '@/lib/schema'
+import { svcMetadata } from '@/lib/svc-metadata'
 import JsonLd from '@/components/ui/JsonLd'
-import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import ComingSoon from '@/components/sections/ComingSoon'
 import SvcHero from '@/components/sections/SvcHero'
 import SvcFaq from '@/components/sections/SvcFaq'
 import SvcRelated from '@/components/sections/SvcRelated'
 import SvcCTA from '@/components/sections/SvcCTA'
+import SvcSeo from '@/components/sections/SvcSeo'
 import GuideIntro from '@/components/sections/GuideIntro'
 import GuideDecision from '@/components/sections/GuideDecision'
 import GuideLegal from '@/components/sections/GuideLegal'
@@ -26,56 +25,25 @@ const CANONICAL = 'https://alexcinisiphotography.com/getting-married-in-sicily'
 
 export async function generateMetadata(): Promise<Metadata> {
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
-  const data = await client.fetch(guidePageQuery)
-  if (!data) {
-    return { alternates: { canonical: CANONICAL }, robots: { index: false, follow: true } }
-  }
-  const ogUrl = data.ogImage?.asset?.url || data.heroImage?.asset?.url
-  const ogAlt = data.heroImage?.alt || data.heroHeading || data.title
-  return {
-    title: data.metaTitle || data.title,
-    description: data.metaDescription,
-    alternates: { canonical: CANONICAL },
-    openGraph: {
-      title: data.metaTitle || data.title,
-      description: data.metaDescription,
-      url: CANONICAL,
-      type: 'article',
-      images: ogUrl ? [{ url: ogUrl, width: 1200, height: 630, alt: ogAlt }] : [],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: data.metaTitle || data.title,
-      description: data.metaDescription,
-      images: ogUrl ? [ogUrl] : [],
-    },
-  }
+  return svcMetadata(await client.fetch(guidePageQuery), CANONICAL, 'article')
 }
 
 export default async function GettingMarriedInSicily() {
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
   const data = await client.fetch(guidePageQuery)
-  if (!data) {
-    return (
-      <main style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
-        <p>Page coming soon.</p>
-      </main>
-    )
-  }
-
-  const heroLines = (data.heroHeading || '').split('|').map((l: string) => l.trim()).filter(Boolean)
+  if (!data) return <ComingSoon />
 
   return (
     <main className="svc-page">
       <SvcHero
         image={data.heroImage}
         eyebrow={data.heroEyebrow}
-        headingLines={heroLines}
+        heading={data.heroHeading}
         subtitle={data.heroSubtitle}
         ctaText="Talk to Me About Your Date"
         ctaHref="/contact"
         fallbackEyebrow="A Photographer's Practical Guide"
-        fallbackHeading={['Getting Married in Sicily', 'The Practical Guide']}
+        fallbackHeading="Getting Married in Sicily|The Practical Guide"
       />
 
       {data.introBody && (
@@ -115,35 +83,7 @@ export default async function GettingMarriedInSicily() {
         <SvcFaq label="Questions" heading={<>Questions Couples <em>Actually Ask</em></>} items={data.faqs} />
       )}
 
-      {/* ─── SEO CONTENT ─── */}
-      {data.seoContent && (
-        <section className="svc-seo">
-          <div className="svc-wrap--narrow">
-            <RevealOnScroll className="svc-body">
-              <PortableText
-                value={data.seoContent}
-                components={{
-                  types: {
-                    image: ({ value }: any) => value?.asset ? (
-                      <figure className="svc-seo-figure">
-                        <Image
-                          src={urlFor(value).width(1600).auto('format').quality(85).url()}
-                          alt={value.alt || ''}
-                          fill sizes="(max-width: 860px) 100vw, 740px"
-                          placeholder={value.asset.metadata?.lqip ? 'blur' : 'empty'}
-                          blurDataURL={value.asset.metadata?.lqip}
-                          style={{ objectFit: 'cover' }}
-                        />
-                        {value.caption && <figcaption className="svc-seo-caption">{value.caption}</figcaption>}
-                      </figure>
-                    ) : null,
-                  },
-                }}
-              />
-            </RevealOnScroll>
-          </div>
-        </section>
-      )}
+      <SvcSeo body={data.seoContent} />
 
       {data.relatedJournalPosts?.length > 0 && (
         <SvcRelated eyebrow="Real Stories" heading={<>Weddings I&apos;ve <em>Photographed Here</em></>} posts={data.relatedJournalPosts} />

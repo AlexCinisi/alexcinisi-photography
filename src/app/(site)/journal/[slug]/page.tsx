@@ -11,6 +11,7 @@ import {
 import { nextStories } from '@/lib/related-stories';
 import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
+import PhotoIcon from '@/components/ui/PhotoIcon';
 import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
@@ -438,27 +439,8 @@ export default async function JournalPostPage({
               phone={PHONE_UNDER_BREADCRUMB}
             />
           ) : (
-            <div
-              className="iph"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%,-50%)',
-                zIndex: 1,
-              }}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.8"
-                width={48}
-                height={48}
-              >
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
+            <div className="iph">
+              <PhotoIcon size={48} />
               Hero Photo
             </div>
           )}

@@ -1,3 +1,4 @@
+import PhotoIcon from '@/components/ui/PhotoIcon';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
@@ -33,10 +34,7 @@ export default function VenueCallout({ label, title, content, imageAlt = "Venue 
         ) : (
           <div className="floating-frame">
             <div style={{ width: '100%', aspectRatio: '3/4', background: 'linear-gradient(170deg, #3A3835, #2A2826)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" width={32} height={32}>
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
+              <PhotoIcon size={32} />
             </div>
           </div>
         )}

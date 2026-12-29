@@ -4,20 +4,21 @@ import HeroImage, { PHONE_FULL } from '@/components/ui/HeroImage'
 interface SvcHeroProps {
   image?: any
   eyebrow?: string
-  headingLines?: string[]
+  /** Un | nel testo manda a capo. */
+  heading?: string
   subtitle?: string
   ctaText?: string
   ctaHref?: string
   fallbackEyebrow?: string
-  fallbackHeading?: string[]
+  fallbackHeading?: string
 }
 
 export default function SvcHero({
-  image, eyebrow, headingLines, subtitle,
+  image, eyebrow, heading, subtitle,
   ctaText = 'Get in Touch', ctaHref = '/contact',
-  fallbackEyebrow = '', fallbackHeading = [],
+  fallbackEyebrow = '', fallbackHeading = '',
 }: SvcHeroProps) {
-  const lines = (headingLines && headingLines.length ? headingLines : fallbackHeading)
+  const lines = (heading || fallbackHeading).split('|').map((line) => line.trim()).filter(Boolean)
   return (
     <section className="svc-hero">
       <div className="svc-hero-bg">
@@ -28,7 +29,7 @@ export default function SvcHero({
       <div className="svc-hero-content">
         <div className="svc-eyebrow">{eyebrow || fallbackEyebrow}</div>
         <h1>
-          {lines.map((line: string, i: number) => (
+          {lines.map((line, i) => (
             <span key={i} className={i > 0 ? 'svc-serif' : ''}>{line}</span>
           ))}
         </h1>
