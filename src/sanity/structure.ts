@@ -3,7 +3,7 @@ import type { StructureResolver } from 'sanity/structure'
 // Il menu di Studio, diviso per a cosa serve la pagina. Ogni voce resta un
 // elenco, anche per le pagine a documento unico: i loro ID non sono fissi, e
 // un ID scritto qui aprirebbe un documento nuovo e vuoto.
-const GROUPS: { title: string; id: string; types: [type: string, title: string][] }[] = [
+export const GROUPS: { title: string; id: string; types: [type: string, title: string][] }[] = [
     {
         title: 'Pagine principali',
         id: 'main',
@@ -32,17 +32,17 @@ const GROUPS: { title: string; id: string; types: [type: string, title: string][
     },
 ]
 
-const COLLECTIONS: [type: string, title: string][] = [
+export const COLLECTIONS: [type: string, title: string][] = [
     ['locationPage', 'Location'],
     ['journalPost', 'Journal'],
     ['portfolioItem', 'Portfolio'],
     ['testimonial', 'Recensioni'],
 ]
 
-const SETTINGS = 'siteSettings'
+export const SETTINGS: [type: string, title: string] = ['siteSettings', 'Impostazioni del sito']
 
 export const structure: StructureResolver = (S) => {
-    const placed = new Set([...GROUPS.flatMap((g) => g.types), ...COLLECTIONS].map(([type]) => type).concat(SETTINGS))
+    const placed = new Set([...GROUPS.flatMap((g) => g.types), ...COLLECTIONS].map(([type]) => type).concat(SETTINGS[0]))
     // Un tipo nuovo che nessuno ha messo in un gruppo compare in fondo, non sparisce.
     const others = S.documentTypeListItems().filter((item) => !placed.has(item.getId() ?? ''))
 
@@ -64,7 +64,7 @@ export const structure: StructureResolver = (S) => {
             S.divider(),
             ...COLLECTIONS.map(([type, title]) => S.documentTypeListItem(type).title(title)),
             S.divider(),
-            S.documentTypeListItem(SETTINGS).title('Impostazioni del sito'),
+            S.documentTypeListItem(SETTINGS[0]).title(SETTINGS[1]),
             ...others,
         ])
 }

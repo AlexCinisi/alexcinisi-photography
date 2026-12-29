@@ -41,5 +41,6 @@ export default tseslint.config(
         files: ['src/app/ads/**', 'src/components/ads/AdsForm.tsx', 'src/sanity/schemas/ads*.ts', 'src/components/CookieConsent.tsx'],
         rules: { '@typescript-eslint/no-explicit-any': 'off' },
     },
-    { files: ['src/components/ads/**'], rules: { '@next/next/no-img-element': 'off' } },
+    // Nello Studio le foto sono anteprime per chi lavora, non pagine da misurare
+    { files: ['src/components/ads/**', 'src/sanity/**'], rules: { '@next/next/no-img-element': 'off' } },
 );

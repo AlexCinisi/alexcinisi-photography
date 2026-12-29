@@ -1,24 +1,16 @@
 'use client'
 
-import { defineConfig, type SanityDocumentLike } from 'sanity'
+import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemas'
-import { structure } from './src/sanity/structure'
+import { PAGES, pagePath } from './src/sanity/page-paths'
+import { siteMapTool } from './src/sanity/site-map'
+import { SETTINGS, structure } from './src/sanity/structure'
 
 // Tipi di cui esiste UN documento solo: sono pagine, non collezioni. Il sito
 // li legge con `*[_type == "..."][0]`, quindi un secondo documento non e' una
 // copia — e' un ballottaggio che il codice risolve a caso.
-const SINGLETON_TYPES = [
-    'homePage',
-    'aboutPage',
-    'contactPage',
-    'adsLuxuryPage',
-    'adsProposalPage',
-    'proposalPage',
-    'guidePage',
-    'guideLandingPage',
-    'siteSettings',
-]
+const SINGLETON_TYPES = [...Object.keys(PAGES), SETTINGS[0]]
 
 export default defineConfig({
     name: 'default',
@@ -31,6 +23,7 @@ export default defineConfig({
     basePath: '/studio',
 
     plugins: [structureTool({ structure })],
+    tools: [siteMapTool],
 
     schema: {
         types: schemaTypes,
@@ -52,29 +45,9 @@ export default defineConfig({
                 ? prev.filter(({ templateId }) => !SINGLETON_TYPES.includes(templateId))
                 : prev,
 
-        productionUrl: async (prev, context) => {
-            const { document } = context
-            const baseUrl = 'https://alexcinisiphotography.com'
-
-            // Map document types to frontend URLs
-            const urlMap: Record<string, string | ((doc: SanityDocumentLike & { slug?: { current?: string } }) => string)> = {
-                homePage: '/',
-                aboutPage: '/about',
-                contactPage: '/contact',
-                adsLuxuryPage: '/ads/luxury-destination-wedding-sicily',
-                adsProposalPage: '/ads/proposal-sicily',
-                journalPost: (doc) => `/journal/${doc.slug?.current || ''}`,
-                locationPage: (doc) => `/locations/${doc.slug?.current || ''}`,
-                proposalPage: '/proposal-photography-sicily',
-                guidePage: '/getting-married-in-sicily',
-                guideLandingPage: '/sicily-wedding-guide',
-            }
-
-            const resolver = urlMap[document._type]
-            if (!resolver) return prev
-
-            const path = typeof resolver === 'function' ? resolver(document) : resolver
-            return `${baseUrl}${path}`
+        productionUrl: async (prev, { document }) => {
+            const path = pagePath(document._type, (document.slug as { current?: string } | undefined)?.current)
+            return path ? `https://alexcinisiphotography.com${path}` : prev
         },
     },
 })

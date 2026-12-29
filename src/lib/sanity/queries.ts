@@ -540,3 +540,12 @@ export const sitemapDatesQuery = defineQuery(`{
 export const sitemapStoriesQuery = defineQuery(`*[_type == "journalPost" && defined(slug.current)] | order(date desc) { "slug": slug.current, _updatedAt }`)
 
 export const sitemapLocationsQuery = defineQuery(`*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }`)
+
+// ============================
+// STUDIO
+// ============================
+
+// Per la voce «Mappa»: i documenti che hanno una pagina e tutte le bozze. Vuole `perspective: 'raw'`
+export const siteMapDocsQuery = defineQuery(`*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {
+  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)
+}`)

@@ -2646,6 +2646,124 @@ export type SitemapLocationsQueryResult = Array<{
   _updatedAt: string;
 }>;
 
+// Source: src/lib/sanity/queries.ts
+// Variable: siteMapDocsQuery
+// Query: *[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)}
+export type SiteMapDocsQueryResult = Array<
+  | {
+      _id: string;
+      _type: "aboutPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "adsLuxuryPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "adsProposalPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "contactPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "guideLandingPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "guidePage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "homePage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "journalPost";
+      _updatedAt: string;
+      slug: string;
+      name: string;
+    }
+  | {
+      _id: string;
+      _type: "locationPage";
+      _updatedAt: string;
+      slug: string;
+      name: string;
+    }
+  | {
+      _id: string;
+      _type: "portfolioItem";
+      _updatedAt: string;
+      slug: string | null;
+      name: string;
+    }
+  | {
+      _id: string;
+      _type: "proposalPage";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "sanity.fileAsset";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "sanity.imageAsset";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "siteSettings";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "system.release";
+      _updatedAt: string;
+      slug: null;
+      name: null;
+    }
+  | {
+      _id: string;
+      _type: "testimonial";
+      _updatedAt: string;
+      slug: null;
+      name: string;
+    }
+>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -2673,6 +2791,7 @@ declare global {
     '{\n  "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,\n  "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,\n  "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,\n  "proposal": *[_type == "proposalPage"][0]._updatedAt,\n  "guide": *[_type == "guidePage"][0]._updatedAt,\n  "about": *[_type == "aboutPage"][0]._updatedAt,\n  "contact": *[_type == "contactPage"][0]._updatedAt\n}': SitemapDatesQueryResult;
     '*[_type == "journalPost" && defined(slug.current)] | order(date desc) { "slug": slug.current, _updatedAt }': SitemapStoriesQueryResult;
     '*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }': SitemapLocationsQueryResult;
+    '*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {\n  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)\n}': SiteMapDocsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
