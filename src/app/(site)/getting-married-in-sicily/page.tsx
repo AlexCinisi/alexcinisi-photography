@@ -4,6 +4,8 @@ import { PortableText } from '@portabletext/react'
 import { client } from '@/lib/sanity/client'
 import { guidePageQuery } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/image'
+import { AUTHOR, breadcrumbList, faqPage } from '@/lib/schema'
+import JsonLd from '@/components/ui/JsonLd'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SvcHero from '@/components/sections/SvcHero'
 import SvcFaq from '@/components/sections/SvcFaq'
@@ -156,20 +158,9 @@ export default async function GettingMarriedInSicily() {
       />
 
       {/* ─── JSON-LD ─── */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://alexcinisiphotography.com' },
-            { '@type': 'ListItem', position: 2, name: data.title, item: CANONICAL },
-          ],
-        }) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <JsonLd data={breadcrumbList([data.title, '/getting-married-in-sicily'])} />
+      <JsonLd
+        data={{
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: data.metaTitle || data.title,
@@ -177,25 +168,12 @@ export default async function GettingMarriedInSicily() {
           image: data.heroImage?.asset?.url,
           datePublished: '2026-07-20', // tolto il noindex
           dateModified: data._updatedAt,
-          author: { '@type': 'Person', '@id': 'https://alexcinisiphotography.com/#alex', name: 'Alex Cinisi', url: 'https://alexcinisiphotography.com/about' },
+          author: AUTHOR,
           publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
           mainEntityOfPage: CANONICAL,
-        }) }}
+        }}
       />
-      {data.faqs?.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: data.faqs.map((f: any) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          }) }}
-        />
-      )}
+      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
     </main>
   )
 }

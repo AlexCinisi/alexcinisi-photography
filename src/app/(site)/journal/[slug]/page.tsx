@@ -9,7 +9,9 @@ import {
   allJournalSlugsQuery,
 } from '@/lib/sanity/queries';
 import { nextStories } from '@/lib/related-stories';
+import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
+import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -228,31 +230,6 @@ export default async function JournalPostPage({
   const rowsAfter = rows.slice(pullQuoteIndex);
 
   /* ── JSON-LD Schemas ── */
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://alexcinisiphotography.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Journal',
-        item: 'https://alexcinisiphotography.com/journal',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.coupleName,
-        item: `https://alexcinisiphotography.com/journal/${slug}`,
-      },
-    ],
-  };
-
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -270,12 +247,7 @@ export default async function JournalPostPage({
       : undefined,
     datePublished: post.date,
     dateModified: post._updatedAt,
-    author: {
-      '@type': 'Person',
-      '@id': 'https://alexcinisiphotography.com/#alex',
-      name: 'Alex Cinisi',
-      url: 'https://alexcinisiphotography.com/about',
-    },
+    author: AUTHOR,
     publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
     mainEntityOfPage: `https://alexcinisiphotography.com/journal/${slug}`,
   };
@@ -430,26 +402,9 @@ export default async function JournalPostPage({
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema),
-        }}
-      />
-      {gallerySchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(gallerySchema),
-          }}
-        />
-      )}
+      <JsonLd data={breadcrumbList(['Journal', '/journal'], [post.coupleName, `/journal/${slug}`])} />
+      <JsonLd data={articleSchema} />
+      {gallerySchema && <JsonLd data={gallerySchema} />}
 
       <Breadcrumb
         items={[

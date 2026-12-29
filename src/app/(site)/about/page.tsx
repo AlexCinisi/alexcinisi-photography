@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { client as sanityClient } from '@/lib/sanity/client';
 import { aboutPageQuery, aboutTestimonialsQuery } from '@/lib/sanity/queries';
 import { urlFor } from '@/lib/sanity/image';
+import { breadcrumbList, faqPage } from '@/lib/schema';
+import JsonLd from '@/components/ui/JsonLd';
 import Button from '@/components/ui/Button';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
@@ -78,36 +80,8 @@ function buildSchemas(faqItems: { q: string; a: string }[]) {
         { '@type': 'Place', name: 'Worldwide' },
       ],
     },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://alexcinisiphotography.com',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'About',
-          item: 'https://alexcinisiphotography.com/about',
-        },
-      ],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: faqItems.map((item) => ({
-        '@type': 'Question',
-        name: item.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.a,
-        },
-      })),
-    },
+    breadcrumbList(['About', '/about']),
+    faqPage(faqItems.map(({ q, a }) => ({ question: q, answer: a }))),
   ];
 }
 
@@ -134,12 +108,7 @@ export default async function AboutPage() {
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildSchemas(faqItems)),
-        }}
-      />
+      <JsonLd data={buildSchemas(faqItems)} />
 
       {/* Breadcrumb */}
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />

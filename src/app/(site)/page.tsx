@@ -20,6 +20,7 @@ import Investment from "@/components/sections/Investment";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import AboutSection from "@/components/sections/AboutSection";
 import LocationsGrid from "@/components/sections/LocationsGrid";
+import JsonLd from '@/components/ui/JsonLd';
 import PhotoPause from '@/components/sections/PhotoPause'
 import FeaturedStories from '@/components/sections/FeaturedStories'
 import FAQ from "@/components/sections/FAQ";
@@ -108,78 +109,75 @@ export default async function Home() {
     return (
         <main>
             {/* Schema JSON-LD — Homepage */}
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify([
-                  {
-                    '@context': 'https://schema.org',
-                    '@type': 'Service',
-                    '@id': 'https://alexcinisiphotography.com/#service',
-                    name: 'Wedding Photography Services',
-                    description:
-                      "Editorial wedding photography blending analog film (Canon AE-1 Program, Kodak Portra 400) with digital. Published in Vogue Italia, L'Officiel, Marie Claire. Available for luxury destination weddings in Sicily, Italy, and worldwide.",
-                    provider: {
-                      '@id': 'https://alexcinisiphotography.com/#business',
+            <JsonLd
+              data={[
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'Service',
+                  '@id': 'https://alexcinisiphotography.com/#service',
+                  name: 'Wedding Photography Services',
+                  description:
+                    "Editorial wedding photography blending analog film (Canon AE-1 Program, Kodak Portra 400) with digital. Published in Vogue Italia, L'Officiel, Marie Claire. Available for luxury destination weddings in Sicily, Italy, and worldwide.",
+                  provider: {
+                    '@id': 'https://alexcinisiphotography.com/#business',
+                  },
+                  serviceType: [
+                    'Wedding Photography',
+                    'Destination Wedding Photography',
+                    'Film Photography',
+                    'Editorial Photography',
+                    'Elopement Photography',
+                  ],
+                  areaServed: [
+                    {
+                      '@type': 'Place',
+                      name: 'Sicily',
+                      address: {
+                        '@type': 'PostalAddress',
+                        addressRegion: 'Sicily',
+                        addressCountry: 'IT',
+                      },
                     },
-                    serviceType: [
-                      'Wedding Photography',
-                      'Destination Wedding Photography',
-                      'Film Photography',
-                      'Editorial Photography',
-                      'Elopement Photography',
-                    ],
-                    areaServed: [
+                    { '@type': 'Place', name: 'Palermo' },
+                    { '@type': 'Place', name: 'Taormina' },
+                    { '@type': 'Place', name: 'Noto' },
+                    { '@type': 'Place', name: 'Scopello' },
+                    { '@type': 'Place', name: 'Lake Como' },
+                    { '@type': 'Place', name: 'Puglia' },
+                    { '@type': 'Place', name: 'Santorini' },
+                    { '@type': 'Country', name: 'Italy' },
+                    { '@type': 'Country', name: 'Greece' },
+                  ],
+                  url: 'https://alexcinisiphotography.com',
+                  priceRange: '€€€',
+                  hasOfferCatalog: {
+                    '@type': 'OfferCatalog',
+                    name: 'Wedding Photography Collections',
+                    itemListElement: [
                       {
-                        '@type': 'Place',
-                        name: 'Sicily',
-                        address: {
-                          '@type': 'PostalAddress',
-                          addressRegion: 'Sicily',
-                          addressCountry: 'IT',
+                        '@type': 'Offer',
+                        itemOffered: {
+                          '@type': 'Service',
+                          name: 'Full Wedding Day Coverage',
+                          description:
+                            'Full-day wedding coverage, from getting ready to the end of the party. 300–500 individually edited images.',
                         },
                       },
-                      { '@type': 'Place', name: 'Palermo' },
-                      { '@type': 'Place', name: 'Taormina' },
-                      { '@type': 'Place', name: 'Noto' },
-                      { '@type': 'Place', name: 'Scopello' },
-                      { '@type': 'Place', name: 'Lake Como' },
-                      { '@type': 'Place', name: 'Puglia' },
-                      { '@type': 'Place', name: 'Santorini' },
-                      { '@type': 'Country', name: 'Italy' },
-                      { '@type': 'Country', name: 'Greece' },
                     ],
-                    url: 'https://alexcinisiphotography.com',
-                    priceRange: '€€€',
-                    hasOfferCatalog: {
-                      '@type': 'OfferCatalog',
-                      name: 'Wedding Photography Collections',
-                      itemListElement: [
-                        {
-                          '@type': 'Offer',
-                          itemOffered: {
-                            '@type': 'Service',
-                            name: 'Full Wedding Day Coverage',
-                            description:
-                              'Full-day wedding coverage, from getting ready to the end of the party. 300–500 individually edited images.',
-                          },
-                        },
-                      ],
-                    },
                   },
-                  {
-                    '@context': 'https://schema.org',
-                    '@type': 'WebSite',
-                    '@id': 'https://alexcinisiphotography.com/#website',
-                    name: 'Alex Cinisi Photography',
-                    url: 'https://alexcinisiphotography.com',
-                    description:
-                      'Luxury destination wedding photographer in Sicily. Editorial film & digital photography.',
-                    publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
-                    inLanguage: 'en',
-                  },
-                ]),
-              }}
+                },
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'WebSite',
+                  '@id': 'https://alexcinisiphotography.com/#website',
+                  name: 'Alex Cinisi Photography',
+                  url: 'https://alexcinisiphotography.com',
+                  description:
+                    'Luxury destination wedding photographer in Sicily. Editorial film & digital photography.',
+                  publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
+                  inLanguage: 'en',
+                },
+              ]}
             />
             <Hero image={homePage?.heroImage} alt={homePage?.heroImage?.alt} darkText={homePage?.heroTextDark} />
             <TrustBar />

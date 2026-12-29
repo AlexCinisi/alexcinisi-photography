@@ -5,6 +5,7 @@ import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
 import { COLLECTION_FALLBACK, priceDigits } from '@/lib/collection'
 import { STUDIO_EMAIL } from '@/lib/studio'
+import JsonLd from '@/components/ui/JsonLd'
 
 const buildBusinessSchema = (logoUrl?: string) => ({
     "@context": "https://schema.org",
@@ -82,11 +83,7 @@ export default async function SiteShell({ children }: { children: React.ReactNod
 
   return (
     <>
-      <script
-        id="schema-local-business"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBusinessSchema(logo?.asset?.url)) }}
-      />
+      <JsonLd id="schema-local-business" data={buildBusinessSchema(logo?.asset?.url)} />
       <Nav logo={logo} />
       {children}
       <Footer logo={logo} logoFooter={data?.siteLogoFooter} />

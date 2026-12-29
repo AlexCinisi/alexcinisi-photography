@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { allLocationsQuery } from '@/lib/sanity/queries';
+import { breadcrumbList } from '@/lib/schema';
+import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -26,18 +28,9 @@ export const metadata: Metadata = {
 export default async function LocationsHubPage() {
   const locations = await client.fetch(allLocationsQuery);
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexcinisiphotography.com" },
-      { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://alexcinisiphotography.com/locations" }
-    ]
-  };
-
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={breadcrumbList(['Locations', '/locations'])} />
 
       <Breadcrumb items={[
         { label: 'Home', href: '/' },

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { client } from '@/lib/sanity/client';
 import { allJournalPostsQuery } from '@/lib/sanity/queries';
+import { breadcrumbList } from '@/lib/schema';
+import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -24,18 +26,9 @@ export const metadata: Metadata = {
 export default async function JournalPage() {
   const posts = await client.fetch(allJournalPostsQuery, { start: 0, end: 50 });
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexcinisiphotography.com" },
-      { "@type": "ListItem", "position": 2, "name": "Journal", "item": "https://alexcinisiphotography.com/journal" }
-    ]
-  };
-
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={breadcrumbList(['Journal', '/journal'])} />
       
       <Breadcrumb items={[
         { label: 'Home', href: '/' },

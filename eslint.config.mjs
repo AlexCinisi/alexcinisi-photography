@@ -26,11 +26,15 @@ export default tseslint.config(
     // Quello che si ripete ha un componente solo: qui si ferma chi lo riscrive a mano
     {
         files: ['src/**/*.tsx'],
-        ignores: ['src/components/ui/Button.tsx'],
+        // Le landing spente (src/app/ads) restano come sono
+        ignores: ['src/components/ui/{Button,JsonLd}.tsx', 'src/app/ads/**'],
         rules: {
             'no-restricted-syntax': ['error', {
                 selector: 'JSXAttribute[name.name="className"] :matches(Literal[value=/\\bbtn-/], TemplateElement[value.raw=/\\bbtn-/])',
                 message: 'Un pulsante si scrive con <Button>, da @/components/ui/Button.',
+            }, {
+                selector: 'JSXAttribute[name.name="type"] Literal[value="application/ld+json"]',
+                message: 'I dati per Google si scrivono con <JsonLd>, da @/components/ui/JsonLd.',
             }],
         },
     },

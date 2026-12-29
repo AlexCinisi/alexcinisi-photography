@@ -4,6 +4,8 @@ import { PortableText } from '@portabletext/react'
 import { client } from '@/lib/sanity/client'
 import { proposalPageQuery } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/image'
+import { breadcrumbList, faqPage } from '@/lib/schema'
+import JsonLd from '@/components/ui/JsonLd'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import PortfolioGrid from '@/components/sections/PortfolioGrid'
 import SvcHero from '@/components/sections/SvcHero'
@@ -163,20 +165,9 @@ export default async function ProposalPhotographySicily() {
       />
 
       {/* ─── JSON-LD ─── */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://alexcinisiphotography.com' },
-            { '@type': 'ListItem', position: 2, name: data.title, item: CANONICAL },
-          ],
-        }) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <JsonLd data={breadcrumbList([data.title, '/proposal-photography-sicily'])} />
+      <JsonLd
+        data={{
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: data.title,
@@ -185,22 +176,9 @@ export default async function ProposalPhotographySicily() {
           description: data.metaDescription,
           areaServed: { '@type': 'Place', name: 'Sicily, Italy' },
           provider: { '@id': 'https://alexcinisiphotography.com/#business' },
-        }) }}
+        }}
       />
-      {data.faqs?.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: data.faqs.map((f: any) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          }) }}
-        />
-      )}
+      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
     </main>
   )
 }

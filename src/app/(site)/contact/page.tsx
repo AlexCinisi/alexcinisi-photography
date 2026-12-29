@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { client } from '@/lib/sanity/client';
 import { contactPageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { bookingBaseYear, weddingDatePlaceholder } from '@/lib/availability';
+import { breadcrumbList } from '@/lib/schema';
+import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import ContactForm from '@/components/sections/ContactForm';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -57,18 +59,9 @@ export default async function ContactPage() {
     mainEntity: { '@id': 'https://alexcinisiphotography.com/#business' },
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://alexcinisiphotography.com' },
-      { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://alexcinisiphotography.com/contact' },
-    ],
-  };
-
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([contactSchema, breadcrumbSchema]) }} />
+      <JsonLd data={[contactSchema, breadcrumbList(['Contact', '/contact'])]} />
 
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 

@@ -7,7 +7,9 @@ import { urlFor } from '@/lib/sanity/image';
 import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, homePageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { resolveCollection, priceDigits } from '@/lib/collection';
+import { breadcrumbList, faqPage } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
+import JsonLd from '@/components/ui/JsonLd';
 import Button from '@/components/ui/Button';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroLocation from '@/components/sections/HeroLocation';
@@ -128,38 +130,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
     }
   };
 
-  // === SCHEMA MARKUP — FAQPage ===
-  const faqSchema = data.faqs?.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": data.faqs.map((faq: any) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  } : null;
-
-  // === SCHEMA MARKUP — BreadcrumbList ===
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://alexcinisiphotography.com" },
-      { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://alexcinisiphotography.com/locations" },
-      { "@type": "ListItem", "position": 3, "name": data.venueName, "item": `https://alexcinisiphotography.com/locations/${slug}` }
-    ]
-  };
-
   return (
     <main>
       {/* Schema Markup */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={placeSchema} />
+      <JsonLd data={serviceSchema} />
+      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
+      <JsonLd data={breadcrumbList(['Locations', '/locations'], [data.venueName, `/locations/${slug}`])} />
 
       {/* Breadcrumb */}
       <Breadcrumb items={[
