@@ -4643,6 +4643,19 @@ a.journal-credit-name:hover {
   .ads-form-card { padding: 36px 26px; }
 }
 
+/* Sotto i 16px Safari su iPhone ingrandisce la pagina a ogni tocco su un campo.
+   Vale per tutti i moduli; sta qui perché deve vincere anche su .ads-form-card. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea,
+  .ads-form-card input:not([type="checkbox"]),
+  .ads-form-card textarea {
+    font-size: 16px;
+    text-overflow: ellipsis;
+  }
+}
+
 /* --- Ads WhatsApp CTA --- */
 .ads-wa-btn {
   display: inline-flex;

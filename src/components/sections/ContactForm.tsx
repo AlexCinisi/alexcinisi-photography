@@ -348,23 +348,23 @@ export default function ContactForm({
 
             <div className={fieldClass('name')}>
                 {label('name', 'First Name', true)}
-                <input type="text" id={fieldId('name')} name="name" placeholder="Your Name" value={formData.name} onChange={handleInputChange} {...errorProps('name')} />
+                <input type="text" id={fieldId('name')} name="name" autoComplete="given-name" placeholder="Your Name" value={formData.name} onChange={handleInputChange} {...errorProps('name')} />
                 {errorMsg('name')}
             </div>
             <div className={fieldClass('partnerName')}>
                 {label('partnerName', "Partner's Name", !isProposal)}
-                <input type="text" id={fieldId('partnerName')} name="partnerName" placeholder="Partner's Name" value={formData.partnerName} onChange={handleInputChange} {...errorProps('partnerName')} />
+                <input type="text" id={fieldId('partnerName')} name="partnerName" autoComplete="off" placeholder="Partner's Name" value={formData.partnerName} onChange={handleInputChange} {...errorProps('partnerName')} />
                 {errorMsg('partnerName')}
             </div>
 
             <div className={fieldClass('email')}>
                 {label('email', 'Email Address', true)}
-                <input type="email" id={fieldId('email')} name="email" placeholder="best.email@example.com" value={formData.email} onChange={handleInputChange} {...errorProps('email')} />
+                <input type="email" id={fieldId('email')} name="email" autoComplete="email" placeholder="best.email@example.com" value={formData.email} onChange={handleInputChange} {...errorProps('email')} />
                 {errorMsg('email')}
             </div>
             <div className="fg">
                 {label('phone', 'Phone Number')}
-                <input type="tel" id={fieldId('phone')} name="phone" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleInputChange} />
+                <input type="tel" id={fieldId('phone')} name="phone" autoComplete="tel" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleInputChange} />
             </div>
 
             {!isFull && (

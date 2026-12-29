@@ -192,21 +192,21 @@ export default function AdsForm({
 
             <label htmlFor="ads-name">Your Name *</label>
             <input
-              type="text" id="ads-name" required
+              type="text" id="ads-name" required autoComplete="given-name"
               value={formData.firstName}
               onChange={e => updateField('firstName', e.target.value)}
             />
 
             <label htmlFor="ads-email">Email Address *</label>
             <input
-              type="email" id="ads-email" required
+              type="email" id="ads-email" required autoComplete="email"
               value={formData.email}
               onChange={e => updateField('email', e.target.value)}
             />
 
             <label htmlFor="ads-phone">Phone (optional)</label>
             <input
-              type="tel" id="ads-phone"
+              type="tel" id="ads-phone" autoComplete="tel"
               placeholder="+1 (555) 000-0000"
               value={formData.phone}
               onChange={e => updateField('phone', e.target.value)}
