@@ -85,9 +85,11 @@ h1 {
   color: var(--ink);
 }
 
-/* Peso 400 dichiarato, mai ereditato: Bodoni Moda è caricato solo al 400
-   (layout.tsx) e il body è a 300. Vale per ogni regola che usa Bodoni. Lo
-   stesso per Jost: esistono 200, 300 e 400, un 500 non è una faccia reale. */
+/* Il corsivo del sito è uno solo, Bodoni: Jost e Red Hat sono caricati solo dritti,
+   e il browser li inclinerebbe da sé. Peso 400 dichiarato, mai ereditato: Bodoni Moda è
+   caricato solo al 400 (layout.tsx) e il body è a 300. Vale per ogni regola che usa
+   Bodoni. Lo stesso per Jost: esistono 200, 300 e 400, un 500 non è una faccia reale. */
+main em,
 h1 em {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
@@ -983,7 +985,6 @@ nav.scrolled .nav-logo img {
 }
 
 .manifesto-copy p em {
-  font-style: italic;
   color: var(--ink);
 }
 
@@ -1013,8 +1014,9 @@ nav.scrolled .nav-logo img {
 }
 
 .pillar-n {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 2.6rem;
   color: rgba(17, 17, 16, .08);
   display: block;
@@ -1059,8 +1061,9 @@ nav.scrolled .nav-logo img {
 }
 
 .pillar-q {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: .82rem;
   line-height: 1.6;
   color: var(--accent-dk);
@@ -1480,8 +1483,9 @@ nav.scrolled .nav-logo img {
 }
 
 .tcard-quote {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   line-height: 1.72;
   color: var(--ink);
@@ -1631,8 +1635,9 @@ nav.scrolled .nav-logo img {
 }
 
 .story-card-h-copy .story-card-couple {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(2rem, 3.2vw, 2.8rem);
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -1885,8 +1890,9 @@ nav.scrolled .nav-logo img {
 }
 
 .step-n {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 2.6rem;
   color: rgba(17, 17, 16, .1);
   display: block;
@@ -2564,10 +2570,6 @@ footer {
 .venue-copy p strong {
   color: var(--ink);
   font-weight: 400;
-}
-
-.venue-copy p em {
-  font-style: italic;
 }
 
 .venue-media {
@@ -4927,7 +4929,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-seo .svc-body li { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 8px; }
 .svc-seo .svc-body a { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
 .svc-seo-figure { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; margin: 40px 0; background: var(--pearl); }
-.svc-seo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; font-size: 0.8rem; color: var(--off-white); font-style: italic; background: linear-gradient(transparent, rgba(10,10,9,0.5)); }
+.svc-seo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; font-size: 0.8rem; color: var(--off-white); font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; background: linear-gradient(transparent, rgba(10,10,9,0.5)); }
 
 /* ── RELATED ── */
 .svc-related { background: var(--white); }
@@ -4996,7 +4998,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
      sempre stato Jost (ereditato da body) — lo dichiariamo per preservarlo.
      No-op per gli <span> di SvcFaq, che già ereditano Jost. */
   font-family: var(--font-jost), sans-serif;
-  font-style: italic; font-weight: 300; font-size: 1rem;
+  font-weight: 300; font-size: 1rem;
   line-height: 1.4; color: var(--ink); transition: color .25s;
 }
 .faq-nat-q:hover .faq-nat-q-t { color: var(--charcoal); }
@@ -5071,7 +5073,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .legal-row:last-child { border-bottom: none; }
 .legal-nat { padding: 24px 20px; border-right: 1px solid var(--rule); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
 .legal-req { padding: 24px 26px; font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; white-space: pre-line; }
-.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: 0.85rem; font-style: italic; color: var(--charcoal); }
+.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: 0.85rem; color: var(--charcoal); }
 
 /* ── THE LIGHT — capitolo firma ── */
 .light-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }

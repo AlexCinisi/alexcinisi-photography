@@ -13,7 +13,6 @@ const redhat = Red_Hat_Display({
     variable: "--font-redhat",
     subsets: ["latin"],
     weight: ["300", "400", "500", "700"],
-    style: ["normal", "italic"],
     display: "swap",
 });
 
