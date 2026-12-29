@@ -166,7 +166,7 @@ export default function ContactForm({
 
         if (!data.vision.trim()) errors.vision = "This field is required";
 
-        if (!data.privacyConsent) errors.privacyConsent = "You must accept the Privacy Policy to continue";
+        if (!data.privacyConsent) errors.privacyConsent = "Please confirm you have read the Privacy Policy";
 
         return errors;
     };

@@ -62,6 +62,7 @@ const nextConfig: NextConfig = {
             // WordPress privacy & legal pages
             { source: '/privacypolicyfull', destination: '/privacy', permanent: true },
             { source: '/privacy-policy', destination: '/privacy', permanent: true },
+            { source: '/policies/Privacy_Policy_Alex_Cinisi_Photography.pdf', destination: '/privacy', permanent: true },
             // WordPress FAQ → contact
             { source: '/faq', destination: '/contact', permanent: true },
             // WordPress pages → new structure

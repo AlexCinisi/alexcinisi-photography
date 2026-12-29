@@ -53,7 +53,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
             errors.email = 'Check this address';
         }
-        if (!formData.privacyConsent) errors.privacyConsent = 'Consent required';
+        if (!formData.privacyConsent) errors.privacyConsent = 'Please confirm you have read the Privacy Policy';
         return errors;
     };
 
@@ -205,7 +205,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                             onBlur={() => handleBlur('privacyConsent')}
                         />
                         <span>
-                            I have read and agree to the{' '}
+                            I have read the{' '}
                             <a
                                 href="/privacy"
                                 target="_blank"
@@ -214,7 +214,6 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                             >
                                 Privacy Policy
                             </a>
-                            {' '}and consent to the processing of my personal data (GDPR compliant).
                         </span>
                     </label>
                     {errorMsg('privacyConsent')}
