@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 }
 
 export default async function GuideConfirmed() {
-  const data = await client.fetch(guideConfirmedQuery).catch(() => null)
+  const data = await client.fetch(guideConfirmedQuery)
 
   const heading = data?.tyHeading || "It's on its way ✦"
   const body = data?.tyBody || "Your Sicily Wedding Guide is heading to your inbox right now. If it doesn't appear within a few minutes, check your spam folder — and drag it to your inbox so we don't lose each other."

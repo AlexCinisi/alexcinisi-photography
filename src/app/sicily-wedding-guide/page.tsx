@@ -27,7 +27,7 @@ export const revalidate = 3600
 const CANONICAL = 'https://alexcinisiphotography.com/sicily-wedding-guide'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await client.fetch(guideLandingPageQuery).catch(() => null)
+  const data = await client.fetch(guideLandingPageQuery)
 
   const title = data?.metaTitle || 'The Sicily Wedding Guide — Free Download | Alex Cinisi'
   const description = data?.metaDescription || 'Planning a wedding in Sicily? Get the free guide by a Sicilian-born photographer published in Vogue Italia — 12 venues, 4 seasons, one honest look.'
@@ -67,7 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SicilyWeddingGuidePage() {
   const [data, siteData] = await Promise.all([
-    client.fetch(guideLandingPageQuery).catch(() => null),
+    client.fetch(guideLandingPageQuery),
     client.fetch(siteLogoQuery).catch(() => null),
   ])
 

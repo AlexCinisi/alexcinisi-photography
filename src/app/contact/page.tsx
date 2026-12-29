@@ -22,7 +22,7 @@ const DEFAULTS = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await client.fetch(contactPageQuery).catch(() => null);
+  const data = await client.fetch(contactPageQuery);
   const title = data?.metaTitle || 'Contact — Begin Your Wedding Story';
   const description = data?.metaDescription || 
     "Get in touch about your Sicily destination wedding. Personal response, usually within one working day. Luxury editorial wedding photographer based in Palermo.";
@@ -45,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const [data, settings] = await Promise.all([
-    client.fetch(contactPageQuery).catch(() => null),
+    client.fetch(contactPageQuery),
     client.fetch(siteSettingsQuery).catch(() => null),
   ]);
 
