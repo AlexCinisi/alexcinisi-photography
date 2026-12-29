@@ -4,6 +4,7 @@ import { useState, FormEvent, useRef, useEffect } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
+import useFormErrors from '@/components/ui/useFormErrors';
 
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
@@ -84,34 +85,6 @@ export default function ContactForm({
     const turnstileWidget = useRef<BoundTurnstileObject | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
-    const [formErrors, setFormErrors] = useState<Record<string, string>>({});
-
-    // Refs for scrolling to errors
-    const formRef = useRef<HTMLFormElement>(null);
-
-    // Turnstile pesa oltre 1 MB: si carica quando il modulo è a una schermata di
-    // distanza, o al primo focus. Una volta montato resta montato.
-    const [turnstileNeeded, setTurnstileNeeded] = useState(false);
-    useEffect(() => {
-        const form = formRef.current;
-        if (!form) return;
-        const observer = new IntersectionObserver((entries) => {
-            if (!entries.some((entry) => entry.isIntersecting)) return;
-            setTurnstileNeeded(true);
-            observer.disconnect();
-        }, { rootMargin: '100% 0px' });
-        observer.observe(form);
-        return () => observer.disconnect();
-    }, []);
-
-    // Dopo l'invio il modulo sparisce e la pagina si accorcia: senza questo chi ha
-    // inviato resta più in basso del ringraziamento e vede uno spazio vuoto.
-    const successRef = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        if (status !== 'success') return;
-        successRef.current?.focus({ preventScroll: true });
-        successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, [status]);
 
     // Derivare tutto dalla variant
     const isCompact = variant === 'compact';
@@ -119,41 +92,7 @@ export default function ContactForm({
     // Chi vuole fare una proposta scrive da solo e non ha una data di matrimonio.
     const isProposal = variant === 'proposal';
 
-    const showGroupLabels = isFull;
-
-    const defaultCtaText = isProposal
-        ? 'Plan Your Proposal →'
-        : isCompact
-            ? 'Tell Me About Your Wedding →'
-            : 'Request Your Bespoke Proposal →';
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-        // Clear error when user types
-        if (formErrors[name]) {
-            setFormErrors(prev => {
-                const newErrors = { ...prev };
-                delete newErrors[name];
-                return newErrors;
-            });
-        }
-    };
-
-    // Special handler for privacy consent since it has a specific name
-    const handlePrivacyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const checked = e.target.checked;
-        setFormData(prev => ({ ...prev, privacyConsent: checked }));
-        if (checked && formErrors.privacyConsent) {
-            setFormErrors(prev => {
-                const newErrors = { ...prev };
-                delete newErrors.privacyConsent;
-                return newErrors;
-            });
-        }
-    };
-
-    const validateForm = (data = formData) => {
+    const validateForm = (data: typeof formData) => {
         const errors: Record<string, string> = {};
 
         if (!data.name.trim()) errors.name = "This field is required";
@@ -172,68 +111,65 @@ export default function ContactForm({
         return errors;
     };
 
-    // Errore quando si lascia il campo, come in GuideForm. Se lo si lascia con un
-    // clic, l'errore aspetta che il clic finisca: comparendo prima sposterebbe in
-    // basso ciò che sta sotto, e il clic mancherebbe il bersaglio. Col mouse si
-    // aspetta il pointerup; col dito è già passato, e basta setTimeout.
-    const latestData = useRef(formData);
-    useEffect(() => { latestData.current = formData; }, [formData]);
-    const pressing = useRef(false);
-    const afterPress = useRef<(() => void)[]>([]);
+    const { formRef, onPointerDown, fieldId, fieldClass, errorProps, errorMsg, clearError, check } =
+        useFormErrors('contact-form', formData, validateForm);
 
-    const handleBlur = (field: string) => {
-        const show = () => setTimeout(() => {
-            setFormErrors(prev => ({ ...prev, [field]: validateForm(latestData.current)[field] || '' }));
-        });
-        if (pressing.current) afterPress.current.push(show);
-        else show();
+    // Turnstile pesa oltre 1 MB: si carica quando il modulo è a una schermata di
+    // distanza, o al primo focus. Una volta montato resta montato.
+    const [turnstileNeeded, setTurnstileNeeded] = useState(false);
+    useEffect(() => {
+        const form = formRef.current;
+        if (!form) return;
+        const observer = new IntersectionObserver((entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            setTurnstileNeeded(true);
+            observer.disconnect();
+        }, { rootMargin: '100% 0px' });
+        observer.observe(form);
+        return () => observer.disconnect();
+    }, [formRef]);
+
+    // Dopo l'invio il modulo sparisce e la pagina si accorcia: senza questo chi ha
+    // inviato resta più in basso del ringraziamento e vede uno spazio vuoto.
+    const successRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (status !== 'success') return;
+        successRef.current?.focus({ preventScroll: true });
+        successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, [status]);
+
+    const showGroupLabels = isFull;
+
+    const defaultCtaText = isProposal
+        ? 'Plan Your Proposal →'
+        : isCompact
+            ? 'Tell Me About Your Wedding →'
+            : 'Request Your Bespoke Proposal →';
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
+        clearError(name);
     };
 
-    // Se il dito comincia a scorrere la pagina arriva pointercancel, mai pointerup
-    const handlePointerDown = () => {
-        pressing.current = true;
-        const end = () => {
-            window.removeEventListener('pointerup', end);
-            window.removeEventListener('pointercancel', end);
-            pressing.current = false;
-            afterPress.current.splice(0).forEach((show) => show());
-        };
-        window.addEventListener('pointerup', end);
-        window.addEventListener('pointercancel', end);
+    // Special handler for privacy consent since it has a specific name
+    const handlePrivacyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const checked = e.target.checked;
+        setFormData(prev => ({ ...prev, privacyConsent: checked }));
+        if (checked) clearError('privacyConsent');
     };
-
-    const fieldId = (field: string) => `contact-form-${field}`;
-    const fieldClass = (field: string) => (formErrors[field] ? 'fg fg--error' : 'fg');
-    const errorProps = (field: string) => ({
-        onBlur: () => handleBlur(field),
-        'aria-invalid': formErrors[field] ? true : undefined,
-        'aria-describedby': formErrors[field] ? `${fieldId(field)}-error` : undefined,
-    });
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
 
-        // precise validation
-        const errors = validateForm();
-
-        if (Object.keys(errors).length > 0) {
-            setFormErrors(errors);
+        if (!check()) {
             setErrorMessage("Please complete all required fields before submitting");
-            setStatus('error'); // Show general error message at top
-
-            // Il primo errore nell'ordine della pagina: prima il fuoco, poi lo scorrimento
-            const element = Array.from(formRef.current?.querySelectorAll<HTMLElement>('[name]') ?? [])
-                .find((el) => errors[el.getAttribute('name') || '']);
-            if (element) {
-                element.focus({ preventScroll: true });
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
+            setStatus('error');
             return;
         }
 
         setStatus('submitting');
         setErrorMessage('');
-        setFormErrors({});
 
         try {
             const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11);
@@ -325,10 +261,6 @@ export default function ContactForm({
         </label>
     );
 
-    const errorMsg = (field: string) => (
-        formErrors[field] ? <p className="fg-error" id={`${fieldId(field)}-error`}>{formErrors[field]}</p> : null
-    );
-
     const successMessage = (
         <div ref={successRef} tabIndex={-1} style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0', outline: 'none' }}>
             <h3 className="h2">Thank you.</h3>
@@ -342,7 +274,7 @@ export default function ContactForm({
     );
 
     const formContent = (
-        <form onSubmit={handleSubmit} onPointerDown={handlePointerDown} onFocus={() => setTurnstileNeeded(true)} ref={formRef}>
+        <form onSubmit={handleSubmit} onPointerDown={onPointerDown} onFocus={() => setTurnstileNeeded(true)} ref={formRef}>
             {/* ── ABOUT YOU ── */}
             {showGroupLabels && <div className="form-group-label">About you</div>}
 

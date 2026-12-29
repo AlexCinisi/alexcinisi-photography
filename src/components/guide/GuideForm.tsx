@@ -4,6 +4,7 @@ import { useState, FormEvent, useRef, useEffect } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 import { STUDIO_EMAIL } from '@/lib/studio';
 import Button from '@/components/ui/Button';
+import useFormErrors from '@/components/ui/useFormErrors';
 
 interface GuideFormProps {
     heading: string;
@@ -42,56 +43,32 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
     const turnstileWidget = useRef<BoundTurnstileObject | null>(null);
     const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle');
     const [errorMessage, setErrorMessage] = useState('');
-    const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-    const formRef = useRef<HTMLFormElement>(null);
-
-    const validateForm = () => {
+    const validateForm = (data: typeof formData) => {
         const errors: Record<string, string> = {};
-        if (!formData.name.trim()) errors.name = 'Required';
-        if (!formData.email.trim()) {
+        if (!data.name.trim()) errors.name = 'Required';
+        if (!data.email.trim()) {
             errors.email = 'Required';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
             errors.email = 'Check this address';
         }
-        if (!formData.privacyConsent) errors.privacyConsent = 'Please confirm you have read the Privacy Policy';
+        if (!data.privacyConsent) errors.privacyConsent = 'Please confirm you have read the Privacy Policy';
         return errors;
     };
 
-    // Regola 4 di form-behavior-rules.md: validazione in tempo reale.
-    // onBlur e non onChange: correggere mentre si digita interrompe chi scrive.
-    const handleBlur = (field: string) => {
-        const errors = validateForm();
-        setFormErrors((prev) => ({ ...prev, [field]: errors[field] || '' }));
-    };
-
-    // Un errore già visibile sparisce alla prima correzione, non al blur successivo.
-    const clearError = (field: string) => {
-        setFormErrors((prev) => (prev[field] ? { ...prev, [field]: '' } : prev));
-    };
-
-    const fieldClass = (field: string) => (formErrors[field] ? 'fg fg--error' : 'fg');
-
-    const errorMsg = (field: string) => (
-        formErrors[field] ? <p className="fg-error">{formErrors[field]}</p> : null
-    );
+    const { formRef, onPointerDown, fieldId, fieldClass, errorProps, errorMsg, clearError, check } =
+        useFormErrors('guide-form', formData, validateForm);
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
 
-        const errors = validateForm();
-        if (Object.keys(errors).length > 0) {
-            setFormErrors(errors);
+        if (!check()) {
             setStatus('error');
-            const firstErrorField = Object.keys(errors)[0];
-            const element = formRef.current?.querySelector(`[name="${firstErrorField}"]`);
-            if (element) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
         setStatus('submitting');
         setErrorMessage('');
-        setFormErrors({});
 
         try {
             const response = await fetch('/api/subscribe', {
@@ -133,32 +110,32 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
     return (
         <>
         <div className="ads-form-card">
-            <form onSubmit={handleSubmit} ref={formRef}>
+            <form onSubmit={handleSubmit} onPointerDown={onPointerDown} ref={formRef}>
                 <h3>{heading}</h3>
 
                 <div className={fieldClass('name')}>
-                    <label htmlFor="guide-form-name">First name</label>
+                    <label htmlFor={fieldId('name')}>First name</label>
                     <input
                         type="text"
-                        id="guide-form-name"
+                        id={fieldId('name')}
                         name="name"
                         value={formData.name}
                         onChange={(e) => { setFormData({ ...formData, name: e.target.value }); clearError('name'); }}
-                        onBlur={() => handleBlur('name')}
+                        {...errorProps('name')}
                         autoComplete="given-name"
                     />
                     {errorMsg('name')}
                 </div>
 
                 <div className={fieldClass('email')}>
-                    <label htmlFor="guide-form-email">Email address</label>
+                    <label htmlFor={fieldId('email')}>Email address</label>
                     <input
                         type="email"
-                        id="guide-form-email"
+                        id={fieldId('email')}
                         name="email"
                         value={formData.email}
                         onChange={(e) => { setFormData({ ...formData, email: e.target.value }); clearError('email'); }}
-                        onBlur={() => handleBlur('email')}
+                        {...errorProps('email')}
                         autoComplete="email"
                     />
                     {errorMsg('email')}
@@ -203,7 +180,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                             name="privacyConsent"
                             checked={formData.privacyConsent}
                             onChange={(e) => { setFormData({ ...formData, privacyConsent: e.target.checked }); clearError('privacyConsent'); }}
-                            onBlur={() => handleBlur('privacyConsent')}
+                            {...errorProps('privacyConsent')}
                         />
                         <span>
                             I have read the{' '}
@@ -236,7 +213,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                 </Button>
 
                 {status === 'error' && errorMessage && (
-                    <p className="fg-error">{errorMessage}</p>
+                    <p className="fg-error" role="alert">{errorMessage}</p>
                 )}
             </form>
         </div>
