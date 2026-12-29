@@ -6,14 +6,11 @@ const nextConfig: NextConfig = {
         // Ridimensiona la pipeline di Sanity, non Vercel: vedi src/lib/sanity/image-loader.ts
         loader: 'custom',
         loaderFile: './src/lib/sanity/image-loader.ts',
-        // Solo il nostro progetto Sanity: prima passava qualsiasi progetto di cdn.sanity.io.
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: 'cdn.sanity.io',
-                pathname: '/images/th9rzv5a/**',
-            },
-        ],
+        // Nessuna foto passa da /_next/image. Da Next 16 Vercel lo tiene acceso anche con un
+        // loader nostro, e un robot può consumare le 5.000 trasformazioni al mese del piano
+        // gratuito (successo il 23/11): i due elenchi vuoti gli fanno rifiutare tutto.
+        remotePatterns: [],
+        localPatterns: [],
         qualities: [75, 85, 90],
     },
     experimental: {
