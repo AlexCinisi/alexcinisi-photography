@@ -15,6 +15,27 @@ export const testoConLink = (blocco) => (blocco.children ?? []).map((c) => {
   return link ? `${c.text} (→ ${link.href})` : c.text ?? '';
 }).join('');
 
+/** Collega un pezzo che c'è già in un paragrafo: il testo e gli altri segni restano quelli. */
+export function mettiLink(paragrafo, pezzo, href) {
+  if (!/^(https:\/\/|mailto:)[^\s]+$/.test(href)) throw new Error(`link da scrivere intero, con https://: ${href}`);
+  const i = paragrafo.children.findIndex((c) => c.text?.includes(pezzo));
+  const figlio = paragrafo.children[i];
+  if (!figlio) return 'il pezzo passa sopra un grassetto o un link: va collegato in Studio';
+  const definiti = paragrafo.markDefs ?? [];
+  if (definiti.some((m) => m._type === 'link' && figlio.marks?.includes(m._key))) return 'è già dentro un link';
+  const chiave = impronta(`link ${paragrafo._key} ${pezzo} ${href}`);
+  const da = figlio.text.indexOf(pezzo);
+  const parti = [
+    { text: figlio.text.slice(0, da) },
+    { text: pezzo, marks: [...(figlio.marks ?? []), chiave] },
+    { text: figlio.text.slice(da + pezzo.length) },
+  ].filter((p) => p.text);
+  // La prima parte tiene la chiave di prima, le altre ne hanno una nuova
+  paragrafo.children.splice(i, 1, ...parti.map((p, n) => ({ ...figlio, ...p, _key: n ? impronta(`${chiave} ${n}`) : figlio._key })));
+  paragrafo.markDefs = [...definiti, { _key: chiave, _type: 'link', href }];
+  return null;
+}
+
 /** **grassetto**, *corsivo* e [testo](https://…), anche uno dentro l'altro. */
 function inLinea(testo, segni = [], link = []) {
   const pezzi = [];

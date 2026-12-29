@@ -586,3 +586,67 @@ test('una storia aperta da Alex dopo la copia, con lo stesso slug, ferma quella 
   assert.match(uscita, /c'è già/);
   assert.equal(ricevute.length, 0);
 });
+
+test('"link" collega parole che ci sono già, senza cambiare il testo', async () => {
+  const href = 'https://example.com/guida';
+  const prima = structuredClone(lago.get(LOC));
+  assert.equal(await giro(modifiche({ campo: 'venueIntroText[p1]', oggi: 'find they way', link: href })), 0, uscita);
+  assert.match(uscita, /Couples find they way \(→ https:\/\/example\.com\/guida\) here\./);
+  const [p1, p2] = bozza().venueIntroText;
+  const [{ _key: chiave, ...segno }, ...altri] = p1.markDefs;
+  assert.deepEqual([segno, altri], [{ _type: 'link', href }, []]);
+  assert.deepEqual(p1.children.map((c) => [c.text, c.marks]), [['Couples ', []], ['find they way', [chiave]], [' here.', []]]);
+  assert.equal(p1.children[0]._key, 's1');
+  assert.equal(new Set(p1.children.map((c) => c._key)).size, 3);
+  assert.deepEqual(p2, prima.venueIntroText[1]);
+  assert.deepEqual(lago.get(LOC), prima, 'la pagina online non cambia');
+});
+
+test('"link" insieme a una correzione dello stesso paragrafo, anche sulla bozza di Alex', async () => {
+  const voci = () => modifiche(
+    { campo: 'venueIntroText[p2]', oggi: 'ClubTerrasini', nuovo: 'Club Terrasini', parte: true },
+    { campo: 'venueIntroText[p2]', oggi: 'Sea Club', link: 'https://example.com/sea' },
+    { campo: 'venueIntroText[p2]', oggi: ' and ', nuovo: ' or ', parte: true },
+  );
+  const controllaBozza = () => {
+    const { children, markDefs } = bozza().venueIntroText[1];
+    assert.deepEqual(children.map((c) => c.text), ['Sea Club', ' Terrasini or ', 'the garden']);
+    assert.deepEqual(children[2].marks, ['strong', 'l1']);
+    assert.deepEqual(markDefs.map((m) => m.href), ['https://example.com', 'https://example.com/sea']);
+  };
+  assert.equal(await giro(voci()), 0, uscita);
+  controllaBozza();
+  lago.set(`drafts.${LOC}`, { ...structuredClone(lago.get(LOC)), _id: `drafts.${LOC}`, _rev: 'alex' });
+  ricevute = [];
+  assert.equal(await giro(voci(), '--sulla-bozza'), 0, uscita);
+  assert.deepEqual(Object.keys(ricevute[0]), ['patch']);
+  controllaBozza();
+});
+
+test('"link" sbagliati: saltati o fermi', async () => {
+  const href = 'https://example.com/x';
+  const esito = await giro(modifiche(
+    { campo: 'venueIntroText[p2]', oggi: 'the garden', link: href },
+    { campo: 'venueIntroText[p2]', oggi: 'and the', link: href },
+    { campo: 'venueIntroText[p1]', oggi: 'non c\'è', link: href },
+    { campo: 'venueIntroText[p2]', oggi: 'a', link: href },
+    { campo: 'city', oggi: 'Trabia', nuovo: 'Palermo' },
+  ));
+  assert.equal(esito, 2, uscita);
+  assert.equal(uscita.match(/↷ saltata/g).length, 8, 'quattro voci saltate, in prova e in scrivi');
+  assert.deepEqual(bozza().venueIntroText, lago.get(LOC).venueIntroText);
+  lago.delete(`drafts.${LOC}`);
+  ricevute = [];
+  const m = (link, campo = 'venueIntroText[p1]', oggi = 'here') => modifiche({ campo, oggi, link });
+  await fermato(m('/guida'), /scrivere intero/);
+  await fermato(m('javascript:alert(1)'), /scrivere intero/);
+  await fermato(m('https://example.com/a b'), /scrivere intero/);
+  await fermato(m(''), /scrivere intero/);
+  await fermato(m(href, 'city', 'Trabia'), /vale per un paragrafo/);
+  await fermato(m(href, 'venueIntroText[p1]', ''), /le parole da collegare/);
+  await fermato(modifiche({ campo: 'venueIntroText[p1]', oggi: 'here', nuovo: 'there', link: href }), /una sola fra/);
+  await fermato(modifiche(
+    { campo: 'venueIntroText[p1]', oggi: 'here', link: href },
+    { campo: 'venueIntroText[p1]', oggi: 'Couples find they way here.', togli: true },
+  ), /cambiato e tolto/);
+});

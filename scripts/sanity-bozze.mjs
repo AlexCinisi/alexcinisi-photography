@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isDeepStrictEqual, parseEnv } from 'node:util';
 import { createClient } from '@sanity/client';
 import { campi, caricaSchemi, leggiPercorso, regole, scriviPercorso, trovaCampo } from './sanity-bozze-schema.mjs';
-import { documentoNuovo, testoConLink, testoDi } from './sanity-bozze-testo.mjs';
+import { documentoNuovo, mettiLink, testoConLink, testoDi } from './sanity-bozze-testo.mjs';
 
 const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STUDIO = 'https://alexcinisiphotography.com/studio/intent/edit';
@@ -127,8 +127,8 @@ export function applica(documento, tipo, voce) {
   if (parti[0].nome === 'slug') throw new Error(`${voce.campo}: cambiare lo slug vuole un redirect nel codice, non si fa da qui`);
   const { definizione, valore, genitore } = trovaCampo(tipo, documento, parti);
   if (!('oggi' in voce)) throw new Error(`${voce.campo}: manca "oggi"`);
-  const azioni = ['nuovo', 'svuota', 'togli'].filter((k) => k in voce);
-  if (azioni.length !== 1) throw new Error(`${voce.campo}: serve una sola fra "nuovo", "svuota" e "togli"`);
+  const azioni = ['nuovo', 'svuota', 'togli', 'link'].filter((k) => k in voce);
+  if (azioni.length !== 1) throw new Error(`${voce.campo}: serve una sola fra "nuovo", "svuota", "togli" e "link"`);
   const ultimo = parti.at(-1);
   const percorso = scriviPercorso(parti);
   if ('nuovo' in voce && (typeof voce.nuovo !== 'string' || (!voce.parte && !voce.nuovo.trim()))) throw new Error(`${voce.campo}: "nuovo" dev'essere un testo, non vuoto; per svuotare usa "svuota"`);
@@ -140,6 +140,18 @@ export function applica(documento, tipo, voce) {
     const elenco = trovaCampo(tipo, documento, parti.slice(0, -1)).valore;
     elenco.splice(elenco.indexOf(valore), 1);
     return { unset: percorso, prima: blocco(definizione, valore) ? testoDi(valore) : JSON.stringify(valore), dopo: null, definizione };
+  }
+
+  if ('link' in voce) {
+    if (!blocco(definizione, valore)) throw new Error(`${voce.campo}: "link" vale per un paragrafo`);
+    if (typeof voce.link !== 'string' || typeof voce.oggi !== 'string' || !voce.oggi.trim()) throw new Error(`${voce.campo}: "link" vuole un indirizzo, e in "oggi" le parole da collegare`);
+    if (definizione.marks?.annotations && !definizione.marks.annotations.some((a) => a.name === 'link')) throw new Error(`${voce.campo}: qui lo schema non prevede link`);
+    const intero = testoDi(valore);
+    // Le parole devono esserci una volta sola, come per "parte"
+    sostituisci(intero, voce.oggi, voce.oggi);
+    const motivo = mettiLink(valore, voce.oggi, voce.link);
+    if (motivo) throw salta(motivo);
+    return { set: [`${percorso}.children`, valore.children], paragrafo: percorso, valore, link: true, prima: intero, dopo: testoDi(valore), mostra: testoConLink(valore), definizione };
   }
 
   if (blocco(definizione, valore)) {
@@ -158,7 +170,7 @@ export function applica(documento, tipo, voce) {
       figlio.text = voce.nuovo;
     }
     if (!testoDi(valore).trim()) throw new Error(`${voce.campo}: il paragrafo resterebbe vuoto; per toglierlo usa "togli"`);
-    return { set: [`${percorso}.children[_key=="${figlio._key}"].text`, figlio.text], prima: intero, dopo: testoDi(valore), definizione };
+    return { set: [`${percorso}.children[_key=="${figlio._key}"].text`, figlio.text], paragrafo: percorso, valore, prima: intero, dopo: testoDi(valore), definizione };
   }
 
   if (!TIPI_TESTO.includes(definizione.type)) throw new Error(`${voce.campo}: si cambiano solo i testi, qui c'è "${definizione.type}"`);
@@ -385,6 +397,7 @@ async function pianifica(file, sullaBozza, amb) {
         if (!tipo) throw new Error(`tipo sconosciuto: ${base._type}`);
         Object.assign(piano, { tipo: base._type, base, pubblicato, set: {}, unset: [] });
         const lavoro = structuredClone(base);
+        const conLink = new Set();
         for (const voce of modifiche) {
           // Ogni voce lavora su una copia: se si salta, non lascia niente a metà
           const tentativo = structuredClone(lavoro);
@@ -394,6 +407,13 @@ async function pianifica(file, sullaBozza, amb) {
             Object.assign(lavoro, tentativo);
             if (esito.set) piano.set[esito.set[0]] = esito.set[1];
             else piano.unset.push(esito.unset);
+            if (esito.link) conLink.add(esito.paragrafo);
+            if (conLink.has(esito.paragrafo)) {
+              // Un link divide il testo in pezzi: del paragrafo si scrive l'elenco intero, non il singolo pezzo
+              for (const k of Object.keys(piano.set)) if (k.startsWith(`${esito.paragrafo}.children[`)) delete piano.set[k];
+              piano.set[`${esito.paragrafo}.children`] = esito.valore.children;
+              piano.set[`${esito.paragrafo}.markDefs`] = esito.valore.markDefs;
+            }
             piano.voci.push({ campo: voce.campo, ...esito });
           } catch (errore) {
             if (errore.salta) piano.saltate.push(`${voce.campo}: ${errore.message}`);

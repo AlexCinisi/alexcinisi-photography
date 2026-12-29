@@ -26,6 +26,7 @@ I file con le modifiche stanno in `.sanity-bozze/`, che git ignora. Il repo è p
       { "campo": "metaTitle", "oggi": "Testo di oggi", "nuovo": "Testo nuovo" },
       { "campo": "faqs[a1b2c3].answer", "oggi": "avaible", "nuovo": "available", "parte": true },
       { "campo": "pillars[a1b2c3].quote", "oggi": "Testo di oggi", "svuota": true },
+      { "campo": "seoContent[a1b2c3]", "oggi": "my venue guides", "link": "https://example.com/pagina" },
       { "campo": "faqs[d4e5f6]", "oggi": { "question": "Domanda", "answer": "Risposta" }, "togli": true }
     ]
   }
@@ -35,6 +36,7 @@ I file con le modifiche stanno in `.sanity-bozze/`, che git ignora. Il repo è p
 - Fra parentesi quadre c'è la `_key` dell'elemento, che si legge nella copia.
 - `oggi` è obbligatorio. Se in Sanity c'è altro, la voce si salta e viene detto. Per un campo vuoto si scrive `""`.
 - `parte` cambia solo quel pezzo di testo, che deve comparire una volta sola. Nei paragrafi salva grassetti e link.
+- `link` collega parole che ci sono già in un paragrafo, scritte in `oggi`: devono comparire una volta sola e non essere già in un link. Il testo non cambia. L'indirizzo si scrive intero.
 - In `togli`, `oggi` è il testo intero, per un paragrafo. Per gli altri elementi può essere il riferimento della foto o alcuni campi.
 
 ## Un documento nuovo: un file `.md`
