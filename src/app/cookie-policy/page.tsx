@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
+import { STUDIO_EMAIL } from '@/lib/studio'
 
 export const metadata: Metadata = {
   title: 'Cookie Policy',
@@ -151,7 +152,7 @@ export default function CookiePolicyPage() {
             <p>For any questions about this Cookie Policy, please contact:</p>
             <p>
               Alex Cinisi Photography<br />
-              Email: <a href="mailto:info@alexcinisiphotography.com">info@alexcinisiphotography.com</a><br />
+              Email: <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a><br />
               Address: Via Enrico Fermi, 45 — 90010 Ficarazzi (PA), Italy
             </p>
 

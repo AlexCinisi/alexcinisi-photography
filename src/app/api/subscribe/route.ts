@@ -5,6 +5,7 @@ import { subscribeRatelimit } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { isAllowedOrigin } from '@/lib/origin-guard';
 import { escapeHtml } from '@/lib/escape-html';
+import { STUDIO_EMAIL, STUDIO_SENDER } from '@/lib/studio';
 import { containsWebAddress } from '@/lib/web-address';
 
 const resend = process.env.RESEND_API_KEY
@@ -16,8 +17,8 @@ const resend = process.env.RESEND_API_KEY
 const GUIDE_URL = 'https://alexcinisiphotography.com/guide-pdf';
 
 const OWNER = {
-  from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
-  to: ['info@alexcinisiphotography.com'],
+  from: STUDIO_SENDER,
+  to: [STUDIO_EMAIL],
 };
 
 // Nei log va solo il tipo di errore: il messaggio può contenere i dati di chi scrive.

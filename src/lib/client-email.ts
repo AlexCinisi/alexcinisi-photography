@@ -1,4 +1,5 @@
 import { escapeHtml } from '@/lib/escape-html';
+import { STUDIO_EMAIL } from '@/lib/studio';
 import { containsWebAddress } from '@/lib/web-address';
 
 // La conferma automatica alla coppia. Testo approvato da Alex il 28/12/2026.
@@ -41,7 +42,7 @@ const signatureHtml = `<table role="presentation" cellpadding="0" cellspacing="0
 <tr><td style="padding:0 0 6px;"><span style="font-size:16px;letter-spacing:4px;color:#1e1d1b;">ALEX&nbsp;CINISI</span></td></tr>
 <tr><td style="padding:0 0 10px;border-bottom:1px solid #b8a88a;"><span style="font-size:11px;letter-spacing:2px;color:#7a7672;">WEDDING PHOTOGRAPHER&nbsp;· SICILY&nbsp;&amp;&nbsp;WORLDWIDE</span></td></tr>
 <tr><td style="padding:10px 0 2px;"><a href="${SITE_URL}" style="${signatureLink}">alexcinisiphotography.com</a></td></tr>
-<tr><td style="padding:0 0 2px;"><a href="mailto:info@alexcinisiphotography.com" style="${signatureLink}">info@alexcinisiphotography.com</a></td></tr>
+<tr><td style="padding:0 0 2px;"><a href="mailto:${STUDIO_EMAIL}" style="${signatureLink}">${STUDIO_EMAIL}</a></td></tr>
 <tr><td style="padding:0 0 10px;"><a href="https://www.instagram.com/alexcinisi" style="${signatureLink}">@alexcinisi</a>&nbsp;<span style="font-size:12px;color:#7a7672;">&nbsp;·&nbsp;Palermo, Sicilia</span></td></tr>
 <tr><td style="padding:0;"><span style="font-size:11px;letter-spacing:1.5px;color:#b8a88a;">PUBLISHED IN VOGUE&nbsp;ITALIA&nbsp;· LE&nbsp;POINT&nbsp;· MARIE&nbsp;CLAIRE&nbsp;· L’OFFICIEL</span></td></tr>
 </table>
@@ -49,7 +50,7 @@ const signatureHtml = `<table role="presentation" cellpadding="0" cellspacing="0
 const signatureText = `ALEX CINISI
 WEDDING PHOTOGRAPHER · SICILY & WORLDWIDE
 ${SITE_URL}
-info@alexcinisiphotography.com
+${STUDIO_EMAIL}
 @alexcinisi · Palermo, Sicilia
 PUBLISHED IN VOGUE ITALIA · LE POINT · MARIE CLAIRE · L’OFFICIEL`;
 

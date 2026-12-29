@@ -7,6 +7,7 @@ import { isAllowedOrigin } from '@/lib/origin-guard';
 import { clientEmail } from '@/lib/client-email';
 import { ownerEmail } from '@/lib/owner-email';
 import { sendMetaLeadEvent, extractMetaCookies } from '@/lib/meta-capi';
+import { STUDIO_EMAIL, STUDIO_SENDER } from '@/lib/studio';
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -167,8 +168,8 @@ export async function POST(request: Request) {
     });
 
     const ownerMessage = {
-      from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
-      to: ['info@alexcinisiphotography.com'],
+      from: STUDIO_SENDER,
+      to: [STUDIO_EMAIL],
       replyTo: data.email,
       subject,
       html,
@@ -184,7 +185,7 @@ export async function POST(request: Request) {
 
     // 2. Auto-reply to Client
     const clientEmailPromise = sendSecondaryEmail(resend, 'Auto-reply', {
-      from: 'Alex Cinisi Photography <info@alexcinisiphotography.com>',
+      from: STUDIO_SENDER,
       to: [data.email],
       ...clientEmail(data),
     });

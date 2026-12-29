@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
+import { STUDIO_EMAIL } from '@/lib/studio';
 
 interface NavProps {
     logo?: any;
@@ -108,7 +109,7 @@ export default function Nav({ logo }: NavProps) {
                 </div>
                 <div className="menu-footer">
                     <a href="https://www.instagram.com/alexcinisi" target="_blank" rel="noopener noreferrer">Instagram</a>
-                    <a href="mailto:info@alexcinisiphotography.com">Email</a>
+                    <a href={`mailto:${STUDIO_EMAIL}`}>Email</a>
                     <Link href="/privacy" onClick={closeMenu}>Privacy</Link>
                 </div>
             </div>

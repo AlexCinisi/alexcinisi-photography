@@ -14,11 +14,6 @@ export const revalidate = 3600;
 const DEFAULTS = {
   title: "Let's Start The Conversation.",
   subtitle: 'Every love story begins with a hello. Tell me about your wedding — I reply personally to every enquiry, usually within one working day.',
-  email: 'info@alexcinisiphotography.com',
-  responseTime: 'Usually within one working day',
-  studio: 'Palermo, Sicily',
-  languages: 'Italian · English',
-  instagram: '@alexcinisi',
 };
 
 export async function generateMetadata(): Promise<Metadata> {

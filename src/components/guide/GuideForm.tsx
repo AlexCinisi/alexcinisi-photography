@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, useRef, useEffect } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
+import { STUDIO_EMAIL } from '@/lib/studio';
 
 interface GuideFormProps {
     heading: string;
@@ -118,7 +119,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
             setTurnstileToken('');
             turnstileWidget.current?.reset();
             setStatus('error');
-            setErrorMessage('Something went wrong. Please try again, or email me directly at info@alexcinisiphotography.com');
+            setErrorMessage(`Something went wrong. Please try again, or email me directly at ${STUDIO_EMAIL}`);
         }
     };
 

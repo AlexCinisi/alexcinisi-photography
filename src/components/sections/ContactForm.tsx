@@ -6,6 +6,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import { STUDIO_EMAIL } from '@/lib/studio';
 
 const HOW_FOUND_OPTIONS = [
     'Google',
@@ -310,7 +311,7 @@ export default function ContactForm({
             setTurnstileToken('');
             turnstileWidget.current?.reset();
             setStatus('error');
-            setErrorMessage('Something went wrong. Please try again, or email me directly at info@alexcinisiphotography.com');
+            setErrorMessage(`Something went wrong. Please try again, or email me directly at ${STUDIO_EMAIL}`);
         }
     };
 
@@ -569,7 +570,7 @@ export default function ContactForm({
                             <div className="cd">
                                 <span className="cd-lbl">Email</span>
                                 <span className="cd-val">
-                                    <a href="mailto:info@alexcinisiphotography.com" style={{ color: 'inherit', textDecoration: 'none' }}>info@alexcinisiphotography.com</a>
+                                    <a href={`mailto:${STUDIO_EMAIL}`} style={{ color: 'inherit', textDecoration: 'none' }}>{STUDIO_EMAIL}</a>
                                 </span>
                             </div>
                             <div className="cd">

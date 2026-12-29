@@ -6,6 +6,7 @@ import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
 import { COLLECTION_FALLBACK, priceDigits } from '@/lib/collection'
+import { STUDIO_EMAIL } from '@/lib/studio'
 
 const buildBusinessSchema = (logoUrl?: string) => ({
     "@context": "https://schema.org",
@@ -19,7 +20,7 @@ const buildBusinessSchema = (logoUrl?: string) => ({
     logo: logoUrl || "https://cdn.sanity.io/files/th9rzv5a/production/c615aea6fdf3b112e5b493a517e56ad26ab9cc00.svg",
     founder: { "@id": "https://alexcinisiphotography.com/#alex" },
     telephone: "+393271249998",
-    email: "info@alexcinisiphotography.com",
+    email: STUDIO_EMAIL,
     address: {
         "@type": "PostalAddress",
         addressLocality: "Palermo",
