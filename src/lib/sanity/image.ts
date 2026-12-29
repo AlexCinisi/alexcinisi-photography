@@ -1,7 +1,10 @@
 import { createImageUrlBuilder } from '@sanity/image-url'
-import { client as sanityClient } from './client'
 
-const builder = createImageUrlBuilder(sanityClient)
+// Solo progetto e dataset: importare qui il client di Sanity lo porterebbe nel browser, circa 40 KB
+const builder = createImageUrlBuilder({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+})
 
 export function urlFor(source: any) {
   if (!source?.asset) {
