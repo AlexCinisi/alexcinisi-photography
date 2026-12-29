@@ -17,6 +17,8 @@ Sito luxury wedding photography, pubblico USA/UK/AU. Custom CSS (NO Tailwind). S
 ## Design system
 Palette **chiusa a 12 token** in `:root`: non aggiungerne. `--error`, un rosso scuro, serve solo agli errori dei moduli, insieme al bordo a 2px e alla frase. Font: Jost 300 testo corrente, Red Hat Display per il display, Bodoni Moda italic è l'unico corsivo, caricato solo al peso 400. 3:4 dominante; proporzioni per componente, hover e movimento (§10) in `../vault/03-Resources/design-system.md`; heroTextDark per hero chiari; `.hero` vuole un'immagine Sanity reale. Titoli sezione: SectionHead/.sec-title. `.ads-h2` è deprecata, tranne nella landing della guida; le altre classi `ads-*` restano.
 
+**Componenti:** quello che serve in due posti e deve restare uguale si scrive una volta, in `src/components/ui/` o `src/lib/`. Ci sono già `Button` (quattro tipi), `SectionHead` per i titoli nuovi, `JsonLd` con `lib/schema.ts` per i dati per Google, `HeroImage`, `useFormErrors`. ESLint ferma pulsanti e dati per Google scritti a mano. I titoli vecchi con `.h2-lg` e le landing `/ads` spente restano come sono.
+
 > I fatti sul CSS non si leggono qui: `npm run ds:check` li interroga, e questa riga è solo un orientamento. Se le due cose divergono, vince il CSS.
 
 ## Copy
