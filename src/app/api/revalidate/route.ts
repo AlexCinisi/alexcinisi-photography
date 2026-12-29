@@ -3,13 +3,20 @@ import { after, NextResponse, type NextRequest } from 'next/server';
 import { parseBody } from 'next-sanity/webhook';
 import { SANITY_TAG } from '@/lib/sanity/client';
 
+// Hanno testi in Sanity ma non stanno nella sitemap
+const FUORI_SITEMAP = ['/sicily-wedding-guide', '/guide-confirmed'];
+
 // Una visita fa rifare la pagina. La facciamo noi, così chi arriva dopo trova il testo nuovo.
 async function visitaLePagine(sito: string) {
-  // Il tempo che le pagine risultino vecchie ovunque
-  await new Promise((fatto) => setTimeout(fatto, 1000));
+  const attesa = () => new Promise((fatto) => setTimeout(fatto, 2000));
   const leggi = async (percorso: string) => (await fetch(sito + percorso)).text();
+
+  await attesa(); // che le pagine risultino vecchie ovunque
+  await leggi('/sitemap.xml'); // è ancora quella di prima, ma fa partire la nuova
+  await attesa();
   const indirizzi = (await leggi('/sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g);
-  await Promise.allSettled([...indirizzi].map(([, url]) => leggi(new URL(url).pathname)));
+  const pagine = [...indirizzi].map(([, url]) => new URL(url).pathname);
+  await Promise.allSettled([...FUORI_SITEMAP, ...pagine].map(leggi));
 }
 
 // Sanity chiama qui a ogni pubblicazione. Le pagine si rifanno tutte insieme: una storia
