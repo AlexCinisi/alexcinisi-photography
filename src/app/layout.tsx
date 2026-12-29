@@ -21,7 +21,7 @@ const bodoniModa = Bodoni_Moda({
     variable: "--font-bodoni",
     subsets: ["latin"],
     weight: ["400"],
-    style: ["normal", "italic"],
+    style: ["italic"],
     display: "swap",
 });
 
