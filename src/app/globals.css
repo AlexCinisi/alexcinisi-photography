@@ -23,8 +23,22 @@
   --type-h1: clamp(2.6rem, 5vw, 4.6rem);
   --type-h2: clamp(3rem, 5vw, 4.8rem);
   --type-h3: clamp(1.5rem, 2.5vw, 2.1rem);
-  --type-h4: 1.15rem;
   --lh-display: 1.04;
+
+  /* — Testi e titoletti: il numero è la misura in px sul computer —
+     Sopra i 22 px ci sono solo titoli e numeri, con misure loro. Le spaziature delle
+     scritte fino a 12 px sono in rem, così restano uguali se cambia la misura. */
+  --type-10: .625rem;
+  --type-11: .6875rem;
+  --type-12: .75rem;
+  --type-13: .8125rem;
+  --type-14: .875rem;
+  --type-15: .9375rem;
+  --type-16: 1rem;
+  --type-17: 1.0625rem;
+  --type-18: 1.125rem;
+  --type-20: 1.25rem;
+  --type-22: 1.375rem;
 }
 
 /* --- RESET --- */
@@ -52,8 +66,8 @@ body {
 .f-label {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-size: var(--type-12);
+  letter-spacing: .202rem;
   text-transform: uppercase;
   color: var(--charcoal);
   display: flex;
@@ -136,9 +150,9 @@ h2 em {
    cambia: tutti ricevono già una misura da una regola più specifica. Questa vale
    solo per un h3 futuro scritto nudo.
    `--type-h3` è una scelta, non un default: è il token del suo livello e tiene la
-   simmetria con `h1`/`--type-h1`. L'alternativa considerata era `--type-h4`
-   (1,15rem), più vicina ai 13-22px degli h3 reali, che vivono tutti dentro un
-   componente. Se un h3 nudo dovrà stare in quella fascia, è una parola sola. */
+   simmetria con `h1`/`--type-h1`. L'alternativa considerata era `--type-18`, più
+   vicina ai 13-22px degli h3 reali, che vivono tutti dentro un componente. Se un
+   h3 nudo dovrà stare in quella fascia, è una parola sola. */
 h3 {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
@@ -185,7 +199,7 @@ nav.scrolled .nav-logo img {
   align-items: center;
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .8rem;
+  font-size: var(--type-13);
   letter-spacing: .32em;
   text-transform: uppercase;
   color: var(--ink);
@@ -207,9 +221,9 @@ nav.scrolled .nav-logo img {
 }
 
 .nav-cta {
-  font-size: .68rem;
+  font-size: var(--type-11);
   font-weight: 400;
-  letter-spacing: .2em;
+  letter-spacing: .136rem;
   text-transform: uppercase;
   color: var(--white);
   background: var(--ink);
@@ -385,8 +399,8 @@ nav.scrolled .nav-logo img {
 }
 
 .menu-footer a {
-  font-size: .6rem;
-  letter-spacing: .22em;
+  font-size: var(--type-10);
+  letter-spacing: .132rem;
   text-transform: uppercase;
   color: var(--charcoal);
   text-decoration: none;
@@ -480,7 +494,7 @@ nav.scrolled .nav-logo img {
 }
 
 .hero-sub {
-  font-size: .92rem;
+  font-size: var(--type-15);
   line-height: 1.85;
   color: rgba(250, 250, 248, .7);
   max-width: 480px;
@@ -585,9 +599,9 @@ nav.scrolled .nav-logo img {
   background: var(--ink);
   color: var(--white);
   text-decoration: none;
-  font-size: .72rem;
+  font-size: var(--type-12);
   font-weight: 400;
-  letter-spacing: .22em;
+  letter-spacing: .158rem;
   text-transform: uppercase;
   padding: 16px 36px;
   transition: background .25s, transform .25s, color .25s;
@@ -599,7 +613,7 @@ nav.scrolled .nav-logo img {
 }
 
 .btn-text {
-  font-size: .78rem;
+  font-size: var(--type-13);
   font-weight: 400;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -644,8 +658,8 @@ nav.scrolled .nav-logo img {
 }
 
 .trust-l {
-  font-size: .66rem;
-  letter-spacing: .14em;
+  font-size: var(--type-11);
+  letter-spacing: .092rem;
   text-transform: uppercase;
   color: var(--charcoal);
   line-height: 1.45;
@@ -740,8 +754,8 @@ nav.scrolled .nav-logo img {
 .press-bar-text span {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
+  font-size: var(--type-11);
+  letter-spacing: .15rem;
   text-transform: uppercase;
   color: var(--charcoal);
   transition: color 0.3s;
@@ -908,7 +922,7 @@ nav.scrolled .nav-logo img {
 }
 
 .about-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -965,21 +979,21 @@ nav.scrolled .nav-logo img {
 }
 
 .trait-val {
-  font-size: 1.2rem;
+  font-size: var(--type-20);
   font-weight: 300;
   color: var(--accent);
   letter-spacing: -.02em;
 }
 
 .trait-lbl {
-  font-size: .58rem;
-  letter-spacing: .2em;
+  font-size: var(--type-10);
+  letter-spacing: .116rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
 }
 
 .manifesto-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -1042,22 +1056,22 @@ nav.scrolled .nav-logo img {
 
 .pillar h3,
 .step h3 {
-  font-size: 1.1rem;
+  font-size: var(--type-18);
   margin-bottom: 12px;
 }
 
 .vd-item h3 {
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   margin-bottom: 10px;
 }
 
 .enhancements-box h3 {
-  font-size: 1rem;
+  font-size: var(--type-16);
   margin-bottom: 18px;
 }
 
 .pillar p {
-  font-size: .83rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
 }
@@ -1066,7 +1080,7 @@ nav.scrolled .nav-logo img {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: .82rem;
+  font-size: var(--type-13);
   line-height: 1.6;
   color: var(--accent-dk);
   margin-top: 20px;
@@ -1085,8 +1099,8 @@ nav.scrolled .nav-logo img {
 .portfolio-masonry .sec-head .f-label {
   font-family: 'Jost', sans-serif;
   font-weight: 300;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: var(--type-12);
+  letter-spacing: .158rem;
   color: rgba(250, 250, 248, 0.5);
   justify-content: center;
 }
@@ -1225,7 +1239,7 @@ nav.scrolled .nav-logo img {
   font-weight: 400;
 }
 .about-hero-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -1250,7 +1264,7 @@ nav.scrolled .nav-logo img {
   justify-content: center;
 }
 .about-philosophy-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -1282,7 +1296,7 @@ nav.scrolled .nav-logo img {
 .about-film-copy .f-label::before { background: var(--accent); }
 .about-film-copy p {
   color: rgba(250, 250, 248, 0.8);
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   margin-bottom: 14px;
   max-width: 480px;
@@ -1307,7 +1321,7 @@ nav.scrolled .nav-logo img {
   justify-content: center;
 }
 .about-credentials-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -1338,8 +1352,8 @@ nav.scrolled .nav-logo img {
 .press-line span {
   font-family: 'Jost', sans-serif;
   font-weight: 400;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
+  font-size: var(--type-10);
+  letter-spacing: .136rem;
   text-transform: uppercase;
   color: var(--charcoal);
 }
@@ -1354,15 +1368,15 @@ nav.scrolled .nav-logo img {
   margin-bottom: 20px;
 }
 .about-cta-bridge p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   max-width: 520px;
   margin: 0 auto 36px;
 }
 .about-cta-bridge .response-time {
-  font-size: .72rem;
-  letter-spacing: .18em;
+  font-size: var(--type-12);
+  letter-spacing: .13rem;
   text-transform: uppercase;
   color: var(--accent);
   margin-top: 16px;
@@ -1467,7 +1481,7 @@ nav.scrolled .nav-logo img {
 }
 
 .tcard-flag {
-  font-size: 1.35rem;
+  font-size: var(--type-22);
   margin-bottom: 14px;
   display: block;
 }
@@ -1480,7 +1494,7 @@ nav.scrolled .nav-logo img {
 
 .tcard-stars span {
   color: var(--ink);
-  font-size: .7rem;
+  font-size: var(--type-11);
   letter-spacing: 2px;
 }
 
@@ -1488,15 +1502,15 @@ nav.scrolled .nav-logo img {
   font-family: var(--font-bodoni), 'Bodoni Moda', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.72;
   color: var(--ink);
   margin-bottom: 24px;
 }
 
 .tcard-auth strong {
-  font-size: .6rem;
-  letter-spacing: .22em;
+  font-size: var(--type-10);
+  letter-spacing: .132rem;
   text-transform: uppercase;
   color: var(--ink);
   font-weight: 400;
@@ -1505,7 +1519,7 @@ nav.scrolled .nav-logo img {
 }
 
 .tcard-auth span {
-  font-size: .74rem;
+  font-size: var(--type-12);
   color: var(--charcoal);
 }
 
@@ -1538,7 +1552,7 @@ nav.scrolled .nav-logo img {
 }
 
 .stories-intro-description p {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   font-weight: 400;
   letter-spacing: 0.35em;
   text-transform: uppercase;
@@ -1550,7 +1564,7 @@ nav.scrolled .nav-logo img {
 .stories-intro-cta-link {
   display: inline-block;
   margin-top: 48px;
-  font-size: 0.78rem;
+  font-size: var(--type-13);
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1629,9 +1643,9 @@ nav.scrolled .nav-logo img {
 
 /* Reuse existing card text styles */
 .story-card-h-copy .story-card-badge {
-  font-size: 0.68rem;
+  font-size: var(--type-11);
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: .122rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
 }
@@ -1648,17 +1662,17 @@ nav.scrolled .nav-logo img {
 }
 
 .story-card-h-copy .story-card-venue {
-  font-size: 0.72rem;
+  font-size: var(--type-12);
   font-weight: 300;
-  letter-spacing: 0.14em;
+  letter-spacing: .101rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
 }
 
 .story-card-h-copy .story-card-cta {
-  font-size: 0.72rem;
+  font-size: var(--type-12);
   font-weight: 400;
-  letter-spacing: 0.18em;
+  letter-spacing: .13rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .55);
   text-decoration: none;
@@ -1729,7 +1743,7 @@ nav.scrolled .nav-logo img {
 }
 
 .film-copy p {
-  font-size: .88rem;
+  font-size: var(--type-14);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -1784,8 +1798,8 @@ nav.scrolled .nav-logo img {
 }
 
 .price-eye {
-  font-size: .58rem;
-  letter-spacing: .3em;
+  font-size: var(--type-10);
+  letter-spacing: .174rem;
   text-transform: uppercase;
   color: var(--charcoal);
 }
@@ -1799,7 +1813,7 @@ nav.scrolled .nav-logo img {
 }
 
 .price-rng {
-  font-size: .78rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
 }
 
@@ -1810,7 +1824,7 @@ nav.scrolled .nav-logo img {
 .includes li {
   padding: 11px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: .82rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
   line-height: 1.6;
   display: flex;
@@ -1834,7 +1848,7 @@ nav.scrolled .nav-logo img {
 }
 
 .enhancements-box p {
-  font-size: .8rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
   line-height: 1.75;
   margin-bottom: 18px;
@@ -1843,7 +1857,7 @@ nav.scrolled .nav-logo img {
 .e-item {
   padding: 9px 0;
   border-bottom: 1px solid rgba(17, 17, 16, .06);
-  font-size: .78rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
 }
 
@@ -1871,8 +1885,8 @@ nav.scrolled .nav-logo img {
   font-family: 'Jost', sans-serif;
   font-weight: 300;
   font-style: normal;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: var(--type-12);
+  letter-spacing: .158rem;
   text-transform: uppercase;
   color: var(--charcoal);
 }
@@ -1908,7 +1922,7 @@ nav.scrolled .nav-logo img {
 }
 
 .step p {
-  font-size: .83rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
 }
@@ -1917,7 +1931,7 @@ nav.scrolled .nav-logo img {
 
 .trait-val {
   font-weight: 400;
-  font-size: .92rem;
+  font-size: var(--type-15);
   letter-spacing: -.01em;
   color: var(--ink);
   display: block;
@@ -1925,8 +1939,8 @@ nav.scrolled .nav-logo img {
 }
 
 .trait-lbl {
-  font-size: .52rem;
-  letter-spacing: .22em;
+  font-size: var(--type-10);
+  letter-spacing: .114rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
 }
@@ -1976,7 +1990,7 @@ nav.scrolled .nav-logo img {
 /* Text elements */
 .loc-card-city {
   font-weight: 400;
-  font-size: 1.15rem;
+  font-size: var(--type-18);
   letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: 6px;
@@ -1985,7 +1999,7 @@ nav.scrolled .nav-logo img {
   transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .loc-card-venues {
-  font-size: 0.82rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
   line-height: 1.7;
   max-width: 280px;
@@ -1994,8 +2008,8 @@ nav.scrolled .nav-logo img {
   transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .loc-card-link {
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  font-size: var(--type-11);
+  letter-spacing: .136rem;
   text-transform: uppercase;
   color: var(--charcoal);
   margin-top: auto;
@@ -2069,7 +2083,7 @@ nav.scrolled .nav-logo img {
 }
 
 .avail-inner>div>p {
-  font-size: .87rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
   max-width: 400px;
@@ -2121,14 +2135,14 @@ nav.scrolled .nav-logo img {
 }
 
 .avail-st {
-  font-size: .78rem;
+  font-size: var(--type-13);
   color: var(--charcoal);
   line-height: 1.5;
 }
 
 .avail-st span {
   display: block;
-  font-size: .7rem;
+  font-size: var(--type-11);
   color: var(--charcoal);
   margin-top: 2px;
 }
@@ -2153,7 +2167,7 @@ nav.scrolled .nav-logo img {
 }
 
 .contact-left p {
-  font-size: .87rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -2172,8 +2186,8 @@ nav.scrolled .nav-logo img {
 }
 
 .cd-lbl {
-  font-size: .58rem;
-  letter-spacing: .25em;
+  font-size: var(--type-10);
+  letter-spacing: .145rem;
   text-transform: uppercase;
   color: var(--charcoal);
   min-width: 90px;
@@ -2181,7 +2195,7 @@ nav.scrolled .nav-logo img {
 }
 
 .cd-val {
-  font-size: .84rem;
+  font-size: var(--type-14);
   color: var(--charcoal);
 }
 
@@ -2214,8 +2228,8 @@ form {
 }
 
 label {
-  font-size: .58rem;
-  letter-spacing: .25em;
+  font-size: var(--type-10);
+  letter-spacing: .145rem;
   text-transform: uppercase;
   color: var(--charcoal);
 }
@@ -2228,7 +2242,7 @@ textarea {
   border: 1px solid var(--rule);
   color: var(--ink);
   font-weight: 300;
-  font-size: .85rem;
+  font-size: var(--type-14);
   padding: 13px 15px;
   outline: none;
   transition: border-color .25s, background .25s;
@@ -2282,7 +2296,7 @@ textarea {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: .72rem;
+  font-size: var(--type-12);
   color: var(--charcoal);
   line-height: 1.6;
   cursor: pointer;
@@ -2315,8 +2329,8 @@ textarea {
   color: var(--white);
   border: none;
   font-weight: 400;
-  font-size: .7rem;
-  letter-spacing: .26em;
+  font-size: var(--type-11);
+  letter-spacing: .182rem;
   text-transform: uppercase;
   padding: 17px;
   cursor: pointer;
@@ -2338,7 +2352,7 @@ textarea {
 
 /* Frase in minuscolo: in maiuscoletto si confondeva con le etichette */
 .fg-error {
-  font-size: .9rem;
+  font-size: var(--type-15);
   font-weight: 400;
   line-height: 1.4;
   color: var(--error);
@@ -2363,7 +2377,7 @@ textarea {
 }
 
 .final-cta-inner p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   color: rgba(250, 250, 248, .5);
   max-width: 490px;
   margin: 0 auto 44px;
@@ -2386,8 +2400,8 @@ footer {
 
 .footer-logo {
   font-weight: 300;
-  font-size: .76rem;
-  letter-spacing: .3em;
+  font-size: var(--type-12);
+  letter-spacing: .228rem;
   text-transform: uppercase;
   color: var(--off-white);
   text-decoration: none;
@@ -2402,7 +2416,7 @@ footer {
 }
 
 .footer-copy {
-  font-size: .68rem;
+  font-size: var(--type-11);
   color: rgba(250, 250, 248, .6);
 }
 
@@ -2413,8 +2427,8 @@ footer {
 }
 
 .footer-links a {
-  font-size: .6rem;
-  letter-spacing: .18em;
+  font-size: var(--type-10);
+  letter-spacing: .108rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
   text-decoration: none;
@@ -2472,8 +2486,8 @@ footer {
   align-items: center;
   gap: 14px;
   color: var(--mid);
-  font-size: .68rem;
-  letter-spacing: .2em;
+  font-size: var(--type-11);
+  letter-spacing: .136rem;
   text-transform: uppercase;
   opacity: .35;
 }
@@ -2499,9 +2513,9 @@ footer {
   background: var(--ink);
   color: var(--white);
   text-decoration: none;
-  font-size: .7rem;
+  font-size: var(--type-11);
   font-weight: 400;
-  letter-spacing: .22em;
+  letter-spacing: .154rem;
   text-transform: uppercase;
   padding: 13px;
   text-align: center;
@@ -2516,8 +2530,8 @@ footer {
   padding: 115px 64px 12px;
   background: var(--off-white);
   border-bottom: 1px solid var(--rule);
-  font-size: .65rem;
-  letter-spacing: .12em;
+  font-size: var(--type-11);
+  letter-spacing: .078rem;
   color: var(--charcoal);
 }
 
@@ -2562,7 +2576,7 @@ footer {
 }
 
 .venue-copy p {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
   margin-bottom: 16px;
@@ -2605,7 +2619,7 @@ footer {
 }
 
 .vd-item p {
-  font-size: .83rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
 }
@@ -2639,7 +2653,7 @@ footer {
 }
 
 .vc-copy p {
-  font-size: .88rem;
+  font-size: var(--type-14);
   line-height: 1.9;
   color: rgba(250, 250, 248, .55);
   margin-bottom: 14px;
@@ -2647,7 +2661,7 @@ footer {
 }
 
 .vc-copy blockquote {
-  font-size: .88rem;
+  font-size: var(--type-14);
   line-height: 1.9;
   color: rgba(250, 250, 248, .55);
   margin-bottom: 14px;
@@ -2724,6 +2738,11 @@ footer {
     color: rgba(250, 250, 248, .9);
   }
 
+  /* Una riga in più alzerebbe il velo sulla foto: l'occhiello resta largo come prima */
+  .hero .hero-eyebrow {
+    letter-spacing: .175rem;
+  }
+
   .hero .hero-content {
     width: 100%;
     padding-bottom: 32px;
@@ -2779,8 +2798,8 @@ footer {
   animation: fadeUp .9s ease .65s both;
 }
 .journal-hero-meta {
-  font-size: .62rem;
-  letter-spacing: .18em;
+  font-size: var(--type-10);
+  letter-spacing: .112rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, 0.5);
   opacity: 0;
@@ -2836,8 +2855,8 @@ footer {
 /* Form group labels (separatori visivi) */
 .form-group-label {
   grid-column: 1 / -1;
-  font-size: .58rem;
-  letter-spacing: .2em;
+  font-size: var(--type-10);
+  letter-spacing: .116rem;
   text-transform: uppercase;
   color: var(--charcoal);
   padding-top: 28px;
@@ -2858,8 +2877,8 @@ footer {
   margin-bottom: 48px;
 }
 .journal-filter-btn {
-  font-size: .6rem;
-  letter-spacing: .22em;
+  font-size: var(--type-10);
+  letter-spacing: .132rem;
   text-transform: uppercase;
   padding: 10px 20px;
   border: 1px solid var(--rule);
@@ -2904,7 +2923,7 @@ footer {
 .journal-card-info h2 {
   font-family: 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .82rem;
+  font-size: var(--type-13);
   line-height: normal; /* la regola base h2 è 1.06: qui stringerebbe le schede */
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -2915,7 +2934,7 @@ footer {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: .85rem;
+  font-size: var(--type-14);
   color: var(--charcoal);
 }
 
@@ -2971,7 +2990,7 @@ footer {
 
 /* Body text (SEO content) */
 .journal-body {
-  font-size: .9rem;
+  font-size: var(--type-15);
   line-height: 1.9;
   color: var(--charcoal);
 }
@@ -2993,7 +3012,7 @@ footer {
 .journal-credit {
   display: flex;
   gap: 8px;
-  font-size: .78rem;
+  font-size: var(--type-13);
   padding: 6px 0;
 }
 .journal-credit-role {
@@ -3034,7 +3053,7 @@ a.journal-credit-name:hover {
 .journal-related-title {
   font-family: 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .82rem;
+  font-size: var(--type-13);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -3044,7 +3063,7 @@ a.journal-credit-name:hover {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: .85rem;
+  font-size: var(--type-14);
   color: var(--charcoal);
 }
 
@@ -3112,7 +3131,7 @@ a.journal-credit-name:hover {
 .location-hub-info h2 {
   font-family: 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .9rem;
+  font-size: var(--type-15);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink);
@@ -3122,7 +3141,7 @@ a.journal-credit-name:hover {
   font-family: 'Bodoni Moda', serif;
   font-style: italic;
   font-weight: 400;
-  font-size: .9rem;
+  font-size: var(--type-15);
   color: var(--charcoal);
 }
 
@@ -3242,7 +3261,7 @@ a.journal-credit-name:hover {
   }
 
   .hero-sub {
-    font-size: .84rem;
+    font-size: var(--type-13);
   }
 
   .trust-bar {
@@ -3456,8 +3475,8 @@ a.journal-credit-name:hover {
   }
 
   .stories-intro-description p {
-    font-size: 0.72rem;
-    letter-spacing: 0.28em;
+    font-size: var(--type-12);
+    letter-spacing: .202rem;
   }
 }
 
@@ -3469,7 +3488,7 @@ a.journal-credit-name:hover {
 
 
   .trust-n {
-    font-size: 1.4rem;
+    font-size: var(--type-22);
   }
 }
 
@@ -3505,7 +3524,7 @@ a.journal-credit-name:hover {
 .lb-counter {
   font-family: var(--font-jost), 'Jost', sans-serif;
   font-weight: 300;
-  font-size: 0.72rem;
+  font-size: var(--type-12);
   color: rgba(255,255,255,0.4);
 }
 
@@ -3689,14 +3708,14 @@ a.journal-credit-name:hover {
 .cc-title {
   font-family: var(--font-redhat), "Red Hat Display", sans-serif;
   font-weight: 400;
-  font-size: 0.9rem;
+  font-size: var(--type-15);
   letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: 6px;
 }
 
 .cc-body {
-  font-size: 0.76rem;
+  font-size: var(--type-12);
   line-height: 1.55;
   color: var(--charcoal);
   font-weight: 300;
@@ -3740,7 +3759,7 @@ a.journal-credit-name:hover {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--type-13);
   font-weight: 300;
   color: var(--ink);
   text-decoration: underline;
@@ -3778,12 +3797,12 @@ a.journal-credit-name:hover {
 .cc-pref-name {
   font-family: var(--font-redhat), "Red Hat Display", sans-serif;
   font-weight: 400;
-  font-size: 0.78rem;
+  font-size: var(--type-13);
   color: var(--ink);
 }
 
 .cc-pref-desc {
-  font-size: 0.74rem;
+  font-size: var(--type-12);
   line-height: 1.55;
   color: var(--charcoal);
   font-weight: 300;
@@ -3795,8 +3814,8 @@ a.journal-credit-name:hover {
   align-items: center;
 }
 .cc-toggle-label {
-  font-size: 0.58rem;
-  letter-spacing: 0.15em;
+  font-size: var(--type-10);
+  letter-spacing: .087rem;
   text-transform: uppercase;
   color: var(--accent-dk);
   font-weight: 400;
@@ -3861,9 +3880,9 @@ a.journal-credit-name:hover {
 }
 
 .footer-cookie-btn {
-  font-size: 0.6rem;
+  font-size: var(--type-10);
   font-weight: 300; /* come gli altri link: un button non eredita il peso */
-  letter-spacing: 0.18em;
+  letter-spacing: .108rem;
   text-transform: uppercase;
   color: rgba(250, 250, 248, .6);
   text-decoration: none;
@@ -3906,8 +3925,8 @@ a.journal-credit-name:hover {
 }
 
 .legal-meta {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: var(--type-12);
+  letter-spacing: .086rem;
   color: var(--mid);
   margin-bottom: 48px;
   padding-bottom: 24px;
@@ -3917,7 +3936,7 @@ a.journal-credit-name:hover {
 .legal-body h2 {
   font-family: var(--font-redhat), "Red Hat Display", sans-serif;
   font-weight: 400;
-  font-size: 1.05rem;
+  font-size: var(--type-17);
   letter-spacing: -0.01em;
   color: var(--ink);
   margin-top: 48px;
@@ -3935,14 +3954,14 @@ a.journal-credit-name:hover {
 .legal-body h3 {
   font-family: var(--font-redhat), "Red Hat Display", sans-serif;
   font-weight: 400;
-  font-size: 0.88rem;
+  font-size: var(--type-14);
   color: var(--ink);
   margin-top: 28px;
   margin-bottom: 12px;
 }
 
 .legal-body p {
-  font-size: 0.84rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
   margin-bottom: 14px;
@@ -3955,7 +3974,7 @@ a.journal-credit-name:hover {
 }
 
 .legal-body ul li {
-  font-size: 0.84rem;
+  font-size: var(--type-14);
   line-height: 1.85;
   color: var(--charcoal);
   padding: 4px 0 4px 20px;
@@ -4005,7 +4024,7 @@ a.journal-credit-name:hover {
   border: 1px solid var(--rule);
   background: var(--white);
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: var(--type-13);
   line-height: 1.65;
 }
 
@@ -4013,8 +4032,8 @@ a.journal-credit-name:hover {
   text-align: left;
   font-family: var(--font-redhat), "Red Hat Display", sans-serif;
   font-weight: 400;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
+  font-size: var(--type-10);
+  letter-spacing: .112rem;
   text-transform: uppercase;
   color: var(--mid);
   padding: 10px 14px;
@@ -4045,7 +4064,7 @@ a.journal-credit-name:hover {
   }
 
   .legal-table {
-    font-size: 0.72rem;
+    font-size: var(--type-12);
   }
 
   .legal-table th,
@@ -4075,7 +4094,7 @@ a.journal-credit-name:hover {
 }
 .lp-header.hidden { transform: translateY(-100%); }
 .lp-header-logo {
-  font-weight: 400; font-size: .8rem;
+  font-weight: 400; font-size: var(--type-13);
   letter-spacing: .32em; text-transform: uppercase;
   color: var(--ink); pointer-events: none;
 }
@@ -4091,8 +4110,8 @@ a.journal-credit-name:hover {
 }
 .lp-header-cta {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: .68rem; font-weight: 400;
-  letter-spacing: .22em; text-transform: uppercase;
+  font-size: var(--type-11); font-weight: 400;
+  letter-spacing: .15rem; text-transform: uppercase;
   color: var(--white); background: var(--ink);
   padding: 12px 28px; border: none; cursor: pointer;
   transition: background .25s;
@@ -4120,7 +4139,7 @@ a.journal-credit-name:hover {
 .ads-hero-eyebrow {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .7rem; letter-spacing: .3em;
+  font-size: var(--type-11); letter-spacing: .21rem;
   text-transform: uppercase; color: var(--accent);
   margin-bottom: 28px;
 }
@@ -4131,15 +4150,15 @@ a.journal-credit-name:hover {
   margin-bottom: 24px;
 }
 .ads-hero-subtitle {
-  font-weight: 300; font-size: 1.1rem;
+  font-weight: 300; font-size: var(--type-18);
   color: rgba(255,255,255,.8); max-width: 520px;
   margin: 0 auto 36px; line-height: 1.65;
 }
 .ads-hero-cta {
   display: inline-block;
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: .68rem; font-weight: 400;
-  letter-spacing: .2em; text-transform: uppercase;
+  font-size: var(--type-11); font-weight: 400;
+  letter-spacing: .136rem; text-transform: uppercase;
   color: var(--ink); background: var(--white);
   padding: 18px 42px;
   border: 1px solid var(--white);
@@ -4152,13 +4171,13 @@ a.journal-credit-name:hover {
   color: var(--white);
 }
 .ads-hero-micro {
-  font-weight: 300; font-size: .8rem;
+  font-weight: 300; font-size: var(--type-13);
   color: rgba(255,255,255,.6); margin-top: 16px;
 }
 @media (max-width: 768px) {
   .lp-header { padding: 14px 20px; }
   .ads-hero h1 { font-size: 2.4rem; }
-  .ads-hero-subtitle { font-size: 1rem; }
+  .ads-hero-subtitle { font-size: var(--type-16); }
 }
 
 /* --- Ads Trust Bar --- */
@@ -4196,8 +4215,8 @@ a.journal-credit-name:hover {
 .ads-section-grey { background: var(--pearl); padding: 100px 48px; }
 .ads-section-offwhite { background: var(--off-white); padding: 100px 48px; }
 .ads-eyebrow {
-  font-weight: 400; font-size: .7rem;
-  letter-spacing: .28em; text-transform: uppercase;
+  font-weight: 400; font-size: var(--type-11);
+  letter-spacing: .196rem; text-transform: uppercase;
   color: var(--accent); display: flex;
   align-items: center; margin-bottom: 20px;
   justify-content: center;
@@ -4219,7 +4238,7 @@ a.journal-credit-name:hover {
 }
 .ads-section-dark .ads-h2 { color: var(--white); }
 .ads-section-subtitle {
-  font-weight: 300; font-size: 1.05rem;
+  font-weight: 300; font-size: var(--type-17);
   color: var(--mid); text-align: center;
   max-width: 560px; margin: 0 auto 48px; line-height: 1.65;
 }
@@ -4237,8 +4256,8 @@ a.journal-credit-name:hover {
   gap: 40px; max-width: 960px; margin: 0 auto;
 }
 .ads-pillar { border-left: 1px solid var(--accent); padding-left: 24px; }
-.ads-pillar h3 { font-size: 1.1rem; font-weight: 400; margin-bottom: 12px; }
-.ads-pillar p { font-weight: 300; font-size: .95rem; line-height: 1.65; opacity: .85; }
+.ads-pillar h3 { font-size: var(--type-18); font-weight: 400; margin-bottom: 12px; }
+.ads-pillar p { font-weight: 300; font-size: var(--type-15); line-height: 1.65; opacity: .85; }
 @media (max-width: 768px) {
   .ads-pillars { grid-template-columns: 1fr; gap: 32px; }
 }
@@ -4449,7 +4468,7 @@ a.journal-credit-name:hover {
 }
 .ads-form-text p {
   font-weight: 300;
-  font-size: 1rem;
+  font-size: var(--type-16);
   color: rgba(255,255,255,.78);
   line-height: 1.75;
   margin-bottom: 20px;
@@ -4468,7 +4487,7 @@ a.journal-credit-name:hover {
 }
 .ads-form-reassurance li {
   font-weight: 300;
-  font-size: .88rem;
+  font-size: var(--type-14);
   color: rgba(255,255,255,.65);
   padding: 6px 0;
   line-height: 1.5;
@@ -4534,8 +4553,8 @@ a.journal-credit-name:hover {
 }
 .ads-form-card label {
   display: block;
-  font-size: .58rem;
-  letter-spacing: .25em;
+  font-size: var(--type-10);
+  letter-spacing: .145rem;
   text-transform: uppercase;
   color: var(--mid);
   margin-bottom: 8px;
@@ -4551,7 +4570,7 @@ a.journal-credit-name:hover {
   border: 1px solid var(--rule);
   color: var(--ink);
   font-weight: 300;
-  font-size: .85rem;
+  font-size: var(--type-14);
   padding: 13px 15px;
   outline: none;
   transition: border-color .25s, background .25s;
@@ -4593,7 +4612,7 @@ a.journal-credit-name:hover {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: .72rem;
+  font-size: var(--type-12);
   letter-spacing: normal;
   text-transform: none;
   color: var(--mid);
@@ -4625,8 +4644,8 @@ a.journal-credit-name:hover {
   color: var(--white);
   border: none;
   font-weight: 400;
-  font-size: .7rem;
-  letter-spacing: .26em;
+  font-size: var(--type-11);
+  letter-spacing: .182rem;
   text-transform: uppercase;
   padding: 17px;
   cursor: pointer;
@@ -4636,7 +4655,7 @@ a.journal-credit-name:hover {
 .ads-form-submit:disabled { opacity: .5; cursor: not-allowed; }
 .ads-form-success { text-align: center; padding: 60px 20px; }
 .ads-form-success h3 { font-size: 1.4rem; font-weight: 300; color: var(--ink); margin-bottom: 12px; }
-.ads-form-card form h3 { font-size: 1.4rem; font-weight: 300; color: var(--ink); }
+.ads-form-card form h3 { font-size: var(--type-22); font-weight: 300; color: var(--ink); }
 .ads-form-success p { font-weight: 300; font-size: 1rem; color: var(--mid); }
 @media (max-width: 768px) {
   .ads-form-section { padding: 64px 20px; }
@@ -4655,7 +4674,7 @@ a.journal-credit-name:hover {
   textarea,
   .ads-form-card input:not([type="checkbox"]),
   .ads-form-card textarea {
-    font-size: 16px;
+    font-size: max(16px, 1rem);
     text-overflow: ellipsis;
   }
 }
@@ -4783,8 +4802,8 @@ a.journal-credit-name:hover {
 .ads-closing-cta {
   display: inline-block;
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: .68rem; font-weight: 400;
-  letter-spacing: .2em; text-transform: uppercase;
+  font-size: var(--type-11); font-weight: 400;
+  letter-spacing: .136rem; text-transform: uppercase;
   color: var(--white); background: var(--ink);
   padding: 16px 36px; border: none; cursor: pointer;
   text-decoration: none; transition: background .25s;
@@ -4835,7 +4854,7 @@ a.journal-credit-name:hover {
 
 .svc-eyebrow {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase;
+  font-size: var(--type-12); letter-spacing: .24rem; text-transform: uppercase;
   color: var(--accent-dk, #8C7D65); margin-bottom: 22px;
 }
 /* ── HERO 100vh Ads-Style ── */
@@ -4856,7 +4875,7 @@ a.journal-credit-name:hover {
 }
 .svc-hero h1 span { display: block; }
 .svc-hero h1 .svc-serif { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
-.svc-hero-sub { font-weight: 300; font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
+.svc-hero-sub { font-weight: 300; font-size: var(--type-18); color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 32px; line-height: 1.7; }
 .svc-hero-actions { margin-top: 0; }
 @media (max-width: 767px) {
   .svc-hero-bg::after { background: rgba(30,29,27,0.68); }
@@ -4867,7 +4886,7 @@ a.journal-credit-name:hover {
 .svc-intro { background: var(--off-white); }
 .svc-intro .sec-title { max-width: 18ch; }
 .svc-intro .svc-body { max-width: 64ch; margin-top: 24px; }
-.svc-intro .svc-body p { font-size: 1.08rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 1.2rem; }
+.svc-intro .svc-body p { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 1.2rem; }
 
 
 /* ── APPROACH (fondo INK) ── */
@@ -4880,12 +4899,12 @@ a.journal-credit-name:hover {
   font-weight: 400;
   font-size: 1.6rem; color: var(--accent); margin-bottom: 16px;
 }
-.svc-pillar h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; color: #fff; }
-.svc-pillar p { color: rgba(250,250,248,0.72); font-size: 0.98rem; line-height: 1.75; }
+.svc-pillar h3 { font-size: var(--type-20); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; color: #fff; }
+.svc-pillar p { color: rgba(250,250,248,0.72); font-size: var(--type-16); line-height: 1.75; }
 
 /* ── LOCATIONS ── */
 .svc-locations { background: var(--pearl); }
-.svc-loc-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
+.svc-loc-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: var(--type-16); line-height: 1.7; text-align: center; }
 .svc-loc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
 .svc-loc-card { background: var(--white); overflow: hidden; text-decoration: none; color: inherit; display: block; transition: transform 0.3s ease; }
 a.svc-loc-card:hover { transform: translateY(-4px); }
@@ -4893,25 +4912,25 @@ a.svc-loc-card:hover { transform: translateY(-4px); }
 .svc-loc-img img { transition: opacity 0.3s ease; }
 a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-loc-body { padding: 24px 26px 28px; }
-.svc-loc-body h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
-.svc-loc-city { display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk, #8C7D65); margin: 6px 0 13px; }
-.svc-loc-body p { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; }
+.svc-loc-body h3 { font-size: var(--type-20); font-weight: 500; letter-spacing: -0.01em; }
+.svc-loc-city { display: block; font-size: var(--type-11); letter-spacing: .151rem; text-transform: uppercase; color: var(--accent-dk, #8C7D65); margin: 6px 0 13px; }
+.svc-loc-body p { font-size: var(--type-15); color: var(--charcoal); line-height: 1.65; }
 
 /* ── PROCESS ── */
 .svc-process { background: var(--off-white); }
 .svc-proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 38px; margin-top: 56px; }
 .svc-proc-n { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.4rem; color: var(--rule); line-height: 1; }
-.svc-proc-step h3 { font-size: 1.1rem; font-weight: 500; margin: 16px 0 11px; }
-.svc-proc-step p { font-size: 0.93rem; color: var(--charcoal); line-height: 1.7; }
+.svc-proc-step h3 { font-size: var(--type-18); font-weight: 500; margin: 16px 0 11px; }
+.svc-proc-step p { font-size: var(--type-15); color: var(--charcoal); line-height: 1.7; }
 
 /* ── INVESTMENT (2 colonne) ── */
 .svc-invest { background: var(--white); }
 .svc-inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 56px auto 0; max-width: 880px; }
 .svc-inv-card { background: var(--off-white); border: 1px solid var(--rule); padding: 48px 42px; text-align: center; }
-.svc-inv-card h3 { font-size: 1.15rem; font-weight: 500; margin-bottom: 8px; }
+.svc-inv-card h3 { font-size: var(--type-18); font-weight: 500; margin-bottom: 8px; }
 .svc-inv-price { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.6rem; color: var(--ink); margin: 6px 0 26px; }
 .svc-inv-card ul { list-style: none; text-align: left; display: inline-block; padding: 0; }
-.svc-inv-card li { font-size: 0.92rem; color: var(--charcoal); padding: 7px 0 7px 22px; position: relative; }
+.svc-inv-card li { font-size: var(--type-15); color: var(--charcoal); padding: 7px 0 7px 22px; position: relative; }
 .svc-inv-card li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
 .svc-invest-cta { text-align: center; margin-top: 44px; }
 
@@ -4919,19 +4938,19 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-testi { background: var(--pearl); text-align: center; }
 .svc-testi blockquote { max-width: 60ch; margin: 0 auto; }
 .svc-testi q { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: clamp(1.4rem, 2.8vw, 2rem); line-height: 1.5; color: var(--ink); display: block; }
-.svc-testi cite { display: block; margin-top: 28px; font-style: normal; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk, #8C7D65); }
+.svc-testi cite { display: block; margin-top: 28px; font-style: normal; font-size: var(--type-12); letter-spacing: .165rem; text-transform: uppercase; color: var(--accent-dk, #8C7D65); }
 
 /* ── SEO CONTENT ── */
 .svc-seo { background: var(--white); }
 .svc-seo .svc-body h2 { font-family: var(--font-redhat), 'Red Hat Display', sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -0.02em; margin: 44px 0 18px; }
 .svc-seo .svc-body h2 em { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
-.svc-seo .svc-body h3 { font-size: 1.15rem; font-weight: 500; margin: 32px 0 13px; }
-.svc-seo .svc-body p { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
+.svc-seo .svc-body h3 { font-size: var(--type-18); font-weight: 500; margin: 32px 0 13px; }
+.svc-seo .svc-body p { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
 .svc-seo .svc-body ul, .svc-seo .svc-body ol { padding-left: 1.2em; margin-bottom: 21px; }
-.svc-seo .svc-body li { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 8px; }
+.svc-seo .svc-body li { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 8px; }
 .svc-seo .svc-body a { color: var(--ink); border-bottom: 1px solid var(--accent); text-decoration: none; }
 .svc-seo-figure { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; margin: 40px 0; background: var(--pearl); }
-.svc-seo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; font-size: 0.8rem; color: var(--off-white); font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; background: linear-gradient(transparent, rgba(10,10,9,0.5)); }
+.svc-seo-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 14px; font-size: var(--type-13); color: var(--off-white); font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; background: linear-gradient(transparent, rgba(10,10,9,0.5)); }
 
 /* ── RELATED ── */
 .svc-related { background: var(--white); }
@@ -4940,8 +4959,8 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-rel-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--pearl); }
 .svc-rel-img img { transition: opacity 0.3s ease; }
 .svc-rel-card:hover .svc-rel-img img { opacity: 0.85; }
-.svc-rel-title { font-size: 1.12rem; font-weight: 400; margin-top: 17px; }
-.svc-rel-loc { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--charcoal); margin-top: 5px; text-transform: uppercase; }
+.svc-rel-title { font-size: var(--type-18); font-weight: 400; margin-top: 17px; }
+.svc-rel-loc { font-size: var(--type-13); letter-spacing: 0.02em; color: var(--charcoal); margin-top: 5px; text-transform: uppercase; }
 
 /* ── FINAL CTA (ink) ── */
 .svc-cta { background: var(--ink); color: #fff; text-align: center; }
@@ -4951,7 +4970,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-cta-btn {
   display: inline-block; margin-top: 36px; padding: 17px 44px;
   border: 1px solid var(--accent); color: var(--off-white); text-decoration: none;
-  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-size: var(--type-13); letter-spacing: 0.18em; text-transform: uppercase;
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   transition: background 0.3s ease, color 0.3s ease;
 }
@@ -4961,7 +4980,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-btn {
   display: inline-block; padding: 16px 40px;
   background: var(--ink); color: var(--off-white); text-decoration: none;
-  font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: var(--type-13); letter-spacing: 0.16em; text-transform: uppercase;
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   transition: opacity 0.3s ease;
 }
@@ -5000,14 +5019,14 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
      sempre stato Jost (ereditato da body) — lo dichiariamo per preservarlo.
      No-op per gli <span> di SvcFaq, che già ereditano Jost. */
   font-family: var(--font-jost), sans-serif;
-  font-weight: 300; font-size: 1rem;
+  font-weight: 300; font-size: var(--type-16);
   line-height: 1.4; color: var(--ink); transition: color .25s;
 }
 .faq-nat-q:hover .faq-nat-q-t { color: var(--charcoal); }
 .faq-nat-ico {
   width: 26px; height: 26px; border: 1px solid var(--rule);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  color: var(--ink); font-size: .95rem; line-height: 1;
+  color: var(--ink); font-size: var(--type-15); line-height: 1;
   transition: transform .5s cubic-bezier(.22, .61, .36, 1),
               background .25s, border-color .25s, color .25s;
 }
@@ -5040,7 +5059,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
   from { opacity: 0; transform: translateY(-8px); }
 }
 .faq-nat-a p {
-  padding-bottom: 26px; font-size: .86rem;
+  padding-bottom: 26px; font-size: var(--type-14);
   color: var(--charcoal); line-height: 1.9;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -5058,39 +5077,39 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 /* ── INTRO ── */
 .guide-intro { max-width: 540px; margin: 0 auto; text-align: center; }
 .guide-intro .svc-eyebrow { color: var(--accent-dk); }
-.guide-intro-body p { font-size: 1.08rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 1.2rem; }
+.guide-intro-body p { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 1.2rem; }
 .guide-intro-body p:last-child { margin-bottom: 0; }
 
 /* ── FIRST DECISION ── */
-.guide-decision-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
+.guide-decision-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: var(--type-16); line-height: 1.7; text-align: center; }
 .decision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 48px; }
 .decision-card { background: var(--white); padding: 40px 36px; }
 .decision-letter { display: block; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 18px; }
-.decision-card h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px; }
-.decision-card p { font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; }
+.decision-card h3 { font-size: var(--type-20); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px; }
+.decision-card p { font-size: var(--type-15); color: var(--charcoal); line-height: 1.7; }
 
 /* ── LEGAL — paperwork by nationality ── */
 .guide-legal-grid { max-width: 760px; margin: 48px auto 0; border: 1px solid var(--rule); background: var(--white); line-height: 1.65; }
 .legal-row { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--rule); }
 .legal-row:last-child { border-bottom: none; }
-.legal-nat { padding: 24px 20px; border-right: 1px solid var(--rule); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
-.legal-req { padding: 24px 26px; font-size: 0.95rem; color: var(--charcoal); line-height: 1.7; white-space: pre-line; }
-.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: 0.85rem; color: var(--charcoal); }
+.legal-nat { padding: 24px 20px; border-right: 1px solid var(--rule); font-size: var(--type-11); letter-spacing: .151rem; text-transform: uppercase; color: var(--accent-dk); }
+.legal-req { padding: 24px 26px; font-size: var(--type-15); color: var(--charcoal); line-height: 1.7; white-space: pre-line; }
+.legal-disclaimer { max-width: 60ch; margin: 24px auto 0; text-align: center; font-size: var(--type-14); color: var(--charcoal); }
 
 /* ── THE LIGHT — capitolo firma ── */
 .light-split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
 .light-img { background: var(--pearl); }
-.light-text p { font-size: 1.04rem; color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
-.light-pullquote { border-left: 2px solid var(--accent); padding-left: 24px; margin: 28px 0 0; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
+.light-text p { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
+.light-pullquote { border-left: 2px solid var(--accent); padding-left: 24px; margin: 28px 0 0; font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; font-size: var(--type-20); line-height: 1.5; color: var(--ink); }
 
 /* ── REGIONS ── */
-.guide-regions-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: 1rem; line-height: 1.7; text-align: center; }
+.guide-regions-intro { max-width: 56ch; margin: 18px auto 0; color: var(--charcoal); font-size: var(--type-16); line-height: 1.7; text-align: center; }
 .region-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-top: 48px; }
 .region-card { display: flex; flex-direction: column; min-height: 254px; background: var(--white); border: 1px solid var(--rule); padding: 32px 34px; text-decoration: none; color: inherit; transition: transform 0.3s ease; }
 a.region-card:hover { transform: translateY(-4px); }
-.region-card h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 10px; }
-.region-card p { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; margin-bottom: 14px; }
-.region-airport { display: block; margin-top: auto; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
+.region-card h3 { font-size: var(--type-20); font-weight: 500; letter-spacing: -0.01em; margin-bottom: 10px; }
+.region-card p { font-size: var(--type-15); color: var(--charcoal); line-height: 1.65; margin-bottom: 14px; }
+.region-airport { display: block; margin-top: auto; font-size: var(--type-11); letter-spacing: .151rem; text-transform: uppercase; color: var(--accent-dk); }
 
 /* ── TIMELINE — working backwards ── */
 .timeline { position: relative; max-width: 720px; margin: 48px auto 0; padding-left: 32px; }
@@ -5098,8 +5117,8 @@ a.region-card:hover { transform: translateY(-4px); }
 .timeline-step { position: relative; padding-bottom: 36px; }
 .timeline-step:last-child { padding-bottom: 0; }
 .timeline-step::before { content: ""; position: absolute; left: -30px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.timeline-when { display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-dk); }
-.timeline-what { font-size: 0.98rem; color: var(--charcoal); line-height: 1.75; }
+.timeline-when { display: block; margin-bottom: 8px; font-size: var(--type-11); letter-spacing: .151rem; text-transform: uppercase; color: var(--accent-dk); }
+.timeline-what { font-size: var(--type-16); color: var(--charcoal); line-height: 1.75; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 600px) {
@@ -5195,8 +5214,8 @@ a.region-card:hover { transform: translateY(-4px); }
 .guide-press-label {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-weight: 400;
-  font-size: .68rem;
-  letter-spacing: .28em;
+  font-size: var(--type-11);
+  letter-spacing: .19rem;
   text-transform: uppercase;
   color: var(--mid);
 }
@@ -5280,7 +5299,7 @@ a.region-card:hover { transform: translateY(-4px); }
 }
 .guide-legal-row span,
 .guide-legal-row a {
-  font-size: .75rem;
+  font-size: var(--type-12);
   font-weight: 300;
   color: var(--mid);
 }
@@ -5324,7 +5343,7 @@ a.region-card:hover { transform: translateY(-4px); }
 .guide-form-note {
   max-width: 420px;
   margin: 22px 0 0;
-  font-size: .76rem;
+  font-size: var(--type-12);
   font-weight: 300;
   line-height: 1.7;
   color: rgba(255,255,255,.6);
@@ -5338,9 +5357,9 @@ a.region-card:hover { transform: translateY(-4px); }
 
 /* Il campo facoltativo lo dice, dentro l'etichetta e senza gridarlo. */
 .fg-optional {
-  letter-spacing: .1em;
+  letter-spacing: .062rem;
   text-transform: none;
-  font-size: .62rem;
+  font-size: var(--type-10);
 }
 
 /* ============================================
@@ -5371,7 +5390,7 @@ a.region-card:hover { transform: translateY(-4px); }
 }
 
 .review-text p {
-  font-size: 1rem;
+  font-size: var(--type-16);
   line-height: 1.8;
   color: var(--charcoal);
   margin-bottom: 16px;
@@ -5382,7 +5401,7 @@ a.region-card:hover { transform: translateY(-4px); }
 }
 
 .review-text .review-note {
-  font-size: .85rem;
+  font-size: var(--type-14);
   color: var(--mid);
 }
 

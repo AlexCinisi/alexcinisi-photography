@@ -331,7 +331,7 @@ export default function ContactForm({
     const successMessage = (
         <div ref={successRef} tabIndex={-1} style={{ padding: '2rem', background: 'var(--off-white)', borderRadius: '0', outline: 'none' }}>
             <h3 className="h2">Thank you.</h3>
-            <p style={{ fontSize: '.87rem', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
+            <p style={{ fontSize: 'var(--type-14)', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
                 Your message has been received. I&apos;ll reply personally, usually within one working day.
             </p>
             <button onClick={() => setStatus('idle')} className="btn-sub" style={{ marginTop: '1.5rem' }}>
@@ -509,7 +509,7 @@ export default function ContactForm({
                         )}
                     </span>
                 </label>
-                <span style={{ fontSize: '0.78rem', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => handlePrivacyChange({ target: { checked: !formData.privacyConsent } } as any)}>
+                <span style={{ fontSize: 'var(--type-13)', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => handlePrivacyChange({ target: { checked: !formData.privacyConsent } } as any)}>
                     I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
                 </span>
             </div>

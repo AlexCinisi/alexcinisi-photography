@@ -16,6 +16,7 @@
  *   2. classi definite nel CSS e mai usate             (informativo)
  *   3. selettori di elemento con font-family senza font-size  (trappola h3)
  *   4. controlli di form che non ereditano il font
+ *   5. misure di testo fino a 22 px scritte a mano, fuori dalla scala --type-*  (bloccante)
  */
 
 import { readFileSync, readdirSync, statSync, mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -365,6 +366,40 @@ function tsxClasses(files) {
 
 // ----------------------------------------------------------------- controlli
 
+/**
+ * Sopra questa misura ci sono solo titoli e numeri, che hanno misure loro.
+ * Fuori dalla scala per scelta: le landing in /ads, spente, e i due pulsanti dei cookie.
+ */
+const TESTO_MASSIMO_PX = 22.5;
+const FUORI_SCALA_PER_SCELTA = {
+  css: /^\.(cc-btn|ads-(closing-copyright|faq|image|investment|location-card|package|service-pill|step|testimonial|trust|wa-btn|form-(service|success|urgency)))/,
+  file: /\/(app|components)\/ads\//,
+};
+
+/** Le misure scritte a mano, in rem o px, fino a TESTO_MASSIMO_PX. */
+function misureFuoriScala(rules, files) {
+  const aMano = (testo) => {
+    const m = testo.match(/^(\d*\.?\d+)(rem|px)?$/);
+    return m !== null && Number(m[1]) * (m[2] === 'rem' ? 16 : 1) <= TESTO_MASSIMO_PX;
+  };
+  const trovate = [];
+  for (const rule of rules) {
+    const valore = rule.body.match(/(?:^|[;\s])font-size\s*:\s*([^;]+)/)?.[1].trim();
+    if (!valore || !aMano(valore)) continue;
+    if (rule.selector.split(',').every((s) => FUORI_SCALA_PER_SCELTA.css.test(s.trim()))) continue;
+    trovate.push({ dove: `riga ${rule.line}  ${rule.selector}`, valore });
+  }
+  for (const file of files) {
+    if (FUORI_SCALA_PER_SCELTA.file.test(file)) continue;
+    const src = readFileSync(file, 'utf8');
+    for (const m of src.matchAll(/\bfontSize:\s*(?:'([^']*)'|"([^"]*)"|(\d*\.?\d+))/g)) {
+      const valore = m[1] ?? m[2] ?? m[3];
+      if (aMano(valore)) trovate.push({ dove: `${file}:${lineAt(src, m.index)}`, valore });
+    }
+  }
+  return trovate;
+}
+
 const TYPE_SELECTOR = /^[a-z][a-z0-9]*$/;
 const FORM_CONTROLS = ['input', 'select', 'textarea', 'button'];
 // euristica: sintassi Tailwind in un progetto che non ha Tailwind
@@ -430,7 +465,10 @@ function runChecks({ cssText, cssPath, files, srcRoot }) {
     }
   }
 
-  return { rules, defined, used, missing, unused, fontTraps, formGaps, cssPath, srcRoot };
+  // — 5. misure di testo fuori dalla scala
+  const offScale = misureFuoriScala(rules, files);
+
+  return { rules, defined, used, missing, unused, fontTraps, formGaps, offScale, cssPath, srcRoot };
 }
 
 // ------------------------------------------------------------------- report
@@ -474,6 +512,11 @@ function report(r) {
   }
   lines.push('');
 
+  lines.push(bold(`5. Testi con una misura fuori dalla scala — ${r.offScale.length}`));
+  if (r.offScale.length === 0) lines.push('   nessuno');
+  for (const o of r.offScale) lines.push(`   ${o.valore.padEnd(10)} ${dim(o.dove.startsWith('riga') ? o.dove : rel(o.dove))}`);
+  lines.push('');
+
   if (r.used.unresolved.length) {
     lines.push(dim(`className non risolti staticamente — ${r.used.unresolved.length} (perimetro dichiarato, non un reperto)`));
     for (const u of r.used.unresolved.slice(0, 12)) lines.push(dim(`   ${rel(u)}`));
@@ -493,14 +536,17 @@ h1 { font-size: 3rem; }
 h2 { font-size: 2rem; }
 input, select, textarea, button { font: inherit; }
 .alfa { color: red; }
-.beta { color: blue; }
+.beta { color: blue; font-size: var(--type-14); }
+.titolo { font-size: 3rem; }
+.fluido { font-size: clamp(1rem, 2vw, 1.3rem); }
+.ads-faq-icon { font-size: 1.2rem; }
 @media (min-width: 700px) { .beta { color: green; } }
 `;
 
 const FIXTURE_CLEAN_TSX = `
 export default function P() {
   const styles = "beta";
-  return (<div className="alfa"><span className={styles} /></div>);
+  return (<div className="alfa titolo fluido ads-faq-icon"><span className={styles} style={{ fontSize: 'var(--type-13)' }} /></div>);
 }
 `;
 
@@ -510,7 +556,7 @@ h1 { font-size: 3rem; }
 h2 { font-size: 2rem; }
 input, textarea { font: inherit; }
 select { border: 1px solid #000; }
-.alfa { color: red; }
+.alfa { color: red; font-size: .83rem; }
 .orfana { color: grey; }
 .hero--dark-text { color: #fff; }
 `;
@@ -531,7 +577,7 @@ export default function P({ dark, sfondo }) {
     <b className={fieldClass('nomecampo')} />
     <u className={sfondo === 'perla' ? 'alfa' : 'alfa'} />
     <em className={combo} />
-    <span className={mistero(dark)} />
+    <span className={mistero(dark)} style={{ fontSize: 13 }} />
   </>);
 }
 `;
@@ -567,6 +613,10 @@ function selfTest() {
     ['C3 NON accusa h1/h2', !dirty.fontTraps.some((t) => ['h1', 'h2'].includes(t.element)), 'falso positivo'],
     ['C4 vede select senza font', dirty.formGaps.some((g) => g.control === 'select'), `gaps = ${dirty.formGaps.map((g) => g.control).join(', ')}`],
     ['C4 NON accusa input/textarea', !dirty.formGaps.some((g) => ['input', 'textarea'].includes(g.control)), 'falso positivo'],
+    ['fixture pulita → controllo 5 muto', clean.offScale.length === 0, `trovate: ${clean.offScale.map((o) => o.valore).join(', ')}`],
+    ['C5 vede la misura scritta a mano nel CSS (.83rem)', dirty.offScale.some((o) => o.valore === '.83rem'), `trovate = ${dirty.offScale.map((o) => o.valore).join(', ')}`],
+    ['C5 vede la misura scritta a mano nel TSX (13)', dirty.offScale.some((o) => o.valore === '13'), `trovate = ${dirty.offScale.map((o) => o.valore).join(', ')}`],
+    ['C5 NON accusa i titoli (2rem, 3rem)', !dirty.offScale.some((o) => /^[23]rem$/.test(o.valore)), 'falso positivo'],
     ['className non risolvibile è dichiarato, non ignorato',
       dirty.used.unresolved.length === 2 &&
       dirty.used.unresolved.some((u) => u.includes('mistero')) &&
@@ -610,6 +660,7 @@ if (argv.includes('--json')) {
     unused: result.unused,
     fontTraps: result.fontTraps,
     formGaps: result.formGaps,
+    offScale: result.offScale,
     unresolved: result.used.unresolved,
   }, null, 2));
 } else {
@@ -618,5 +669,5 @@ if (argv.includes('--json')) {
 
 if (argv.includes('--strict')) {
   const note = argv.includes('--tranne') ? argv[argv.indexOf('--tranne') + 1].split(',') : [];
-  if (result.missing.some((classe) => !note.includes(classe))) process.exit(1);
+  if (result.missing.some((classe) => !note.includes(classe)) || result.offScale.length > 0) process.exit(1);
 }

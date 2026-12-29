@@ -58,7 +58,7 @@ export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
       {/* Grid — 3 columns, card with couple name + location (D&S style info) */}
       <div className="journal-grid">
         {filtered.length === 0 ? (
-          <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--mid)', fontSize: '.88rem', padding: '80px 0' }}>
+          <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: 'var(--mid)', fontSize: 'var(--type-14)', padding: '80px 0' }}>
             No stories in this category yet.
           </p>
         ) : (
@@ -93,7 +93,7 @@ export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
           <button
             className="btn-text"
             onClick={() => setVisibleCount(prev => prev + 12)}
-            style={{ fontSize: '.65rem', letterSpacing: '.22em', textTransform: 'uppercase', cursor: 'pointer' }}
+            style={{ fontSize: 'var(--type-11)', letterSpacing: '.22em', textTransform: 'uppercase', cursor: 'pointer' }}
           >
             Load More Stories
           </button>

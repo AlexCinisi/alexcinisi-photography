@@ -51,7 +51,7 @@ export default async function LocationsHubPage() {
             <h1 className="h2-lg" style={{ marginBottom: 16 }}>
               Luxury Venues Across<br /><em>Sicily &amp; Italy</em>
             </h1>
-            <p style={{ fontSize: '.88rem', color: 'var(--charcoal)', maxWidth: 520, lineHeight: 1.85 }}>
+            <p style={{ fontSize: 'var(--type-14)', color: 'var(--charcoal)', maxWidth: 520, lineHeight: 1.85 }}>
               Every venue tells a different story. Explore the locations where I photograph most frequently — each with its own light, history, and possibilities.
             </p>
           </RevealOnScroll>
@@ -61,7 +61,7 @@ export default async function LocationsHubPage() {
       <section className="s-white pad">
         <div className="max">
           {(!locations || locations.length === 0) ? (
-            <p style={{ textAlign: 'center', color: 'var(--mid)', fontSize: '.88rem', padding: '80px 0' }}>
+            <p style={{ textAlign: 'center', color: 'var(--mid)', fontSize: 'var(--type-14)', padding: '80px 0' }}>
               Location pages coming soon.
             </p>
           ) : (

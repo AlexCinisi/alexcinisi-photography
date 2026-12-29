@@ -49,7 +49,7 @@ export default async function JournalPage() {
             <h1 className="h2-lg" style={{ marginBottom: 16 }}>
               Wedding Stories &amp;<br /><em>Editorials</em>
             </h1>
-            <p style={{ fontSize: '.88rem', color: 'var(--charcoal)', maxWidth: 480, lineHeight: 1.85 }}>
+            <p style={{ fontSize: 'var(--type-14)', color: 'var(--charcoal)', maxWidth: 480, lineHeight: 1.85 }}>
               Curated stories from Sicily and beyond — each one a real celebration, told through editorial photography.
             </p>
           </RevealOnScroll>

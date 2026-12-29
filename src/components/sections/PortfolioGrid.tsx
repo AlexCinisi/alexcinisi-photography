@@ -163,7 +163,7 @@ export default function PortfolioGrid({
                     <div className="f-label">{headerLabel}</div>
                     <h2 className="h2-lg">{headerTitle}</h2>
                     {headerNote && (
-                        <p style={{ fontSize: '.82rem', color: 'var(--mid)', maxWidth: 260, lineHeight: 1.7, margin: '0 auto' }}>
+                        <p style={{ fontSize: 'var(--type-13)', color: 'var(--mid)', maxWidth: 260, lineHeight: 1.7, margin: '0 auto' }}>
                             {headerNote}
                         </p>
                     )}
