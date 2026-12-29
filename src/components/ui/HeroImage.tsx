@@ -1,5 +1,4 @@
 import { getImageProps } from 'next/image';
-import { preload } from 'react-dom';
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
 import sanityImageLoader from '@/lib/sanity/image-loader';
 
@@ -24,7 +23,6 @@ interface HeroImageProps {
 // Telefono in verticale: ritaglio attorno al punto focale scelto in Studio.
 // Prima arrivava la foto orizzontale e il browser la ingrandiva 3,2 volte.
 const PHONE = '(max-width: 767px) and (orientation: portrait)';
-const NOT_PHONE = `not all and ${PHONE}`;
 
 const PHONE_HOME: PhoneCrop = { width: 780, height: 1688, quality: 75 };
 // Le foto aeree delle venue pesano il doppio di un ritratto: a qualità 50 restano più nitide
@@ -32,7 +30,11 @@ const PHONE_HOME: PhoneCrop = { width: 780, height: 1688, quality: 75 };
 export const PHONE_FULL: PhoneCrop = { width: 736, height: 1593, quality: 50 };
 export const PHONE_UNDER_BREADCRUMB: PhoneCrop = { width: 736, height: 1283, quality: 50 };
 
-/** Foto hero a tutto schermo: verticale sul telefono, orizzontale altrove. Se ne scarica una sola. */
+/**
+ * Foto hero a tutto schermo: verticale sul telefono, orizzontale altrove. Se ne scarica una sola.
+ * Niente `preload()` qui: finirebbe nei file che Next scarica in anticipo per ogni link visibile,
+ * e il browser prenderebbe anche le foto delle altre pagine. Basta la priorità alta sull'immagine.
+ */
 export default function HeroImage({
     image,
     alt,
@@ -58,20 +60,9 @@ export default function HeroImage({
         quality: phone.quality,
     });
 
-    // `media` decide quale delle due foto si anticipa
-    preload(phoneSrc, { as: 'image', media: PHONE, fetchPriority: 'high' });
-    preload(props.src, {
-        as: 'image',
-        media: NOT_PHONE,
-        imageSrcSet: props.srcSet,
-        imageSizes: props.sizes,
-        fetchPriority: 'high',
-    });
-
     return (
         <picture>
             <source media={PHONE} srcSet={phoneSrc} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...props} alt={alt} />
         </picture>
     );
