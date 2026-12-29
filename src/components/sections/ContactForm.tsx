@@ -18,7 +18,7 @@ const HOW_FOUND_OPTIONS = [
 ];
 
 interface ContactFormProps {
-    variant?: 'compact' | 'full';     // DEFAULT: 'compact'
+    variant?: 'compact' | 'full' | 'proposal'; // DEFAULT: 'compact'
     datePlaceholder?: string;         // esempio di data: l'anno lo calcola la pagina, non questo file
     venueHidden?: boolean;            // true nelle location pages
     venueValue?: string;              // pre-filled venue name
@@ -114,14 +114,18 @@ export default function ContactForm({
     // Derivare tutto dalla variant
     const isCompact = variant === 'compact';
     const isFull = variant === 'full';
+    // Chi vuole fare una proposta scrive da solo e non ha una data di matrimonio.
+    const isProposal = variant === 'proposal';
 
     const showGroupLabels = isFull;
     const showDualInstagram = isFull;
     const showPlanner = isFull;
 
-    const defaultCtaText = isCompact
-        ? 'Tell Me About Your Wedding →'
-        : 'Request Your Bespoke Proposal →';
+    const defaultCtaText = isProposal
+        ? 'Plan Your Proposal →'
+        : isCompact
+            ? 'Tell Me About Your Wedding →'
+            : 'Request Your Bespoke Proposal →';
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
@@ -153,7 +157,7 @@ export default function ContactForm({
         const errors: Record<string, string> = {};
 
         if (!data.name.trim()) errors.name = "This field is required";
-        if (!data.partnerName.trim()) errors.partnerName = "This field is required";
+        if (!isProposal && !data.partnerName.trim()) errors.partnerName = "This field is required";
         if (!data.email.trim()) errors.email = "This field is required";
         else if (!/\S+@\S+\.\S+/.test(data.email)) errors.email = "Please enter a valid email";
 
@@ -241,6 +245,11 @@ export default function ContactForm({
                 },
                 body: JSON.stringify({
                     ...formData,
+                    // Senza partner si manda "N/A", come AdsForm: le email lo riconoscono (cleanName).
+                    ...(isProposal && {
+                        serviceType: 'Proposal',
+                        partnerName: formData.partnerName.trim() || 'N/A',
+                    }),
                     ...trackingData,
                     timeOnPage: Math.round((Date.now() - trackingData.formStartTime) / 1000),
                     website: honeypot,
@@ -262,6 +271,7 @@ export default function ContactForm({
                     if (path.startsWith('/contact')) return 'contact';
                     if (path.startsWith('/locations/')) return 'location';
                     if (path.startsWith('/journal/')) return 'journal';
+                    if (path === '/proposal-photography-sicily') return 'proposal';
                     return 'other';
                 })();
 
@@ -274,7 +284,7 @@ export default function ContactForm({
                     form_location: formLocation,
                     // Wedding context
                     venue: formData.location || undefined,
-                    wedding_date: formData.weddingDate || undefined,
+                    wedding_date: (!isProposal && formData.weddingDate) || undefined,
                 });
             }
 
@@ -342,7 +352,7 @@ export default function ContactForm({
                 {errorMsg('name')}
             </div>
             <div className={fieldClass('partnerName')}>
-                {label('partnerName', "Partner's Name", true)}
+                {label('partnerName', "Partner's Name", !isProposal)}
                 <input type="text" id={fieldId('partnerName')} name="partnerName" placeholder="Partner's Name" value={formData.partnerName} onChange={handleInputChange} {...errorProps('partnerName')} />
                 {errorMsg('partnerName')}
             </div>
@@ -357,11 +367,11 @@ export default function ContactForm({
                 <input type="tel" id={fieldId('phone')} name="phone" placeholder="+1 (555) 000-0000" value={formData.phone} onChange={handleInputChange} />
             </div>
 
-            {isCompact && (
+            {!isFull && (
                 <>
                     <div className={fieldClass('weddingDate')}>
-                        {label('weddingDate', 'Wedding Date', true)}
-                        <input type="text" id={fieldId('weddingDate')} name="weddingDate" placeholder={datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} {...errorProps('weddingDate')} />
+                        {label('weddingDate', isProposal ? 'Proposal Date' : 'Wedding Date', true)}
+                        <input type="text" id={fieldId('weddingDate')} name="weddingDate" placeholder={isProposal ? "A date, or when you're in Sicily" : datePlaceholder} value={formData.weddingDate} onChange={handleInputChange} {...errorProps('weddingDate')} />
                         {errorMsg('weddingDate')}
                     </div>
                     <div className="fg">
@@ -389,12 +399,12 @@ export default function ContactForm({
 
             {/* Venue — sempre visibile. Disabilitato quando pre-compilato */}
             <div className={`${fieldClass('location')} full`} style={{ gridColumn: '1 / -1' }}>
-                {label('location', 'Venue / Location', !venueHidden)}
+                {label('location', isProposal ? 'Location' : 'Venue / Location', !venueHidden)}
                 <input
                     type="text"
                     id={fieldId('location')}
                     name="location"
-                    placeholder="e.g. Tonnara di Scopello, or 'Undecided'"
+                    placeholder={isProposal ? "The place you picture, or 'Suggest one'" : "e.g. Tonnara di Scopello, or 'Undecided'"}
                     value={formData.location}
                     onChange={handleInputChange}
                     disabled={venueHidden}
@@ -426,8 +436,8 @@ export default function ContactForm({
             {showGroupLabels && <div className="form-group-label">Your vision</div>}
 
             <div className={`${fieldClass('vision')} full`} style={{ gridColumn: '1 / -1' }}>
-                {label('vision', 'Tell Me About Your Story', true)}
-                <textarea id={fieldId('vision')} name="vision" placeholder="How did you meet? What is the vibe of your day? Be as detailed as you like - I love stories." value={formData.vision} onChange={handleInputChange} {...errorProps('vision')} />
+                {label('vision', isProposal ? 'Tell Me Your Idea' : 'Tell Me About Your Story', true)}
+                <textarea id={fieldId('vision')} name="vision" placeholder={isProposal ? "How do you imagine the moment? Where are you staying? Is it a surprise?" : "How did you meet? What is the vibe of your day? Be as detailed as you like - I love stories."} value={formData.vision} onChange={handleInputChange} {...errorProps('vision')} />
                 {errorMsg('vision')}
             </div>
 

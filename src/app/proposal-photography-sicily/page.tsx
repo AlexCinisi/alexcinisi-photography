@@ -14,6 +14,7 @@ import SvcLocations from '@/components/sections/SvcLocations'
 import SvcProcess from '@/components/sections/SvcProcess'
 import SvcInvestment from '@/components/sections/SvcInvestment'
 import SvcRelated from '@/components/sections/SvcRelated'
+import ContactForm from '@/components/sections/ContactForm'
 import SvcCTA from '@/components/sections/SvcCTA'
 import SvcFaq from '@/components/sections/SvcFaq'
 
@@ -74,7 +75,7 @@ export default async function ProposalPhotographySicily() {
         headingLines={heroLines}
         subtitle={data.heroSubtitle}
         ctaText="Plan Your Proposal"
-        ctaHref="/contact"
+        ctaHref="#enquiry-form"
         fallbackEyebrow="Proposal Photography · Sicily"
         fallbackHeading={['Proposal Photography', 'in Sicily']}
       />
@@ -99,7 +100,7 @@ export default async function ProposalPhotographySicily() {
 
       <SvcProcess eyebrow="How It Works" heading={data.processHeading} steps={data.processSteps} />
 
-      <SvcInvestment eyebrow="Investment" heading={data.investmentHeading} packages={data.investmentPackages} ctaText="Start the conversation →" ctaHref="/contact" />
+      <SvcInvestment eyebrow="Investment" heading={data.investmentHeading} packages={data.investmentPackages} ctaText="Start the conversation →" ctaHref="#enquiry-form" />
 
       {/* ─── TESTIMONIALS ─── */}
       {data.testimonials?.length > 0 && (
@@ -153,12 +154,14 @@ export default async function ProposalPhotographySicily() {
 
       <SvcRelated eyebrow="Real Stories" heading={<>Proposals I&apos;ve <em>Witnessed</em></>} posts={data.relatedJournalPosts} />
 
+      <ContactForm variant="proposal" />
+
       <SvcCTA
         eyebrow="Your Moment Awaits"
         heading={<>Let&apos;s Plan Your <em>Moment in Sicily</em></>}
         body="Tell me the location you picture, or ask me to suggest one. I usually reply within one working day, and we start building the moment together."
         ctaText="Start the conversation"
-        ctaHref="/contact"
+        ctaHref="#enquiry-form"
       />
 
       {/* ─── JSON-LD ─── */}

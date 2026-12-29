@@ -87,7 +87,6 @@ export default function LayoutShell({ children, logo, logoFooter }: LayoutShellP
     || pathname?.startsWith('/ads')
     || pathname === '/sicily-wedding-guide'
     || pathname === '/guide-confirmed'
-  const isServicePage = pathname === '/proposal-photography-sicily'
 
   return (
     <>
@@ -105,7 +104,7 @@ export default function LayoutShell({ children, logo, logoFooter }: LayoutShellP
       {!isBareShell && (
         <>
           <Footer logo={logo} logoFooter={logoFooter} />
-          {!isServicePage && <StickyMobileCTA />}
+          <StickyMobileCTA />
         </>
       )}
     </>

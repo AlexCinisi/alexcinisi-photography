@@ -166,7 +166,7 @@ export function ownerEmail(data: ContactFormData, context: OwnerEmailContext) {
 
   const place = [known(city), known(country)].filter(Boolean).join(', ');
   const summary: [string, string][] = [
-    ['Matrimonio', describeWeddingDate(data.weddingDate, now)],
+    [data.serviceType === 'Proposal' ? 'Proposta' : 'Matrimonio', describeWeddingDate(data.weddingDate, now)],
     ['Dove', data.location || 'non indicato'],
     ['Scrivono da', [place, describeTimeDifference(context.timeZone, now)].filter(Boolean).join(' · ')],
     ['Pagina del modulo', describePage(data.pageUrl)],

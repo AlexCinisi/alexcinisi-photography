@@ -5,8 +5,9 @@ import { usePathname } from 'next/navigation';
 
 // Le pagine che hanno già il modulo: il pulsante scende lì, senza cambiare
 // pagina. Nelle location così resta scritta la venue.
+const PROPOSAL = '/proposal-photography-sicily';
 const hasForm = (pathname: string) =>
-    pathname === '/' || pathname === '/contact' || /^\/locations\/[^/]+$/.test(pathname);
+    pathname === '/' || pathname === '/contact' || pathname === PROPOSAL || /^\/locations\/[^/]+$/.test(pathname);
 
 export default function StickyMobileCTA() {
     const pathname = usePathname() || '';
@@ -27,7 +28,9 @@ export default function StickyMobileCTA() {
 
     return (
         <div className="sticky-mob">
-            <Link href={formOnPage ? '#enquiry-form' : '/contact'}>Reserve Your Date</Link>
+            <Link href={formOnPage ? '#enquiry-form' : '/contact'}>
+                {pathname === PROPOSAL ? 'Plan Your Proposal' : 'Reserve Your Date'}
+            </Link>
         </div>
     );
 }
