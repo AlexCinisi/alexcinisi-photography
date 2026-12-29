@@ -1,3 +1,5 @@
+'use client'
+
 import { defineConfig, type SanityDocumentLike } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemas'
@@ -41,6 +43,13 @@ export default defineConfig({
         actions: (prev, { schemaType }) =>
             SINGLETON_TYPES.includes(schemaType)
                 ? prev.filter((action) => action.action !== 'duplicate')
+                : prev,
+
+        // Via anche dal «+» in alto. Nel suo elenco si puo' ancora crearlo: la Guida
+        // gratuita, per esempio, un documento non l'ha mai avuto.
+        newDocumentOptions: (prev, { creationContext }) =>
+            creationContext.type === 'global'
+                ? prev.filter(({ templateId }) => !SINGLETON_TYPES.includes(templateId))
                 : prev,
 
         productionUrl: async (prev, context) => {
