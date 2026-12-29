@@ -13,7 +13,8 @@
     "ds:check": "node scripts/ds-check.mjs",
     "ds:check:strict": "node scripts/ds-check.mjs --strict --tranne cc-toggle",
     "ds:selftest": "node scripts/ds-check.mjs --self-test",
-    "mappa:sito": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mappa-sito.mjs"
+    "mappa:sito": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/mappa-sito.mjs",
+    "backup:sanity": "node scripts/sanity-backup.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.5.3",
