@@ -463,8 +463,8 @@ export default async function JournalPostPage({
             ) : (
               post.location
             )}
-            {' · '}
-            {formatDate(post.date)}
+            {/* Nello Studio la data si lascia vuota quando non è nota */}
+            {post.date && <>{' · '}{formatDate(post.date)}</>}
             {' · '}
             {categoryLabel(post.category)}
           </p>
