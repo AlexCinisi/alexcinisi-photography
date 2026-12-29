@@ -40,7 +40,7 @@ export default function Testimonials({ items }: TestimonialsProps) {
 
     return (
         <section className="testimonials-section s-pearl pad" id="reviews">
-            <RevealOnScroll className="sec-head center" style={{ padding: '72px 64px 0' }}>
+            <RevealOnScroll className="sec-head center">
                 <div className="f-label">What Couples Say</div>
                 <h2 className="h2-lg">Straight From<br /><em>Their Hearts</em></h2>
             </RevealOnScroll>

@@ -402,18 +402,7 @@ export default async function AboutPage() {
       {/* ═══════════════════════════════════════════
           SEZIONE 4 — Testimonial (grey-bg)
           ═══════════════════════════════════════════ */}
-      {testimonials.length > 0 && (
-        <section className="s-pearl pad">
-          <div className="max" style={{ textAlign: 'center', marginBottom: 52 }}>
-            <RevealOnScroll>
-              <p className="f-label" style={{ justifyContent: 'center' }}>
-                In Their Words
-              </p>
-            </RevealOnScroll>
-          </div>
-          <Testimonials items={testimonials} />
-        </section>
-      )}
+      <Testimonials items={testimonials} />
 
       {/* ═══════════════════════════════════════════
           SEZIONE 5 — Credenziali + Sicilia (white)
@@ -516,9 +505,7 @@ export default async function AboutPage() {
       {/* ═══════════════════════════════════════════
           SEZIONE 6 — FAQ (pearl)
           ═══════════════════════════════════════════ */}
-      <section className="s-pearl pad">
-        <FAQ label="Common Questions" items={faqItems} />
-      </section>
+      <FAQ label="Common Questions" items={faqItems} />
 
       {/* ═══════════════════════════════════════════
           SEZIONE 7 — CTA Bridge (white)

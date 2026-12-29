@@ -39,6 +39,13 @@
   --type-18: 1.125rem;
   --type-20: 1.25rem;
   --type-22: 1.375rem;
+
+  /* — Spazio sopra e sotto ogni sezione: 120 px, 80 sotto i 960 — */
+  --space-section: 120px;
+}
+
+@media (max-width: 960px) {
+  :root { --space-section: 80px; }
 }
 
 /* Sul telefono nessuna scritta sotto i 12 px. Fanno eccezione le foto d'apertura: lì il
@@ -788,7 +795,7 @@ nav.scrolled .nav-logo img {
    LAYOUT HELPERS
    ============================================ */
 .pad {
-  padding: 120px 64px;
+  padding: var(--space-section) 64px;
 }
 
 .pad-lg {
@@ -1113,7 +1120,7 @@ nav.scrolled .nav-logo img {
    ============================================ */
 .portfolio-masonry {
   background: var(--warm-black);
-  padding: 100px 48px;
+  padding: 0 48px; /* lo spazio sopra e sotto lo dà il .pad che ha dentro */
 }
 
 .portfolio-masonry .sec-head .f-label {
@@ -1381,7 +1388,7 @@ nav.scrolled .nav-logo img {
 /* CTA bridge */
 .about-cta-bridge {
   text-align: center;
-  padding: 100px 64px;
+  padding: var(--space-section) 64px;
   background: var(--white);
 }
 .about-cta-bridge .h2 {
@@ -1434,7 +1441,7 @@ nav.scrolled .nav-logo img {
     font-size: 2rem;
   }
   .about-cta-bridge {
-    padding: 72px 24px;
+    padding-inline: 24px;
   }
   /* Su mobile: immagine sopra, testo sotto */
   .about-philosophy-img { order: -1; }
@@ -3340,7 +3347,7 @@ a.journal-credit-name:hover {
   .press-bar-logo { height: 28px; }
 
   .pad {
-    padding: 80px 24px;
+    padding-inline: 24px;
   }
 
   .pad-lg {
@@ -3415,7 +3422,7 @@ a.journal-credit-name:hover {
 
   /* Masonry mobile — 3 columns */
   .portfolio-masonry {
-    padding: 72px 16px;
+    padding: 0 16px;
   }
 
   form {
@@ -4883,7 +4890,10 @@ a.journal-credit-name:hover {
    ============================================================ */
 
 .svc-page { background: var(--white); color: var(--ink); }
-.svc-page section { padding: clamp(64px, 9vw, 112px) 24px; }
+.svc-page section { padding: var(--space-section) 24px; }
+/* La foto d'apertura tiene la sua misura: con più spazio diventerebbe più alta dello schermo */
+.svc-page .svc-hero { padding: clamp(64px, 9vw, 112px) 24px; }
+.svc-page .portfolio-masonry { padding-block: 0; }
 .svc-wrap { max-width: 1180px; margin: 0 auto; }
 .svc-wrap--narrow { max-width: 740px; margin: 0 auto; }
 
@@ -4978,6 +4988,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 /* ── SEO CONTENT ── */
 .svc-seo { background: var(--white); }
 .svc-seo .svc-body h2 { font-family: var(--font-redhat), 'Red Hat Display', sans-serif; font-size: 1.7rem; font-weight: 400; letter-spacing: -0.02em; margin: 44px 0 18px; }
+.svc-seo .svc-body > :first-child { margin-top: 0; }
 .svc-seo .svc-body h2 em { font-family: var(--font-bodoni), 'Bodoni Moda', serif; font-style: italic; font-weight: 400; }
 .svc-seo .svc-body h3 { font-size: var(--type-18); font-weight: 500; margin: 32px 0 13px; }
 .svc-seo .svc-body p { font-size: var(--type-17); color: var(--charcoal); line-height: 1.85; margin-bottom: 21px; }
