@@ -2,6 +2,7 @@
 
 import { useState, FormEvent, useRef, useEffect } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 import Image from 'next/image';
@@ -334,9 +335,9 @@ export default function ContactForm({
             <p style={{ fontSize: 'var(--type-14)', color: 'var(--charcoal)', lineHeight: 1.85, marginTop: 12 }}>
                 Your message has been received. I&apos;ll reply personally, usually within one working day.
             </p>
-            <button onClick={() => setStatus('idle')} className="btn-sub" style={{ marginTop: '1.5rem' }}>
+            <Button kind="submit" onClick={() => setStatus('idle')}>
                 Send another message
-            </button>
+            </Button>
         </div>
     );
 
@@ -531,19 +532,13 @@ export default function ContactForm({
                 )}
             </div>
 
-            <button
+            <Button
+                kind="submit"
                 type="submit"
-                className="btn-sub"
                 disabled={status === 'submitting' || !formData.privacyConsent || !turnstileToken}
-                style={{
-                    opacity: (status === 'submitting' || !formData.privacyConsent || !turnstileToken) ? 0.5 : 1,
-                    marginTop: '1.5rem',
-                    cursor: (status === 'submitting' || !formData.privacyConsent || !turnstileToken) ? 'not-allowed' : 'pointer',
-                    gridColumn: '1 / -1'
-                }}
             >
                 {status === 'submitting' ? 'Sending...' : (ctaText || defaultCtaText)}
-            </button>
+            </Button>
 
             {status === 'error' && errorMessage && (
                 <div style={{ gridColumn: '1 / -1' }}>

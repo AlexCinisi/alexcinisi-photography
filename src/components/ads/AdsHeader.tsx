@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { goToForm } from '@/lib/go-to-form'
+import Button from '@/components/ui/Button'
 
 interface AdsHeaderProps {
   ctaText: string
@@ -26,11 +27,6 @@ export default function AdsHeader({ ctaText, logoUrl, anchorId = 'book', dark = 
     return () => window.removeEventListener('scroll', onScroll)
   }, [lastY])
 
-  const scrollToBook = (e: React.MouseEvent) => {
-    e.preventDefault()
-    goToForm(anchorId)
-  }
-
   return (
     <header className={`lp-header ${dark ? 'lp-header--dark' : ''} ${hidden ? 'hidden' : ''}`}>
       {logoUrl ? (
@@ -38,9 +34,9 @@ export default function AdsHeader({ ctaText, logoUrl, anchorId = 'book', dark = 
       ) : (
         <span className="lp-header-logo">Alex Cinisi</span>
       )}
-      <button className="lp-header-cta" onClick={scrollToBook}>
+      <Button kind="compact" onClick={() => goToForm(anchorId)}>
         {ctaText}
-      </button>
+      </Button>
     </header>
   )
 }

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
 
@@ -28,7 +28,7 @@ export default function SvcInvestment({ eyebrow = 'Investment', heading, package
           ))}
         </RevealOnScroll>
         <div className="svc-invest-cta">
-          <Link href={ctaHref} className="svc-btn">{ctaText}</Link>
+          <Button href={ctaHref}>{ctaText}</Button>
         </div>
       </div>
     </section>

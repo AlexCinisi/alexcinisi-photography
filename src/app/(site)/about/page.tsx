@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { client as sanityClient } from '@/lib/sanity/client';
 import { aboutPageQuery, aboutTestimonialsQuery } from '@/lib/sanity/queries';
 import { urlFor } from '@/lib/sanity/image';
+import Button from '@/components/ui/Button';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
 import FAQ from '@/components/sections/FAQ';
@@ -524,9 +525,9 @@ export default async function AboutPage() {
           </p>
         </RevealOnScroll>
         <RevealOnScroll delay="d2">
-          <Link href="/contact" className="btn-fill">
+          <Button href="/contact">
             Get in Touch &rarr;
-          </Link>
+          </Button>
           <p className="response-time">I reply personally, usually within one working day</p>
         </RevealOnScroll>
       </section>

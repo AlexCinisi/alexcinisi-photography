@@ -243,16 +243,8 @@ nav.scrolled .nav-logo img {
   gap: 28px;
 }
 
-.nav-cta {
-  color: var(--white);
-  background: var(--ink);
-  text-decoration: none;
-  transition: background .25s;
+.nav-right .btn-compact {
   z-index: 202;
-}
-
-.nav-cta:hover {
-  background: var(--charcoal);
 }
 
 /* Hamburger Button */
@@ -529,12 +521,16 @@ nav.scrolled .nav-logo img {
   animation: fadeUp .9s ease .9s both;
 }
 
-.hero .btn-fill {
+.hero .btn-fill,
+.svc-hero .btn-fill,
+.final-cta-inner .btn-fill {
   background: var(--off-white);
   color: var(--ink);
 }
 
-.hero .btn-fill:hover {
+.hero .btn-fill:hover,
+.svc-hero .btn-fill:hover,
+.final-cta-inner .btn-fill:hover {
   background: var(--white);
 }
 
@@ -604,26 +600,21 @@ nav.scrolled .nav-logo img {
 
 /* ============================================
    BUTTONS
-   Quattro tipi, una scritta sola. Qui carattere e misure; colori e hover nella
-   regola di ciascuno.
-   1. Pieno, 16×36, con la variante a contorno sul fondo scuro
-   2. Invio del modulo, largo quanto il modulo
-   3. Compatto, 11×24, nei menu. La barra sul telefono ha la sua imbottitura
-   4. Testo sottolineato
+   Quattro tipi, un componente solo: src/components/ui/Button.tsx.
+   1. .btn-fill, pieno; .btn-outline, la variante a contorno sul fondo scuro
+   2. .btn-sub, invio del modulo, largo quanto il modulo
+   3. .btn-compact, nei menu
+   4. .btn-text, testo sottolineato
+   Su foto e fondi scuri i colori li dà la regola della sezione.
+   .ads-closing-cta e .ads-form-submit: nomi vecchi, solo nelle landing spente.
    ============================================ */
 .btn-fill,
-.svc-btn,
-.svc-cta-btn,
-.ads-hero-cta,
 .ads-closing-cta,
+.btn-outline,
 .btn-sub,
 .ads-form-submit,
-.nav-cta,
-.lp-header-cta,
-.sticky-mob a,
+.btn-compact,
 .btn-text,
-.story-card-cta,
-.stories-intro-cta-link,
 .loc-card-link {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   font-size: var(--type-12);
@@ -633,24 +624,11 @@ nav.scrolled .nav-logo img {
 }
 
 .btn-fill,
-.svc-btn,
-.svc-cta-btn,
-.ads-hero-cta,
-.ads-closing-cta {
+.btn-outline {
   display: inline-block;
   padding: 16px 36px;
   text-align: center;
   text-decoration: none;
-}
-
-.btn-sub,
-.ads-form-submit {
-  padding: 17px;
-}
-
-.nav-cta,
-.lp-header-cta {
-  padding: 11px 24px;
 }
 
 .btn-fill {
@@ -664,19 +642,53 @@ nav.scrolled .nav-logo img {
   transform: translateY(-1px);
 }
 
-/* Pieno, variante a contorno */
-.film-copy .btn-fill,
-.svc-cta-btn {
+.btn-outline {
   background: transparent;
   color: var(--off-white);
   border: 1px solid var(--accent);
   transition: background .3s ease, color .3s ease;
 }
 
-.film-copy .btn-fill:hover,
-.svc-cta-btn:hover {
+.btn-outline:hover {
   background: var(--accent);
   color: var(--ink);
+}
+
+.btn-sub,
+.ads-form-submit,
+.btn-compact {
+  background: var(--ink);
+  color: var(--white);
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s;
+}
+
+.btn-sub:hover,
+.ads-form-submit:hover,
+.btn-compact:hover {
+  background: var(--charcoal);
+}
+
+.btn-sub,
+.ads-form-submit {
+  padding: 17px;
+}
+
+.btn-sub {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+}
+
+.btn-sub:disabled,
+.ads-form-submit:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn-compact {
+  padding: 11px 24px;
 }
 
 .btn-text {
@@ -686,6 +698,7 @@ nav.scrolled .nav-logo img {
   border: none;
   border-bottom: 1px solid var(--ink);
   padding-bottom: 3px;
+  cursor: pointer;
   transition: color .25s, border-color .25s;
   /* Area da toccare di almeno 24 px; il margine negativo non sposta niente. Vale per
      ogni link con padding e margine opposti in questo foglio. */
@@ -1633,11 +1646,12 @@ nav.scrolled .nav-logo img {
 .stories-intro-cta-link {
   display: inline-block;
   margin-top: 43px;
+}
+
+.stories-intro-cta-link,
+.stories-intro-cta-link:hover {
   color: inherit;
-  text-decoration: none;
-  padding: 5px 0 3px;
-  border-bottom: 1px solid currentColor;
-  transition: color 0.25s, border-color 0.25s;
+  border-color: currentColor;
 }
 
 .stories-intro-cta-link:hover {
@@ -1736,13 +1750,10 @@ nav.scrolled .nav-logo img {
 
 .story-card-h-copy .story-card-cta {
   color: rgba(250, 250, 248, .55);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(250, 250, 248, .18);
-  padding-bottom: 3px;
+  border-color: rgba(250, 250, 248, .18);
   padding-top: 4px;
   margin-top: 4px;
   align-self: flex-start;
-  transition: color .25s, border-color .25s;
 }
 
 .story-card-h-copy .story-card-cta:hover {
@@ -2360,20 +2371,6 @@ textarea {
   color: var(--charcoal);
 }
 
-.btn-sub {
-  grid-column: span 2;
-  background: var(--ink);
-  color: var(--white);
-  border: none;
-  cursor: pointer;
-  transition: background .25s;
-  margin-top: 6px;
-}
-
-.btn-sub:hover {
-  background: var(--charcoal);
-}
-
 /* --- FORM ERROR STATES --- */
 .fg--error input,
 .fg--error select,
@@ -2542,14 +2539,9 @@ footer {
   z-index: 99;
 }
 
-.sticky-mob a {
+.sticky-mob .btn-fill {
   display: block;
-  background: var(--ink);
-  color: var(--white);
-  text-decoration: none;
   padding: 13px;
-  text-align: center;
-  width: 100%;
 }
 
 /* ============================================
@@ -3275,7 +3267,7 @@ a.journal-credit-name:hover {
     min-height: 350px;
   }
 
-  .nav-cta {
+  .nav-right .btn-compact {
     display: none;
   }
 
@@ -3428,8 +3420,7 @@ a.journal-credit-name:hover {
   }
 
   .fg.full,
-  .priv-row,
-  .btn-sub {
+  .priv-row {
     grid-column: span 1;
   }
 
@@ -4145,12 +4136,6 @@ a.journal-credit-name:hover {
     height: 26px;
   }
 }
-.lp-header-cta {
-  color: var(--white); background: var(--ink);
-  border: none; cursor: pointer;
-  transition: background .25s;
-}
-.lp-header-cta:hover { background: var(--charcoal); }
 
 /* --- Ads Hero --- */
 .ads-hero {
@@ -4188,12 +4173,12 @@ a.journal-credit-name:hover {
   color: rgba(255,255,255,.8); max-width: 520px;
   margin: 0 auto 36px; line-height: 1.65;
 }
-.ads-hero-cta {
+.ads-hero .btn-fill {
   color: var(--ink); background: var(--white);
   border: 1px solid var(--white);
   transition: background .3s ease, color .3s ease;
 }
-.ads-hero-cta:hover {
+.ads-hero .btn-fill:hover {
   background: transparent;
   color: var(--white);
 }
@@ -4666,16 +4651,8 @@ a.journal-credit-name:hover {
   text-decoration: underline;
 }
 
-.ads-form-submit {
-  width: 100%;
-  background: var(--ink);
-  color: var(--white);
-  border: none;
-  cursor: pointer;
-  transition: background .25s;
-}
-.ads-form-submit:hover { background: var(--charcoal); }
-.ads-form-submit:disabled { opacity: .5; cursor: not-allowed; }
+.ads-form-submit { width: 100%; }
+.ads-form-card .btn-sub { margin-top: 0; }
 .ads-form-success { text-align: center; padding: 60px 20px; }
 .ads-form-success h3 { font-size: 1.4rem; font-weight: 300; color: var(--ink); margin-bottom: 12px; }
 .ads-form-card form h3 { font-size: var(--type-22); font-weight: 300; color: var(--ink); }
@@ -4822,11 +4799,6 @@ a.journal-credit-name:hover {
   color: var(--ink); max-width: 600px;
   margin: 0 auto 32px; line-height: 1.3;
 }
-.ads-closing-cta {
-  color: var(--white); background: var(--ink);
-  transition: background .25s;
-}
-.ads-closing-cta:hover { background: var(--charcoal); }
 .ads-closing-copyright { font-weight: 300; font-size: .75rem; color: var(--mid); margin-top: 40px; }
 
 /* --- Ads Location Cards (Proposal) --- */
@@ -4989,15 +4961,7 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-cta .sec-title { color: #fff; max-width: 20ch; margin: 0 auto; }
 .svc-cta .f-label { color: var(--accent); }
 .svc-cta p { color: rgba(250,250,248,0.7); max-width: 52ch; margin: 20px auto 0; line-height: 1.7; }
-.svc-cta-btn { margin-top: 36px; }
-
-/* ── BUTTON (hero / invest) ── */
-.svc-btn {
-  background: var(--ink); color: var(--off-white);
-  transition: opacity 0.3s ease;
-}
-.svc-btn:hover { opacity: 0.85; }
-.svc-hero .svc-btn { background: var(--off-white); color: var(--ink); }
+.svc-cta .btn-outline { margin-top: 36px; }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 860px) {
@@ -5166,12 +5130,12 @@ a.region-card:hover { transform: translateY(-4px); }
    brightness(0) invert(1) porta qualunque tinta a #FFFFFF, cioè --white:
    nessun colore nuovo in palette. */
 .lp-header--dark .lp-header-logo-svg { filter: brightness(0) invert(1); }
-.lp-header--dark .lp-header-cta {
+.lp-header--dark .btn-compact {
   background: var(--white);
   color: var(--ink);
   border: 1px solid var(--white);
 }
-.lp-header--dark .lp-header-cta:hover {
+.lp-header--dark .btn-compact:hover {
   background: transparent;
   color: var(--white);
 }
@@ -5200,12 +5164,12 @@ a.region-card:hover { transform: translateY(-4px); }
 .ads-hero.ads-hero--text-dark .ads-hero-eyebrow { color: var(--accent-dk); }
 .ads-hero.ads-hero--text-dark .ads-hero-subtitle { color: var(--charcoal); }
 .ads-hero.ads-hero--text-dark .ads-hero-micro { color: var(--mid); }
-.ads-hero.ads-hero--text-dark .ads-hero-cta {
+.ads-hero.ads-hero--text-dark .btn-fill {
   background: var(--ink);
   color: var(--off-white);
   border-color: var(--ink);
 }
-.ads-hero.ads-hero--text-dark .ads-hero-cta:hover {
+.ads-hero.ads-hero--text-dark .btn-fill:hover {
   background: transparent;
   color: var(--ink);
 }
@@ -5328,12 +5292,12 @@ a.region-card:hover { transform: translateY(-4px); }
 .ads-closing--dark { background: var(--ink); }
 .ads-closing--dark .ads-closing-quote { color: var(--white); }
 .ads-closing--dark .ads-section-subtitle { color: rgba(255,255,255,.75); }
-.ads-closing--dark .ads-closing-cta {
+.ads-closing--dark .btn-fill {
   background: var(--white);
   color: var(--ink);
   border: 1px solid var(--white);
 }
-.ads-closing--dark .ads-closing-cta:hover {
+.ads-closing--dark .btn-fill:hover {
   background: transparent;
   color: var(--white);
 }

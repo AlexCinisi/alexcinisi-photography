@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { client } from '@/lib/sanity/client'
 import { guideConfirmedQuery } from '@/lib/sanity/queries'
+import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 
 // Senza menu né piè di pagina, perché sta fuori da (site): la pagina è la finestra
@@ -45,9 +45,9 @@ export default async function GuideConfirmed() {
         )}
 
         <p style={{ marginTop: '36px' }}>
-          <Link href="/call" className="btn-text">
+          <Button kind="text" href="/call">
             {softCtaLabel}
-          </Link>
+          </Button>
         </p>
       </RevealOnScroll>
     </main>

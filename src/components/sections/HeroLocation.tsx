@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 
 interface HeroLocationProps {
@@ -53,8 +53,8 @@ export default function HeroLocation({
         </h1>
         <p className="hero-sub" style={{ maxWidth: '460px' }}>{subtitle}</p>
         <div className="hero-actions">
-          <Link href="#contact" className="btn-fill">Tell Me About Your Wedding</Link>
-          <Link href="#portfolio" className="btn-text">View Gallery</Link>
+          <Button href="#contact">Tell Me About Your Wedding</Button>
+          <Button kind="text" href="#portfolio">View Gallery</Button>
         </div>
       </div>
     </section>

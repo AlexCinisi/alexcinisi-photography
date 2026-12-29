@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Button from '@/components/ui/Button'
 
 // Pagina da mandare alle coppie fotografate. Senza menu né piè di pagina, e
 // fuori dai motori di ricerca. Regole di Google: nessun premio, nessuna domanda
@@ -34,7 +35,7 @@ export default function ReviewPage() {
           Couples planning from abroad often read these before they get in touch.
         </p>
         <p>Say it in your own words, in the language you prefer.</p>
-        <a href={GOOGLE_REVIEW_URL} className="btn-fill">Write a review on Google</a>
+        <Button href={GOOGLE_REVIEW_URL}>Write a review on Google</Button>
         <p className="review-note">Google asks you to sign in. Any Google Account works, even without Gmail.</p>
         <p className="review-sign">Alex</p>
       </div>

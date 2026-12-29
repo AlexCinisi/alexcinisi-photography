@@ -1,6 +1,7 @@
 'use client'
 
 import { goToForm } from '@/lib/go-to-form'
+import Button from '@/components/ui/Button'
 
 interface AnchorCtaProps {
   /** id della sezione che ospita il form. */
@@ -17,8 +18,9 @@ interface AnchorCtaProps {
  */
 export default function AnchorCta({ anchorId, className, children }: AnchorCtaProps) {
   return (
-    <a
+    <Button
       href={`#${anchorId}`}
+      prefetch={false}
       className={className}
       onClick={(e) => {
         e.preventDefault()
@@ -26,6 +28,6 @@ export default function AnchorCta({ anchorId, className, children }: AnchorCtaPr
       }}
     >
       {children}
-    </a>
+    </Button>
   )
 }

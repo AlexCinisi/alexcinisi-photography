@@ -8,6 +8,7 @@ import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, home
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { resolveCollection, priceDigits } from '@/lib/collection';
 import { PortableText } from '@portabletext/react';
+import Button from '@/components/ui/Button';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroLocation from '@/components/sections/HeroLocation';
 import TrustBar from '@/components/sections/TrustBar';
@@ -296,11 +297,11 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
           </RevealOnScroll>
           <RevealOnScroll>
             <p>
-              <Link href="/getting-married-in-sicily" className="btn-text">Getting married in Sicily — the practical guide</Link>
+              <Button kind="text" href="/getting-married-in-sicily">Getting married in Sicily — the practical guide</Button>
             </p>
             {otherVenues.map((v: any) => (
               <p key={v._id}>
-                <Link href={`/locations/${v.slug.current}`} className="btn-text">{v.venueName} — {v.city}</Link>
+                <Button kind="text" href={`/locations/${v.slug.current}`}>{v.venueName} — {v.city}</Button>
               </p>
             ))}
           </RevealOnScroll>

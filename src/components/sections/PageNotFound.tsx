@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { featuredJournalPostsQuery } from '@/lib/sanity/queries';
+import Button from '@/components/ui/Button';
 import SectionHead from '@/components/ui/SectionHead';
 
 // Il contenuto della 404. Il menu lo mette chi la usa: src/app/not-found.tsx per gli
@@ -24,9 +25,9 @@ export default async function PageNotFound() {
             The link may be old, or the page may have moved.
           </p>
           <p style={{ lineHeight: 2.4 }}>
-            <Link href="/" className="btn-text">Home</Link>
+            <Button kind="text" href="/">Home</Button>
             {' · '}
-            <Link href="/locations" className="btn-text">Wedding Venues</Link>
+            <Button kind="text" href="/locations">Wedding Venues</Button>
           </p>
         </div>
       </section>
@@ -61,7 +62,7 @@ export default async function PageNotFound() {
             </>
           )}
           <p style={{ marginTop: 64, textAlign: 'center' }}>
-            <Link href="/contact" className="btn-fill">Tell Me About Your Wedding</Link>
+            <Button href="/contact">Tell Me About Your Wedding</Button>
           </p>
         </div>
       </section>

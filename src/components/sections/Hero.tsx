@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 import HeroImage from '@/components/ui/HeroImage';
 
 interface HeroProps {
@@ -37,8 +37,8 @@ export default function Hero({ image, alt, darkText }: HeroProps) {
                     Timeless destination wedding photography in Sicily for couples who believe their day deserves to be captured with heart, artistry and soul — not just a camera.
                 </p>
                 <div className="hero-actions">
-                    <Link href="#contact" className="btn-fill">Reserve Your Date</Link>
-                    <Link href="#portfolio" className="btn-text">Discover the Work</Link>
+                    <Button href="#contact">Reserve Your Date</Button>
+                    <Button kind="text" href="#portfolio">Discover the Work</Button>
                 </div>
             </div>
         </section>

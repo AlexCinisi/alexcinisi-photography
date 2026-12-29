@@ -1,6 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import { enquiryHref } from '@/lib/enquiry-form';
 
@@ -15,7 +15,7 @@ export default function FinalCTA() {
                     Fifty Years From Now,<br />You&apos;ll Open This Album<br /><em>And Fall In Love Again</em>
                 </h2>
                 <p>That&apos;s not a promise — it&apos;s the standard. Every image I create is designed to make you feel exactly what you felt in that moment, forever.</p>
-                <Link href={enquiryHref(pathname)} className="btn-fill" style={{ background: 'var(--off-white)', color: 'var(--ink)' }}>Begin Your Story →</Link>
+                <Button href={enquiryHref(pathname)}>Begin Your Story →</Button>
             </RevealOnScroll>
         </section>
     );

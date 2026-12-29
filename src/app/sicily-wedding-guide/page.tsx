@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import AdsHeader from '@/components/ads/AdsHeader'
 import AdsHero from '@/components/ads/AdsHero'
 import GuideForm from '@/components/guide/GuideForm'
@@ -211,10 +212,10 @@ export default async function SicilyWeddingGuidePage() {
         <RevealOnScroll>
           <h2 className="ads-closing-quote">{data?.finalHeading || 'Ready when you are'}</h2>
           <p className="ads-section-subtitle">{data?.finalBody || 'Download the guide and take your time with it. Or, if Sicily is already decided, skip ahead —'}</p>
-          <AnchorCta anchorId="guide-form" className="ads-closing-cta">{data?.finalCtaLabel || 'Send Me the Guide'}</AnchorCta>
+          <AnchorCta anchorId="guide-form">{data?.finalCtaLabel || 'Send Me the Guide'}</AnchorCta>
           <p style={{ marginTop: '28px' }}>
             {/* L'unico link che esce dalla pagina */}
-            <Link href="/call" className="btn-text">{data?.finalSecondaryLabel || 'Check your date instead →'}</Link>
+            <Button kind="text" href="/call">{data?.finalSecondaryLabel || 'Check your date instead →'}</Button>
           </p>
         </RevealOnScroll>
 

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 interface JournalPost {
@@ -90,13 +91,9 @@ export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
 
       {filtered.length > visibleCount && (
         <div style={{ textAlign: 'center', marginTop: 48 }}>
-          <button
-            className="btn-text"
-            onClick={() => setVisibleCount(prev => prev + 12)}
-            style={{ cursor: 'pointer' }}
-          >
+          <Button kind="text" onClick={() => setVisibleCount(prev => prev + 12)}>
             Load More Stories
-          </button>
+          </Button>
         </div>
       )}
     </>

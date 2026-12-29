@@ -23,6 +23,17 @@ export default tseslint.config(
             'react-hooks/set-state-in-effect': 'off',
         },
     },
+    // Quello che si ripete ha un componente solo: qui si ferma chi lo riscrive a mano
+    {
+        files: ['src/**/*.tsx'],
+        ignores: ['src/components/ui/Button.tsx'],
+        rules: {
+            'no-restricted-syntax': ['error', {
+                selector: 'JSXAttribute[name.name="className"] :matches(Literal[value=/\\bbtn-/], TemplateElement[value.raw=/\\bbtn-/])',
+                message: 'Un pulsante si scrive con <Button>, da @/components/ui/Button.',
+            }],
+        },
+    },
     // Landing spente: restano come sono
     { files: ['src/components/ads/**'], rules: { '@next/next/no-img-element': 'off' } },
 );

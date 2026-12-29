@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useEffect } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 /* Types for Sanity journal post data */
@@ -236,7 +236,7 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                             <p>Preserved with the intention<br />it deserves.</p>
                         </div>
                     </div>
-                    <Link href="/journal" className="stories-intro-cta-link">See All Stories</Link>
+                    <Button kind="text" href="/journal" className="stories-intro-cta-link">See All Stories</Button>
                 </RevealOnScroll>
             </section>
             <div
@@ -275,13 +275,14 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                                         <span className="story-card-badge">{getBadge(story)}</span>
                                         <h3 className="story-card-couple">{story.coupleName}</h3>
                                         <span className="story-card-venue">{story.location}</span>
-                                        <Link
+                                        <Button
+                                            kind="text"
                                             href={`/journal/${slug}`}
                                             className="story-card-cta"
                                             aria-label={`Explore this story: ${story.coupleName}`}
                                         >
                                             Explore This Story &rarr;
-                                        </Link>
+                                        </Button>
                                     </div>
                                 </div>
                             );

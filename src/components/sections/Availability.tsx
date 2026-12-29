@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 import type { AvailabilityItem } from '@/lib/availability';
@@ -21,7 +21,7 @@ export default function Availability({ items, text }: AvailabilityProps) {
                         <div className="f-label" style={{ marginBottom: '22px' }}>Availability</div>
                         <h2 className="h2" style={{ marginBottom: '16px' }}>Limited Dates<br /><em>Remaining</em></h2>
                         <p>{text}</p>
-                        <Link href="#contact" className="btn-fill" style={{ marginTop: '28px' }}>Check Your Date</Link>
+                        <Button href="#contact" style={{ marginTop: '28px' }}>Check Your Date</Button>
                     </div>
                     <div className="avail-cards">
                         {items.map((item, i) => (

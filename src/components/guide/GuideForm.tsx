@@ -3,6 +3,7 @@
 import { useState, FormEvent, useRef, useEffect } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 import { STUDIO_EMAIL } from '@/lib/studio';
+import Button from '@/components/ui/Button';
 
 interface GuideFormProps {
     heading: string;
@@ -230,9 +231,9 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                     size="flexible"
                 />
 
-                <button type="submit" className="ads-form-submit" disabled={status === 'submitting' || !turnstileToken}>
+                <Button kind="submit" type="submit" disabled={status === 'submitting' || !turnstileToken}>
                     {status === 'submitting' ? 'Sending…' : ctaLabel}
-                </button>
+                </Button>
 
                 {status === 'error' && errorMessage && (
                     <p className="fg-error">{errorMessage}</p>

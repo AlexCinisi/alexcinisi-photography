@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import SectionHead from '@/components/ui/SectionHead';
 import { COLLECTION_FALLBACK } from '@/lib/collection';
@@ -46,7 +46,7 @@ export default function Investment({
                                 <li key={i}>{item}</li>
                             ))}
                         </ul>
-                        <Link href="#contact" className="btn-fill" style={{ marginTop: '32px' }}>{ctaText}</Link>
+                        <Button href="#contact" style={{ marginTop: '32px' }}>{ctaText}</Button>
                     </RevealOnScroll>
                     <RevealOnScroll className="d2">
                         <div className="enhancements-box">

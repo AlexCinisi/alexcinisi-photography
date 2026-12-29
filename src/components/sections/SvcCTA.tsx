@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
 import type { ReactNode } from 'react'
@@ -11,7 +11,7 @@ export default function SvcCTA({ eyebrow = 'Your Moment Awaits', heading, body, 
       {heading && <SectionHead as="h2" label={eyebrow} title={heading} center />}
       <RevealOnScroll>
         {body && <p>{body}</p>}
-        <Link href={ctaHref} className="svc-cta-btn">{ctaText}</Link>
+        <Button kind="outline" href={ctaHref}>{ctaText}</Button>
       </RevealOnScroll>
     </section>
   )

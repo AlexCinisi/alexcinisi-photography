@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useEffect } from 'react';
-import Link from 'next/link';
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
@@ -92,7 +92,7 @@ export default function FilmSection({ image, alt }: FilmSectionProps) {
                 <h2 className="h2" style={{ color: 'var(--off-white)', marginBottom: '22px' }}>The Best of<br /><em>Both Worlds</em></h2>
                 <p>Digital holds the whole day, in true colour and fine detail. Film slows the pace: a Canon AE-1 Program, 35mm, Kodak Portra 400. The grain is soft, the skin tones are warm, and the light looks the way you remember it.</p>
                 <p>I reach for it in the quiet moments: a glance before the ceremony, late sun on a dress. Side by side, film and digital tell the same day at two different speeds.</p>
-                <Link href="#invest" className="btn-fill" style={{ marginTop: '22px' }}>See Investment Details</Link>
+                <Button kind="outline" href="#invest" style={{ marginTop: '22px' }}>See Investment Details</Button>
             </RevealOnScroll>
         </div>
     );

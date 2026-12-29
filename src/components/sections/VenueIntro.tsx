@@ -1,6 +1,6 @@
+import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import Link from 'next/link';
 import { urlFor } from '@/lib/sanity/image';
 
 interface VenueIntroProps {
@@ -19,7 +19,7 @@ export default function VenueIntro({ label, title, description, galleryLinkText 
         <h2 className="h2-lg" style={{ marginBottom: '28px' }}>{title}</h2>
         {description}
         <div style={{ marginTop: '36px' }}>
-          <Link href="#portfolio" className="btn-text">{galleryLinkText}</Link>
+          <Button kind="text" href="#portfolio">{galleryLinkText}</Button>
         </div>
       </RevealOnScroll>
 

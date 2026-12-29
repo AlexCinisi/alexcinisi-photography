@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { STUDIO_EMAIL } from '@/lib/studio';
+import Button from '@/components/ui/Button';
 
 interface NavProps {
     logo?: any;
@@ -82,7 +83,7 @@ export default function Nav({ logo }: NavProps) {
                     )}
                 </Link>
                 <div className="nav-right">
-                    <Link href="/contact" className="nav-cta">Reserve Your Date</Link>
+                    <Button kind="compact" href="/contact">Reserve Your Date</Button>
                     <button
                         className={`hamburger${menuOpen ? ' active' : ''}`}
                         id="hamburger"

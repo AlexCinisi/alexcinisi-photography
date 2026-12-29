@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Button from '@/components/ui/Button'
 import HeroImage, { PHONE_FULL } from '@/components/ui/HeroImage'
 
 interface SvcHeroProps {
@@ -34,7 +34,7 @@ export default function SvcHero({
         </h1>
         {subtitle && <p className="svc-hero-sub">{subtitle}</p>}
         <div className="svc-hero-actions">
-          <Link href={ctaHref} className="svc-btn">{ctaText}</Link>
+          <Button href={ctaHref}>{ctaText}</Button>
         </div>
       </div>
     </section>

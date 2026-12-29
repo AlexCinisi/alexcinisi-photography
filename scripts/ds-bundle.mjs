@@ -140,7 +140,7 @@ ${colorTokens.map(swatch).join('\n')}
     `<div class="card-note">Pieno · compatto · testo sottolineato · invio del modulo</div>
 <div class="card-row">
   <a href="#" class="${cls('btn-fill')}">Enquire</a>
-  <a href="#" class="${cls('nav-cta')}">Reserve your date</a>
+  <a href="#" class="${cls('btn-compact')}">Reserve your date</a>
   <a href="#" class="${cls('btn-text')}">Check your date now &rarr;</a>
 </div>
 <button type="button" class="${cls('btn-sub')}" style="width:100%;max-width:420px">Tell me about your wedding &rarr;</button>
@@ -195,7 +195,7 @@ Un design riceve solo la chiusura degli \`@import\` di \`styles.css\`, che tira 
 
 **Occhiello** — \`${cls('f-label')}\`: maiuscolo, spaziato, con un trattino oro generato da \`::before\`. È il modo canonico di introdurre un blocco.
 
-**Azioni** — quattro tipi, tutti in Red Hat a 12 px: \`${cls('btn-fill')}\` (pieno, fondo \`--ink\`; sul fondo scuro può essere a contorno, come \`${cls('svc-cta-btn')}\`) · \`${cls('btn-sub')}\` (invio del modulo, a tutta larghezza) · \`${cls('nav-cta')}\` (compatto, nei menu) · \`${cls('btn-text')}\` (link sottolineato da 1px).
+**Azioni** — quattro tipi, tutti in Red Hat a 12 px: \`${cls('btn-fill')}\` (pieno, fondo \`--ink\`; sul fondo scuro può essere a contorno, con \`${cls('btn-outline')}\`) · \`${cls('btn-sub')}\` (invio del modulo, a tutta larghezza) · \`${cls('btn-compact')}\` (compatto, nei menu) · \`${cls('btn-text')}\` (link sottolineato da 1px).
 
 **Form** — \`${cls('fg')}\` il campo · \`${cls('fg--error')}\` sul campo in errore · \`${cls('fg-error')}\` il messaggio · \`${cls('ads-form-card')}\` la card che contiene il form.
 
