@@ -155,7 +155,7 @@ export default async function AboutPage() {
               position="50% 50%"
             />
           </div>
-          <div className="hero-content" style={{ maxWidth: 600 }}>
+          <div className="hero-content">
             <RevealOnScroll>
               <p className="f-label">About</p>
             </RevealOnScroll>
