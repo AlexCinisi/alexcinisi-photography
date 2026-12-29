@@ -1,0 +1,56 @@
+name: Controlli
+
+# Avvisa, non blocca: Vercel mette online il push per conto suo.
+# Se un controllo è rosso, GitHub manda un'email.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Valori pubblici, già nel JavaScript del sito: servono a leggere i testi e le foto
+      NEXT_PUBLIC_SANITY_PROJECT_ID: th9rzv5a
+      NEXT_PUBLIC_SANITY_DATASET: production
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      # Ogni controllo gira anche se quello prima è rosso: un'email sola, con tutto dentro
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prove
+        if: ${{ !cancelled() }}
+        run: npm test
+
+      # cc-toggle è la sola classe senza stile già nota: sta nel banner dei cookie, che non si tocca
+      - name: Design system
+        if: ${{ !cancelled() }}
+        run: npm run ds:check:strict
+
+      - name: Build
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run build
+
+      - name: Peso delle pagine
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npm run peso

@@ -7,6 +7,7 @@
  *
  *   node scripts/ds-check.mjs              elenco reperti (exit 0)
  *   node scripts/ds-check.mjs --strict     exit 1 se ci sono reperti bloccanti
+ *       --tranne a,b                       con --strict: classi senza stile già note, da non bloccare
  *   node scripts/ds-check.mjs --json       output macchina
  *   node scripts/ds-check.mjs --self-test  prova di sensibilità su fixture
  *
@@ -615,4 +616,7 @@ if (argv.includes('--json')) {
   console.log(report(result));
 }
 
-if (argv.includes('--strict') && result.missing.length > 0) process.exit(1);
+if (argv.includes('--strict')) {
+  const note = argv.includes('--tranne') ? argv[argv.indexOf('--tranne') + 1].split(',') : [];
+  if (result.missing.some((classe) => !note.includes(classe))) process.exit(1);
+}

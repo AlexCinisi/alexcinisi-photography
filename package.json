@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "eslint . --max-warnings 0",
     "test": "node --test scripts/*.test.mjs",
     "peso": "node scripts/peso.mjs",
     "ds:check": "node scripts/ds-check.mjs",
-    "ds:check:strict": "node scripts/ds-check.mjs --strict",
+    "ds:check:strict": "node scripts/ds-check.mjs --strict --tranne cc-toggle",
     "ds:selftest": "node scripts/ds-check.mjs --self-test",
     "mappa:sito": "node scripts/mappa-sito.mjs"
   },
@@ -33,10 +34,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@next/eslint-plugin-next": "^16.5.3",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^5.7.0"
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.79.0"
   },
   "overrides": {
     "@vercel/frameworks": {
