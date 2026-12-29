@@ -87,6 +87,7 @@ export default function LayoutShell({ children, logo, logoFooter }: LayoutShellP
     || pathname?.startsWith('/ads')
     || pathname === '/sicily-wedding-guide'
     || pathname === '/guide-confirmed'
+    || pathname === '/review'
 
   return (
     <>

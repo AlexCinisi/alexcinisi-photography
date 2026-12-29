@@ -5325,3 +5325,75 @@ a.region-card:hover { transform: translateY(-4px); }
   text-transform: none;
   font-size: .62rem;
 }
+
+/* ============================================
+   REVIEW — pagina per le coppie fotografate
+   ============================================ */
+.review {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--white);
+}
+
+.review-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.review-text {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 72px 64px;
+}
+
+.review-text .h2-lg {
+  margin: 24px 0 32px;
+}
+
+.review-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+
+.review-text .btn-fill {
+  margin: 20px 0 24px;
+}
+
+.review-text .review-note {
+  font-size: .85rem;
+  color: var(--mid);
+}
+
+.review-text .review-sign {
+  font-family: var(--font-bodoni), 'Bodoni Moda', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin: 32px 0 0;
+}
+
+@media (max-width: 900px) {
+  .review {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  /* Sul telefono prima il testo: il pulsante resta nella prima schermata */
+  .review-photo {
+    order: 2;
+  }
+
+  .review-text {
+    padding: 48px 24px 56px;
+  }
+
+  .review-text .h2-lg {
+    font-size: var(--type-h1);
+  }
+}
