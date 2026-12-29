@@ -283,7 +283,7 @@ export default function AdsForm({
             </button>
 
             {status === 'error' && (
-              <p style={{ color: '#c44', fontSize: '.85rem', marginTop: 12, textAlign: 'center' }}>
+              <p style={{ color: 'var(--error)', fontSize: '.85rem', marginTop: 12, textAlign: 'center' }}>
                 Something went wrong. Please try again.
               </p>
             )}

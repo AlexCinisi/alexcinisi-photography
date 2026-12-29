@@ -15,7 +15,7 @@ Sito luxury wedding photography, pubblico USA/UK/AU. Custom CSS (NO Tailwind). S
 10. Check NEXT_PUBLIC_VERCEL_ENV === 'production' per non caricare GTM su preview.
 
 ## Design system
-Palette **chiusa a 11 token** in `:root`: non aggiungerne. Non esiste un rosso: il segnale d'errore è il peso del bordo. Font: Jost 300 testo corrente, Red Hat Display per il display, Bodoni Moda italic per l'accento corsivo, caricato solo al peso 400. 3:4 dominante; proporzioni per componente, hover e movimento (§10) in `../vault/03-Resources/design-system.md`; heroTextDark per hero chiari; `.hero` vuole un'immagine Sanity reale. Titoli sezione: SectionHead/.sec-title. `.ads-h2` è deprecata, tranne nella landing della guida; le altre classi `ads-*` restano.
+Palette **chiusa a 12 token** in `:root`: non aggiungerne. `--error`, un rosso scuro, serve solo agli errori dei moduli, insieme al bordo a 2px e alla frase. Font: Jost 300 testo corrente, Red Hat Display per il display, Bodoni Moda italic è l'unico corsivo, caricato solo al peso 400. 3:4 dominante; proporzioni per componente, hover e movimento (§10) in `../vault/03-Resources/design-system.md`; heroTextDark per hero chiari; `.hero` vuole un'immagine Sanity reale. Titoli sezione: SectionHead/.sec-title. `.ads-h2` è deprecata, tranne nella landing della guida; le altre classi `ads-*` restano.
 
 > I fatti sul CSS non si leggono qui: `npm run ds:check` li interroga, e questa riga è solo un orientamento. Se le due cose divergono, vince il CSS.
 

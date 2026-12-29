@@ -63,8 +63,8 @@ if (unmapped.length) {
   throw new Error(`globals.css usa variabili font non mappate dal bundle: ${unmapped.join(', ')}. Renderebbero nel font sbagliato.`);
 }
 
-if (colorTokens.length !== 11) {
-  throw new Error(`Attesi 11 token colore, trovati ${colorTokens.length}. La palette è cambiata: aggiorna il bundle e la nota di design system.`);
+if (colorTokens.length !== 12) {
+  throw new Error(`Attesi 12 token colore, trovati ${colorTokens.length}. La palette è cambiata: aggiorna il bundle e la nota di design system.`);
 }
 
 // ----------------------------------------------------------------- schede
@@ -98,7 +98,7 @@ const swatch = ([k, v]) => `  <div style="flex:0 0 148px">
   </div>`;
 
 const CARDS = [
-  card('Foundations', 'Colors', 'Palette chiusa a 11 token', 1000, 460, 'Colori',
+  card('Foundations', 'Colors', 'Palette chiusa a 12 token', 1000, 460, 'Colori',
     `<div class="card-note">Palette chiusa — non aggiungere colori</div>
 <div style="display:flex;flex-wrap:wrap;gap:20px">
 ${colorTokens.map(swatch).join('\n')}
@@ -145,7 +145,7 @@ ${colorTokens.map(swatch).join('\n')}
 <p style="max-width:560px;line-height:1.7;color:var(--mid)">Il testuale è un link sottolineato da un bordo di 1px, non un bottone travestito. È quello usato per le CTA morbide.</p>`),
 
   card('Components', 'FormField', 'Campo, e il suo stato di errore', 900, 420, 'Campo di form',
-    `<div class="card-note">.fg — e l'errore segnalato dal peso del bordo</div>
+    `<div class="card-note">.fg — e l'errore, in bordo e messaggio</div>
 <div class="${cls('ads-form-card')}" style="max-width:420px">
   <div class="${cls('fg')}">
     <label for="a">First name</label>
@@ -157,7 +157,7 @@ ${colorTokens.map(swatch).join('\n')}
     <p class="${cls('fg-error')}">Enter a valid email</p>
   </div>
 </div>
-<p style="margin-top:28px;max-width:560px;line-height:1.7;color:var(--mid)"><strong>Il segnale non è mai il colore.</strong> L'errore è il bordo inferiore che passa a 2px in <code>--ink</code>, e il messaggio riusa il registro tipografico delle label. Non esiste un rosso in questa palette, e non va introdotto.</p>`),
+<p style="margin-top:28px;max-width:560px;line-height:1.7;color:var(--mid)"><strong>Il rosso è solo per gli errori.</strong> Il bordo inferiore passa a 2px e sotto compare il messaggio, tutti e due in <code>--error</code>. Una conferma non è verde e non ha spunte.</p>`),
 
   card('Motion', 'Reveal', 'Comparsa allo scroll', 900, 240, 'Movimento',
     `<div class="card-note">.reveal → .reveal.visible</div>
@@ -201,11 +201,11 @@ Un design riceve solo la chiusura degli \`@import\` di \`styles.css\`, che tira 
 
 ## Regole che non si negoziano
 
-1. **La palette è chiusa a undici colori.** Sono in \`tokens/tokens.css\`. Aggiungerne uno è un emendamento al sistema, non una scelta di pagina.
-2. **Il segnale non è mai il colore.** Un errore è il bordo inferiore che passa a 2px in \`--ink\`; una conferma non è verde e non ha spunte. In questa palette non esiste un rosso, e non va introdotto.
+1. **La palette è chiusa a dodici colori.** Sono in \`tokens/tokens.css\`. Aggiungerne uno è un emendamento al sistema, non una scelta di pagina.
+2. **Il rosso è solo per gli errori dei moduli.** Il bordo inferiore passa a 2px e sotto compare il messaggio, tutti e due in \`--error\`. Il colore non è mai da solo: ci sono sempre il bordo spesso e la frase. Una conferma non è verde e non ha spunte.
 3. **Non esiste una classe \`.h1\`.** L'\`<h1>\` si veste con \`.h2-lg\`. Livello semantico e taglia visiva sono decisi separatamente.
 4. **Un \`<h3>\` nudo non ha una dimensione** — riceve solo famiglia e peso. Se ti serve, dagli una classe.
-5. **Tre font, tre ruoli.** Jost è il testo corrente (è il font del \`body\`). Red Hat Display è display, occhielli, bottoni. Bodoni Moda corsivo serve **una o due parole dentro un titolo**, mai un paragrafo. Il gesto tipografico del sito è un titolo Red Hat 300 con due parole in corsivo Bodoni: una volta per pagina, non due.
+5. **Tre font, tre ruoli.** Jost è il testo corrente (è il font del \`body\`). Red Hat Display è display, occhielli, bottoni. Bodoni Moda è l'unico corsivo del sito: una o due parole dentro un titolo, nomi delle coppie, numeri, recensioni e parole in risalto, mai un paragrafo di testo corrente. Il gesto tipografico del sito è un titolo Red Hat 300 con due parole in corsivo Bodoni: una volta per pagina, non due.
 6. **Niente hero fotografica inventata.** Il sito vieta una hero senza un'immagine reale. Se una pagina ha bisogno di respiro visivo, lo ottiene con spazio, tipografia e fondi.
 7. **Copy.** Bandite: *beautiful, stunning, gorgeous, lovely, perfect, breathtaking, amazing*.
 
