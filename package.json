@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --test scripts/*.test.mjs",
+    "peso": "node scripts/peso.mjs",
     "ds:check": "node scripts/ds-check.mjs",
     "ds:check:strict": "node scripts/ds-check.mjs --strict",
     "ds:selftest": "node scripts/ds-check.mjs --self-test",
