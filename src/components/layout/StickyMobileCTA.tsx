@@ -2,16 +2,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-// Le pagine che hanno già il modulo: il pulsante scende lì, senza cambiare
-// pagina. Nelle location così resta scritta la venue.
-const PROPOSAL = '/proposal-photography-sicily';
-const hasForm = (pathname: string) =>
-    pathname === '/' || pathname === '/contact' || pathname === PROPOSAL || /^\/locations\/[^/]+$/.test(pathname);
+import { enquiryHref, hasEnquiryForm, PROPOSAL_PATH } from '@/lib/enquiry-form';
 
 export default function StickyMobileCTA() {
     const pathname = usePathname() || '';
-    const formOnPage = hasForm(pathname);
+    const formOnPage = hasEnquiryForm(pathname);
     const [formInView, setFormInView] = useState(false);
 
     // Davanti al modulo il pulsante non serve, e ne copre i campi.
@@ -28,8 +23,8 @@ export default function StickyMobileCTA() {
 
     return (
         <div className="sticky-mob">
-            <Link href={formOnPage ? '#enquiry-form' : '/contact'}>
-                {pathname === PROPOSAL ? 'Plan Your Proposal' : 'Reserve Your Date'}
+            <Link href={enquiryHref(pathname)}>
+                {pathname === PROPOSAL_PATH ? 'Plan Your Proposal' : 'Reserve Your Date'}
             </Link>
         </div>
     );
