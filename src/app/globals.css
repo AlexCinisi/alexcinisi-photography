@@ -4599,6 +4599,12 @@ a.journal-credit-name:hover {
   width: 100%;
   font-family: inherit;
 }
+/* Le misure della card qui sopra sono più forti di .fg--error: il bordo d'errore
+   si ripete qui, prima del focus, così si comporta come nel modulo contatti. */
+.ads-form-card .fg--error input {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--error);
+}
 .ads-form-card input::placeholder,
 .ads-form-card textarea::placeholder {
   color: rgba(58, 56, 53, .28);
