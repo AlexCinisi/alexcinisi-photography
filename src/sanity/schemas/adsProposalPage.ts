@@ -1,8 +1,6 @@
 import { defineType, defineField, defineArrayMember } from 'sanity'
 import {
-  ADS_INVESTMENT_PROPOSAL,
   ADS_PILLARS_PROPOSAL,
-  ADS_LOCATIONS_PROPOSAL,
   ADS_HOW_IT_WORKS,
   ADS_TRUST_BAR_PROPOSAL
 } from '../../lib/constants'

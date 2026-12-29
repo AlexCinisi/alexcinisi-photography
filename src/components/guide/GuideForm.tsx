@@ -70,7 +70,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
 
     const fieldClass = (field: string) => (formErrors[field] ? 'fg fg--error' : 'fg');
 
-    const ErrorMsg = ({ field }: { field: string }) => (
+    const errorMsg = (field: string) => (
         formErrors[field] ? <p className="fg-error">{formErrors[field]}</p> : null
     );
 
@@ -145,7 +145,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                         onBlur={() => handleBlur('name')}
                         autoComplete="given-name"
                     />
-                    <ErrorMsg field="name" />
+                    {errorMsg('name')}
                 </div>
 
                 <div className={fieldClass('email')}>
@@ -159,7 +159,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                         onBlur={() => handleBlur('email')}
                         autoComplete="email"
                     />
-                    <ErrorMsg field="email" />
+                    {errorMsg('email')}
                 </div>
 
                 <div className="fg">
@@ -216,7 +216,7 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                             {' '}and consent to the processing of my personal data (GDPR compliant).
                         </span>
                     </label>
-                    <ErrorMsg field="privacyConsent" />
+                    {errorMsg('privacyConsent')}
                 </div>
 
                 <Turnstile

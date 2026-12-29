@@ -176,8 +176,6 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         titleL2={data.heroLine2Italic || 'Wedding, Captured'}
         titleL3={data.heroLine3 || 'With Timeless Artistry'}
         subtitle={data.heroDescription || ''}
-        scrollText={data.heroCTAText || 'Scroll to discover'}
-        locationTag={`${data.venueName} · ${data.city}`}
       />
 
       {/* Trust Bar */}

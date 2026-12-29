@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 interface TrustBarItem {

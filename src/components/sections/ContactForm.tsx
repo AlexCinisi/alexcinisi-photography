@@ -118,8 +118,6 @@ export default function ContactForm({
     const isProposal = variant === 'proposal';
 
     const showGroupLabels = isFull;
-    const showDualInstagram = isFull;
-    const showPlanner = isFull;
 
     const defaultCtaText = isProposal
         ? 'Plan Your Proposal →'

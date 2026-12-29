@@ -126,10 +126,10 @@ export function daMarkdown(markdown) {
     else if (/^#\s/.test(riga)) throw new Error(`"# " è il titolo della pagina, che è già un campo: usa "## ". Riga: ${riga}`);
     else if (/^(<|\||```|---)/.test(riga)) throw new Error(`formato non previsto: ${riga.slice(0, 60)}`);
     else if (/^#.*\s#+$/.test(riga)) throw new Error(`togli i cancelletti in fondo: ${riga.slice(0, 60)}`);
-    else if ((m = /^(#{2,4})\s+(.+)/.exec(riga))) (chiudi(), metti(`h${m[1].length}`, m[2]));
-    else if ((m = /^>\s+(.+)/.exec(riga))) (chiudi(), metti('blockquote', m[1]));
-    else if ((m = /^-\s+(.+)/.exec(riga))) (chiudi(), metti('normal', m[1], 'bullet'));
-    else if ((m = /^\d{1,2}\.\s+(.+)/.exec(riga))) (chiudi(), metti('normal', m[1], 'number'));
+    else if ((m = /^(#{2,4})\s+(.+)/.exec(riga))) { chiudi(); metti(`h${m[1].length}`, m[2]); }
+    else if ((m = /^>\s+(.+)/.exec(riga))) { chiudi(); metti('blockquote', m[1]); }
+    else if ((m = /^-\s+(.+)/.exec(riga))) { chiudi(); metti('normal', m[1], 'bullet'); }
+    else if ((m = /^\d{1,2}\.\s+(.+)/.exec(riga))) { chiudi(); metti('normal', m[1], 'number'); }
     else if (/^(?:[#>+=~_]|[-*]\s|-\S|\d{1,2}[.)](?:\s|$)|\*{3})/.test(riga)) throw new Error(`formato non previsto: ${riga.slice(0, 60)}`);
     else if (eraVoce) throw new Error(`una voce sta su una riga sola; prima di un paragrafo lascia una riga vuota: ${riga.slice(0, 60)}`);
     else paragrafo.push(riga);

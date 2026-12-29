@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
 
@@ -26,10 +26,10 @@ export default function PortfolioLightbox({ items, startIndex, onClose }: Portfo
   }, []);
 
   // Close with animation
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setIsOpen(false);
     setTimeout(onClose, 350); // wait fadeOut before unmount
-  };
+  }, [onClose]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function PortfolioLightbox({ items, startIndex, onClose }: Portfo
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [items.length]);
+  }, [items.length, handleClose]);
 
   // Auto-scroll active thumbnail
   useEffect(() => {

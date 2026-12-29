@@ -8,8 +8,6 @@ interface HeroLocationProps {
   titleL2: string;
   titleL3: string;
   subtitle: string;
-  scrollText?: string;
-  locationTag?: string;
   darkText?: boolean;
 }
 
@@ -20,8 +18,6 @@ export default function HeroLocation({
   titleL2,
   titleL3,
   subtitle,
-  scrollText = "Scroll to discover",
-  locationTag,
   darkText = false
 }: HeroLocationProps) {
   return (

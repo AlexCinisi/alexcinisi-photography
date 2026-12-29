@@ -14,8 +14,8 @@
  *   node scripts/ds-bundle.mjs --check    verifica soltanto, non scrive
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const CSS_PATH = join(ROOT, 'src/app/globals.css');

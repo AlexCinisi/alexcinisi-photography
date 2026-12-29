@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
@@ -52,10 +52,6 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
         const TEXT_FROM = { r: 30, g: 29, b: 27 };     // ink (dark text)
         const TEXT_TO = { r: 230, g: 228, b: 224 };   // off-white (light text)
 
-        // Color endpoints for label/subtitle text
-        const LABEL_FROM = { r: 122, g: 118, b: 114 };  // mid
-        const LABEL_TO = { r: 180, g: 178, b: 174 };  // lighter mid
-
         let ticking = false;
 
         function lerp(from: number, to: number, t: number) {
@@ -68,7 +64,6 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
 
         function updateColors() {
             const rect = section!.getBoundingClientRect();
-            const vh = window.innerHeight;
 
             // Transition starts when the section is 60% into the viewport from the bottom
             // and completes when the section top reaches 20% from the top
@@ -131,7 +126,6 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
         let ticking = false;
 
         function updateScroll() {
-            const sectionRect = section!.getBoundingClientRect();
             const sectionTop = section!.offsetTop;
             const sectionHeight = section!.offsetHeight;
             const viewportHeight = window.innerHeight;
