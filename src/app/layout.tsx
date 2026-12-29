@@ -69,10 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
             siteName: "Alex Cinisi Photography",
         },
         twitter: {
+            // Niente title e description: Next mette quelli di openGraph della pagina
             card: "summary_large_image",
-            title: "Alex Cinisi Photography — Luxury Wedding Photographer Sicily",
-            description:
-                "Editorial destination wedding photography in Sicily. 50+ weddings photographed since 2019.",
         },
     };
 }

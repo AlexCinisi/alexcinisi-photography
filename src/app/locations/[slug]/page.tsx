@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title,
       description,
+      url: `/locations/${slug}`,
       type: 'website',
       ...(data.heroImage && {
         images: [{ url: urlFor(data.heroImage).width(1200).height(630).url() }],

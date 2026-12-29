@@ -51,6 +51,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
+      url: `/journal/${slug}`,
       type: 'article',
       ...(post.heroImage && {
         images: [
@@ -663,7 +664,7 @@ export default async function JournalPostPage({
               className="sec-head"
               style={{ marginBottom: 48 }}
             >
-              <div className="f-label">Continue Exploring</div>
+              <h2 className="f-label">Continue Exploring</h2>
             </RevealOnScroll>
             <div className="journal-related">
               {relatedStories
