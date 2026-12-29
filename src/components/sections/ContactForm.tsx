@@ -599,9 +599,11 @@ export default function ContactForm({
                     </RevealOnScroll>
 
                     {/* Form DX */}
-                    <RevealOnScroll className="d2">
-                        {status === 'success' ? successMessage : formContent}
-                    </RevealOnScroll>
+                    <div id="enquiry-form">
+                        <RevealOnScroll className="d2">
+                            {status === 'success' ? successMessage : formContent}
+                        </RevealOnScroll>
+                    </div>
                 </div>
             </div>
         </section>

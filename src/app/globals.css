@@ -2135,6 +2135,11 @@ nav.scrolled .nav-logo img {
   align-items: start;
 }
 
+/* Il pulsante fisso arriva qui: il menu in alto non deve coprire il primo campo */
+#enquiry-form {
+  scroll-margin-top: 110px;
+}
+
 .contact-left .h2 {
   margin-bottom: 22px;
 }
