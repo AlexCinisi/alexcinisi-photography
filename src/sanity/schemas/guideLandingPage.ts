@@ -13,7 +13,7 @@ export default defineType({
   // documenti, non i click. Serve a rendere l'errore visibile subito e in
   // Studio, non a rendere l'errore impossibile.
   validation: (Rule) =>
-    Rule.custom(async (doc: any, context: any) => {
+    Rule.custom(async (doc, context) => {
       if (!doc?._id) return true
       const baseId = String(doc._id).replace(/^drafts\./, '')
       const client = context.getClient({ apiVersion: '2024-01-01' })

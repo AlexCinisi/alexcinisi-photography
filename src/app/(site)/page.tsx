@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
-import { homePageQuery, featuredPortfolioQuery, featuredTestimonialsQuery, featuredJournalPostsQuery, homepageLocationsQuery, siteSettingsQuery } from '@/lib/sanity/queries';
+import { homeSeoQuery, homePageQuery, featuredPortfolioQuery, featuredTestimonialsQuery, featuredJournalPostsQuery, homepageLocationsQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { resolveCollection } from '@/lib/collection';
 
@@ -38,8 +38,7 @@ const SITE_URL = 'https://alexcinisiphotography.com';
 export async function generateMetadata(): Promise<Metadata> {
   // Fetch SEO fields from Sanity (solo i campi SEO, non tutto il documento)
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima pagina buona.
-  const data = await client
-    .fetch(`*[_type == "homePage"][0] { metaTitle, metaDescription, ogImage { ..., "alt": alt } }`);
+  const data = await client.fetch(homeSeoQuery);
 
   const title = data?.metaTitle || DEFAULT_TITLE;
   const description = data?.metaDescription || DEFAULT_DESCRIPTION;

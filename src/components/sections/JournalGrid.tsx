@@ -4,22 +4,9 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import type { AllJournalPostsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
-
-interface JournalPost {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  coupleName: string;
-  subtitle?: string;
-  location: string;
-  country?: string;
-  date: string;
-  category: string;
-  tags?: string[];
-  heroImage?: any;
-}
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -30,7 +17,7 @@ const CATEGORIES = [
   { value: 'bts', label: 'Behind the Scenes' },
 ];
 
-export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
+export default function JournalGrid({ posts }: { posts: AllJournalPostsQueryResult }) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [visibleCount, setVisibleCount] = useState(12);
   

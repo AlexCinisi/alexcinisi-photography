@@ -23,11 +23,12 @@ export function breadcrumbList(...steps: [name: string, path: string][]) {
     };
 }
 
-export function faqPage(faqs: { question: string; answer: string }[]) {
+/** Una domanda senza testo o senza risposta resta fuori: per Google è un errore. */
+export function faqPage(faqs: { question?: string; answer?: string }[]) {
     return {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faqs.map(({ question, answer }) => ({
+        mainEntity: faqs.filter(({ question, answer }) => question && answer).map(({ question, answer }) => ({
             '@type': 'Question',
             name: question,
             acceptedAnswer: { '@type': 'Answer', text: answer },

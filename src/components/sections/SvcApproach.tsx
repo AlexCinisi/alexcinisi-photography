@@ -1,11 +1,11 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { ProposalPageData } from '@/lib/sanity/queries'
 
-interface SvcPillar { title: string; description: string }
 interface SvcApproachProps {
   eyebrow?: string
-  heading?: string
-  pillars?: SvcPillar[]
+  heading: ProposalPageData['approachHeading']
+  pillars: ProposalPageData['approachPillars']
 }
 
 export default function SvcApproach({ eyebrow = 'How I Work', heading, pillars }: SvcApproachProps) {

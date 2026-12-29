@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "test": "node --test scripts/*.test.mjs",
+    "typegen": "sanity schema extract --force --enforce-required-fields --path .sanity/schema.json && sanity typegen generate",
     "peso": "node scripts/peso.mjs",
     "ds:check": "node scripts/ds-check.mjs",
     "ds:check:strict": "node scripts/ds-check.mjs --strict --tranne cc-toggle",

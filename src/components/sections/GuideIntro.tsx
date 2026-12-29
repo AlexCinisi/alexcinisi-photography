@@ -1,7 +1,8 @@
 import { PortableText } from '@portabletext/react'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
-interface GuideIntroProps { eyebrow?: string; body?: any }
+interface GuideIntroProps { eyebrow?: string; body: GuidePageData['introBody'] }
 
 export default function GuideIntro({ eyebrow, body }: GuideIntroProps) {
   if (!body) return null

@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { urlFor } from '@/lib/sanity/image'
+import { urlFor, type SanityPhoto } from '@/lib/sanity/image'
 import AnchorCta from '@/components/ads/AnchorCta'
 
 interface AdsHeroProps {
@@ -10,7 +10,7 @@ interface AdsHeroProps {
   subtitle: string
   ctaText: string
   microText: string
-  image?: any // Sanity image object
+  image?: SanityPhoto | null
   secondaryCta?: React.ReactNode
   /** id dell'ancora a cui porta la CTA. Le due pagine ads usano 'book'. */
   anchorId?: string

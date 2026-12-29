@@ -59,7 +59,7 @@ export default async function LocationsHubPage() {
             </p>
           ) : (
             <div className="locations-hub-grid">
-              {locations.map((loc: any, i: number) => (
+              {locations.map((loc, i) => (
                 <RevealOnScroll key={loc._id} className={i % 2 === 1 ? 'd1' : ''}>
                   <Link href={`/locations/${loc.slug.current}`} className="location-hub-card">
                     <div className="location-hub-img">

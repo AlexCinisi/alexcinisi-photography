@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { client } from '@/lib/sanity/client'
+import { sitemapDatesQuery, sitemapLocationsQuery, sitemapStoriesQuery } from '@/lib/sanity/queries'
+import type { SitemapDatesQueryResult } from '@/lib/sanity/types.generated'
 
 export const revalidate = 3600 // rigenera ogni ora
 
@@ -8,17 +10,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Data vera dell'ultima modifica, dai contenuti che la pagina mostra. Google usa
   // lastmod solo se è affidabile: se Sanity non risponde si omette, mai "adesso".
-  const fetchPageDates = async (): Promise<Record<string, string | null>> => {
+  const fetchPageDates = async (): Promise<Partial<SitemapDatesQueryResult>> => {
     try {
-      return await client.fetch(`{
-        "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,
-        "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
-        "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
-        "proposal": *[_type == "proposalPage"][0]._updatedAt,
-        "guide": *[_type == "guidePage"][0]._updatedAt,
-        "about": *[_type == "aboutPage"][0]._updatedAt,
-        "contact": *[_type == "contactPage"][0]._updatedAt
-      }`)
+      return await client.fetch(sitemapDatesQuery)
     } catch (e) {
       console.error('Sitemap: failed to fetch page dates', e)
       return {}
@@ -28,12 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Journal posts da Sanity
   const fetchJournalPages = async (): Promise<MetadataRoute.Sitemap> => {
     try {
-      const posts = await client.fetch<{ slug: string; _updatedAt: string }[]>(
-        `*[_type == "journalPost" && defined(slug.current)] | order(date desc) {
-          "slug": slug.current,
-          _updatedAt
-        }`
-      )
+      const posts = await client.fetch(sitemapStoriesQuery)
       return posts.map((post) => ({
         url: `${baseUrl}/journal/${post.slug}`,
         lastModified: new Date(post._updatedAt),
@@ -49,12 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Location pages da Sanity
   const fetchLocationPages = async (): Promise<MetadataRoute.Sitemap> => {
     try {
-      const locations = await client.fetch<{ slug: string; _updatedAt: string }[]>(
-        `*[_type == "locationPage" && defined(slug.current)] | order(priority asc) {
-          "slug": slug.current,
-          _updatedAt
-        }`
-      )
+      const locations = await client.fetch(sitemapLocationsQuery)
       return locations.map((loc) => ({
         url: `${baseUrl}/locations/${loc.slug}`,
         lastModified: new Date(loc._updatedAt),

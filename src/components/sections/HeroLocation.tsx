@@ -1,9 +1,10 @@
 import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
+import type { SanityPhoto } from '@/lib/sanity/image';
 
 interface HeroLocationProps {
-  image?: any;
+  image?: SanityPhoto | null;
   eyebrow: string;
   titleL1: string;
   titleL2: string;

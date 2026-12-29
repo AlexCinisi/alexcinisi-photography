@@ -9,3 +9,4 @@ ds-bundle/
 .claude/
 .env*
 .sanity-bozze/
+.sanity/

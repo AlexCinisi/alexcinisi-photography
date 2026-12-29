@@ -100,7 +100,7 @@ export default async function AboutPage() {
 
   const faqItems =
     data?.faqItems && data.faqItems.length > 0
-      ? data.faqItems.map((f: { question: string; answer: string }) => ({
+      ? data.faqItems.map((f) => ({
           q: f.question,
           a: f.answer,
         }))

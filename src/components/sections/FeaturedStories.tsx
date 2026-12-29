@@ -3,23 +3,12 @@
 import { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import type { FeaturedJournalPostsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
-/* Types for Sanity journal post data */
-interface SanityStory {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  coupleName: string;
-  location: string;
-  tags?: string[];
-  heroImage?: any;
-  portfolioImage?: any;
-}
-
 interface FeaturedStoriesProps {
-  stories?: SanityStory[] | null;
+  stories: FeaturedJournalPostsQueryResult;
 }
 
 /* Fallback gradients for cards without images */
@@ -29,7 +18,7 @@ const GRADIENTS = [
   'linear-gradient(162deg, #F0ECE6, #E5E0D9, #DAD4CC)',
 ];
 
-function getBadge(story: SanityStory): string {
+function getBadge(story: FeaturedJournalPostsQueryResult[number]): string {
   if (story.tags && story.tags.length > 0) return story.tags[0];
   return 'Wedding';
 }

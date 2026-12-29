@@ -1,12 +1,13 @@
 import Button from '@/components/ui/Button'
 import HeroImage, { PHONE_FULL } from '@/components/ui/HeroImage'
+import type { SanityPhoto } from '@/lib/sanity/image'
 
 interface SvcHeroProps {
-  image?: any
-  eyebrow?: string
+  image: SanityPhoto | null
+  eyebrow: string | null
   /** Un | nel testo manda a capo. */
-  heading?: string
-  subtitle?: string
+  heading: string | null
+  subtitle: string | null
   ctaText?: string
   ctaHref?: string
   fallbackEyebrow?: string

@@ -72,7 +72,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Descrivi brevemente cosa si vede nella foto. Es: "Bride holding bouquet at Villa Valguarnera, Sicily"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO e accessibilità'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO e accessibilità'),
         },
         {
           name: 'caption',
@@ -109,7 +109,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Intimate wedding moment captured by Alex Cinisi in Sicily"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',
@@ -133,7 +133,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Alex Cinisi, luxury wedding photographer based in Sicily"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',
@@ -157,7 +157,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Film photography wedding detail shot on Kodak Portra"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',
@@ -184,7 +184,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Panoramic view of a luxury wedding ceremony in Taormina, Sicily"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',
@@ -208,7 +208,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Golden hour wedding reception at a Sicilian villa"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',
@@ -232,7 +232,7 @@ export default defineType({
           title: 'Alt Text (SEO)',
           type: 'string',
           description: 'Es: "Wedding couple walking through olive groves in Sicily at sunset"',
-          validation: (Rule: any) => Rule.required().warning('Alt text è fondamentale per SEO'),
+          validation: (Rule) => Rule.required().warning('Alt text è fondamentale per SEO'),
         },
         {
           name: 'caption',

@@ -2,10 +2,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import CookiePrefsButton from '@/components/CookiePrefsButton';
 import { copyrightLine } from '@/lib/copyright';
+import type { SiteLogoQueryResult } from '@/lib/sanity/types.generated';
 
 interface FooterProps {
-    logo?: any;
-    logoFooter?: any;
+    logo?: NonNullable<SiteLogoQueryResult>['siteLogo'];
+    logoFooter?: NonNullable<SiteLogoQueryResult>['siteLogoFooter'];
 }
 
 export default function Footer({ logo, logoFooter }: FooterProps) {

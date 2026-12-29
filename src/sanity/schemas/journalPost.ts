@@ -161,7 +161,7 @@ export default defineType({
         options: { hotspot: true },
         // UNICA validation: asset mancante
         validation: (Rule) =>
-          Rule.custom((value: any) => {
+          Rule.custom<{ asset?: { _ref?: string } }>((value) => {
             if (!value?.asset?._ref) {
               return '🔴 ASSET MANCANTE — Ricarica o rimuovi questa immagine.';
             }

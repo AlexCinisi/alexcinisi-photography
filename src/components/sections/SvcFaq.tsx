@@ -1,12 +1,12 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 import type { ReactNode } from 'react'
 
-interface FaqEntry { question: string; answer: string }
 interface SvcFaqProps {
   label?: string
   heading?: ReactNode
-  items: FaqEntry[]
+  items: (GuidePageData | ProposalPageData)['faqs']
   background?: 'pearl' | 'white'
 }
 

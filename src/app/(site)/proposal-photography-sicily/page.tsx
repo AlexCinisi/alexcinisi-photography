@@ -52,14 +52,10 @@ export default async function ProposalPhotographySicily() {
       <SvcIntro heading={data.introHeading} body={data.introBody} />
 
       {/* GALLERY — masonry vero riusando PortfolioGrid (coerenza col sito) */}
-      {data.galleryImages?.length > 0 && (
+      {!!data.galleryImages?.length && (
         <PortfolioGrid
           intro={{ label: 'Portfolio', title: <>Moments, <em>As They Happened</em></> }}
-          items={data.galleryImages.map((img: any) => ({
-            image: img,
-            coupleName: img.caption || '',
-            location: '',
-          }))}
+          items={data.galleryImages.map((img) => ({ image: img, coupleName: img.caption || '' }))}
         />
       )}
 
@@ -72,10 +68,10 @@ export default async function ProposalPhotographySicily() {
       <SvcInvestment eyebrow="Investment" heading={data.investmentHeading} packages={data.investmentPackages} ctaText="Start the conversation →" ctaHref="#enquiry-form" />
 
       {/* ─── TESTIMONIALS ─── */}
-      {data.testimonials?.length > 0 && (
+      {!!data.testimonials?.length && (
         <section className="svc-testi">
           <div className="svc-wrap">
-            {data.testimonials.map((t: any, i: number) => (
+            {data.testimonials.map((t, i) => (
               <RevealOnScroll key={i}>
                 <blockquote>
                   <q>{t.quote}</q>
@@ -89,9 +85,7 @@ export default async function ProposalPhotographySicily() {
 
       <SvcSeo body={data.seoContent} />
 
-      {data.faqs?.length > 0 && (
-        <SvcFaq label="Questions" heading={<>Before You <em>Ask</em></>} items={data.faqs} />
-      )}
+      <SvcFaq label="Questions" heading={<>Before You <em>Ask</em></>} items={data.faqs} />
 
       <SvcRelated eyebrow="Real Stories" heading={<>Proposals I&apos;ve <em>Witnessed</em></>} posts={data.relatedJournalPosts} />
 
@@ -119,7 +113,7 @@ export default async function ProposalPhotographySicily() {
           provider: { '@id': 'https://alexcinisiphotography.com/#business' },
         }}
       />
-      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
+      {!!data.faqs?.length && <JsonLd data={faqPage(data.faqs)} />}
     </main>
   )
 }

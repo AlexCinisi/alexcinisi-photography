@@ -1,14 +1,14 @@
 import PhotoIcon from '@/components/ui/PhotoIcon';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface VenueCalloutProps {
-    label: string;
+    label?: string;
     title: React.ReactNode;
     content: React.ReactNode;
     imageAlt?: string;
-    image?: any;
+    image?: SanityPhoto | null;
 }
 
 export default function VenueCallout({ label, title, content, imageAlt = "Venue Context", image }: VenueCalloutProps) {

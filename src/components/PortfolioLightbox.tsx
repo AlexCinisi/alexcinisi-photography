@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import type { PortfolioItem } from '@/components/sections/PortfolioGrid';
 
 export interface PortfolioLightboxProps {
-  items: any[];
+  items: PortfolioItem[];
   startIndex: number;
   onClose: () => void;
 }

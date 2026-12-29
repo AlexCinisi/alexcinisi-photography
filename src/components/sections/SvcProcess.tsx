@@ -1,8 +1,12 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { ProposalPageData } from '@/lib/sanity/queries'
 
-interface SvcProcessStep { step?: string; title?: string; description?: string }
-interface SvcProcessProps { eyebrow?: string; heading?: string; steps?: SvcProcessStep[] }
+interface SvcProcessProps {
+  eyebrow?: string
+  heading: ProposalPageData['processHeading']
+  steps: ProposalPageData['processSteps']
+}
 
 export default function SvcProcess({ eyebrow = 'How It Works', heading, steps }: SvcProcessProps) {
   if (!steps?.length) return null

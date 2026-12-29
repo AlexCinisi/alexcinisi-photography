@@ -83,8 +83,8 @@ export default async function SicilyWeddingGuidePage() {
     { label: 'The Seasons', text: 'The four seasons of a Sicilian wedding, honestly told: when to come for the golden light, when for the empty piazzas, and what most couples get wrong about summer.' },
     { label: 'The Approach', text: 'What luxury editorial coverage really means — and why the best portraits of your life will take twenty unhurried minutes, not two staged hours.' },
   ]
-  const pressOutlets: string[] = data?.pressOutlets?.length ? data.pressOutlets : ['VOGUE ITALIA', 'MARIE CLAIRE', "L'OFFICIEL"]
-  const reassurance: string[] = data?.formReassurance?.length ? data.formReassurance : ['[ALEX] rassicurazione 1', '[ALEX] rassicurazione 2', '[ALEX] rassicurazione 3']
+  const pressOutlets = data?.pressOutlets?.length ? data.pressOutlets : ['VOGUE ITALIA', 'MARIE CLAIRE', "L'OFFICIEL"]
+  const reassurance = data?.formReassurance?.length ? data.formReassurance : ['[ALEX] rassicurazione 1', '[ALEX] rassicurazione 2', '[ALEX] rassicurazione 3']
   const gallery = data?.portfolioImages?.length ? data.portfolioImages : []
   const portrait = data?.aboutPortrait?.asset ? data.aboutPortrait : null
 
@@ -123,7 +123,7 @@ export default async function SicilyWeddingGuidePage() {
           <h2 className="ads-h2">{data?.insideHeading || "What's inside the guide"}</h2>
 
           <div className="ads-pillars" style={{ marginTop: 'clamp(40px, 6vw, 64px)', textAlign: 'left' }}>
-            {insideBullets.map((b: { label: string; text: string }, i: number) => (
+            {insideBullets.map((b, i) => (
               <div key={i} className="ads-pillar">
                 <h3>{b.label}</h3>
                 <p>{b.text}</p>
@@ -135,7 +135,7 @@ export default async function SicilyWeddingGuidePage() {
               Sanity: sei riquadri vuoti sono peggio di nessuna griglia. */}
           {gallery.length > 0 && (
             <div className="ads-gallery-grid" style={{ marginTop: 'clamp(48px, 7vw, 80px)' }}>
-              {gallery.map((img: any, i: number) => (
+              {gallery.map((img, i) => (
                 <div key={i} className="ads-gallery-item">
                   <Image
                     src={urlFor(img).width(600).height(800).auto('format').quality(80).url()}

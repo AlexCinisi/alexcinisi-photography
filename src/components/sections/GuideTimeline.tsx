@@ -1,8 +1,11 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
-interface TimelineStep { when?: string; what?: string }
-interface GuideTimelineProps { heading?: string; steps?: TimelineStep[] }
+interface GuideTimelineProps {
+  heading: GuidePageData['timelineHeading']
+  steps: GuidePageData['timelineSteps']
+}
 
 export default function GuideTimeline({ heading, steps }: GuideTimelineProps) {
   if (!steps?.length) return null

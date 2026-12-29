@@ -1,5 +1,16 @@
+import { defineQuery } from 'next-sanity'
+import type { ContactPageQueryResult, GuidePageQueryResult, ProposalPageQueryResult } from './types.generated'
+
+// Le letture da Sanity. `npm run typegen` ne ricava i tipi, e `client.fetch` li usa da solo:
+// si rilancia quando cambia una lettura qui o uno schema in src/sanity/schemas.
+
+/** Il documento di una pagina, quando c'è: per i componenti che ne mostrano un pezzo. */
+export type GuidePageData = NonNullable<GuidePageQueryResult>
+export type ProposalPageData = NonNullable<ProposalPageQueryResult>
+export type ContactPageData = NonNullable<ContactPageQueryResult>
+
 // Fetch homepage singleton images + site logo
-export const homePageQuery = `*[_type == "homePage"][0] {
+export const homePageQuery = defineQuery(`*[_type == "homePage"][0] {
   // Hero
   heroImage {
     ...,
@@ -58,10 +69,13 @@ export const homePageQuery = `*[_type == "homePage"][0] {
   },
   metaTitle,
   metaDescription
-}`
+}`)
+
+// Titolo, descrizione e anteprima social della home
+export const homeSeoQuery = defineQuery(`*[_type == "homePage"][0] { metaTitle, metaDescription, ogImage { ..., "alt": alt } }`)
 
 // Fetch featured portfolio items for homepage grid (max 12)
-export const featuredPortfolioQuery = `*[_type == "portfolioItem" && featured == true] | order(order asc) [0...12] {
+export const featuredPortfolioQuery = defineQuery(`*[_type == "portfolioItem" && featured == true] | order(order asc) [0...12] {
   coupleName,
   location,
   badge,
@@ -83,19 +97,19 @@ export const featuredPortfolioQuery = `*[_type == "portfolioItem" && featured ==
     crop,
     alt
   }
-}`
+}`)
 
 // Recensioni in evidenza, dalla più recente: le prime 3 in home, le 3 dopo in About.
-export const featuredTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [0...3] {
+export const featuredTestimonialsQuery = defineQuery(`*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [0...3] {
   coupleName, country, countryFlag, location, quote, rating
-}`
+}`)
 
-export const aboutTestimonialsQuery = `*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [3...6] {
+export const aboutTestimonialsQuery = defineQuery(`*[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [3...6] {
   coupleName, country, countryFlag, location, quote, rating
-}`
+}`)
 
 // Location pages to show on homepage grid
-export const homepageLocationsQuery = `*[_type == "locationPage" && showOnHomepage == true] | order(priority asc) {
+export const homepageLocationsQuery = defineQuery(`*[_type == "locationPage" && showOnHomepage == true] | order(priority asc) {
   _id,
   venueName,
   city,
@@ -105,24 +119,24 @@ export const homepageLocationsQuery = `*[_type == "locationPage" && showOnHomepa
     ...,
     "alt": alt
   }
-}`;
+}`)
 
 
 // Fetch site logo for layout
-export const siteLogoQuery = `*[_type == "homePage"][0] {
+export const siteLogoQuery = defineQuery(`*[_type == "homePage"][0] {
   siteLogo { asset-> { url } },
   siteLogoFooter { asset-> { url } },
   favicon { asset-> { url } },
   appleTouchIcon { asset-> { url } },
   webManifestIcon { asset-> { url } }
-}`
+}`)
 
 // ============================
 // JOURNAL QUERIES
 // ============================
 
 // All journal posts for /journal index page (paginated)
-export const allJournalPostsQuery = `*[_type == "journalPost"] | order(date desc) [$start...$end] {
+export const allJournalPostsQuery = defineQuery(`*[_type == "journalPost"] | order(date desc) [$start...$end] {
   _id,
   title,
   slug,
@@ -137,10 +151,10 @@ export const allJournalPostsQuery = `*[_type == "journalPost"] | order(date desc
     ...,
     "alt": alt
   }
-}`
+}`)
 
 // Single journal post by slug
-export const journalPostBySlugQuery = `*[_type == "journalPost" && slug.current == $slug][0] {
+export const journalPostBySlugQuery = defineQuery(`*[_type == "journalPost" && slug.current == $slug][0] {
   ...,
   heroTextDark,
   pullQuote,
@@ -176,13 +190,13 @@ export const journalPostBySlugQuery = `*[_type == "journalPost" && slug.current 
       "alt": alt
     }
   }
-}`
+}`)
 
 // All journal slugs (for generateStaticParams)
-export const allJournalSlugsQuery = `*[_type == "journalPost"] { "slug": slug.current }`
+export const allJournalSlugsQuery = defineQuery(`*[_type == "journalPost"] { "slug": slug.current }`)
 
 // Featured journal posts for homepage stories section
-export const featuredJournalPostsQuery = `*[_type == "journalPost" && featured == true] | order(order asc) [0...6] {
+export const featuredJournalPostsQuery = defineQuery(`*[_type == "journalPost" && featured == true] | order(order asc) [0...6] {
   _id,
   title,
   slug,
@@ -197,7 +211,7 @@ export const featuredJournalPostsQuery = `*[_type == "journalPost" && featured =
     ...,
     "alt": alt
   }
-}`
+}`)
 
 
 // ============================
@@ -205,7 +219,7 @@ export const featuredJournalPostsQuery = `*[_type == "journalPost" && featured =
 // ============================
 
 // All locations for /locations hub page
-export const allLocationsQuery = `*[_type == "locationPage"] | order(priority asc) {
+export const allLocationsQuery = defineQuery(`*[_type == "locationPage"] | order(priority asc) {
   _id,
   title,
   slug,
@@ -217,10 +231,10 @@ export const allLocationsQuery = `*[_type == "locationPage"] | order(priority as
     ...,
     "alt": alt
   }
-}`
+}`)
 
 // Single location page by slug (full data)
-export const locationPageBySlugQuery = `*[_type == "locationPage" && slug.current == $slug][0] {
+export const locationPageBySlugQuery = defineQuery(`*[_type == "locationPage" && slug.current == $slug][0] {
   ...,
   venueIntroImage {
     ...,
@@ -266,17 +280,17 @@ export const locationPageBySlugQuery = `*[_type == "locationPage" && slug.curren
       "alt": alt
     }
   }
-}`
+}`)
 
 // All location slugs (for generateStaticParams)
-export const allLocationSlugsQuery = `*[_type == "locationPage"] { "slug": slug.current }`
+export const allLocationSlugsQuery = defineQuery(`*[_type == "locationPage"] { "slug": slug.current }`)
 
 // ============================
 // ABOUT QUERIES
 // ============================
 
 // About page
-export const aboutPageQuery = `*[_type == "aboutPage"][0] {
+export const aboutPageQuery = defineQuery(`*[_type == "aboutPage"][0] {
   heroFullImage {
     ...,
     "alt": alt
@@ -310,13 +324,13 @@ export const aboutPageQuery = `*[_type == "aboutPage"][0] {
   },
   metaTitle,
   metaDescription
-}`;
+}`)
 
 // ============================
 // CONTACT QUERIES
 // ============================
 
-export const contactPageQuery = `*[_type == "contactPage"][0] {
+export const contactPageQuery = defineQuery(`*[_type == "contactPage"][0] {
   heroImage { ..., "alt": alt },
   heroTextDark,
   title,
@@ -333,9 +347,9 @@ export const contactPageQuery = `*[_type == "contactPage"][0] {
   },
   metaTitle,
   metaDescription
-}`;
+}`)
 
-// Ads Landing Pages
+// Landing /ads, spente: senza `defineQuery`, quindi senza tipi, finché non ripartono
 export const adsLuxuryPageQuery = `*[_type == "adsLuxuryPage"][0] {
   heroImage { asset->, alt, hotspot, crop },
   heroEyebrow,
@@ -394,7 +408,7 @@ export const adsProposalPageQuery = `*[_type == "adsProposalPage"][0] {
 // ============================
 // SERVICE PAGE — PROPOSAL
 // ============================
-export const proposalPageQuery = `*[_type == "proposalPage"][0] {
+export const proposalPageQuery = defineQuery(`*[_type == "proposalPage"][0] {
   title,
   heroImage {
     ...,
@@ -432,9 +446,9 @@ export const proposalPageQuery = `*[_type == "proposalPage"][0] {
   },
   metaTitle, metaDescription,
   ogImage { asset-> { url }, alt }
-}`
+}`)
 
-export const guidePageQuery = `*[_type == "guidePage"][0] {
+export const guidePageQuery = defineQuery(`*[_type == "guidePage"][0] {
   _updatedAt,
   title,
   heroImage {
@@ -473,15 +487,15 @@ export const guidePageQuery = `*[_type == "guidePage"][0] {
     heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }
   },
   metaTitle, metaDescription,
-  ogImage { asset-> { url } }
-}`
+  ogImage { asset-> { url }, alt }
+}`)
 
-export const guideConfirmedQuery = `*[_type == "guideLandingPage"][0] {
+export const guideConfirmedQuery = defineQuery(`*[_type == "guideLandingPage"][0] {
   tyHeading, tyBody, tySoftCtaLabel,
   tyVideo { asset-> { url } }
-}`
+}`)
 
-export const guideLandingPageQuery = `*[_type == "guideLandingPage"][0] {
+export const guideLandingPageQuery = defineQuery(`*[_type == "guideLandingPage"][0] {
   heroImage { asset->, alt, hotspot, crop },
   heroEyebrow, heroHeading, heroSubtitle, heroCtaLabel, heroCtaMicrocopy, heroTextDark,
   pressLabel, pressOutlets,
@@ -494,9 +508,9 @@ export const guideLandingPageQuery = `*[_type == "guideLandingPage"][0] {
   finalHeading, finalBody, finalCtaLabel, finalSecondaryLabel,
   metaTitle, metaDescription,
   ogImage { asset->, alt, hotspot, crop }
-}`
+}`)
 
-export const siteSettingsQuery = `*[_type == "siteSettings"][0] {
+export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0] {
   availabilityAutoYear,
   availabilityRolloverMonth,
   availabilityItems[] { year, status, substatus, dotClass },
@@ -506,4 +520,23 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0] {
   collectionIncludes,
   collectionEnhancements,
   adsFormUrgency
-}`
+}`)
+
+// ============================
+// SITEMAP
+// ============================
+
+// Data dell'ultima modifica dei contenuti che ogni pagina mostra
+export const sitemapDatesQuery = defineQuery(`{
+  "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,
+  "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
+  "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
+  "proposal": *[_type == "proposalPage"][0]._updatedAt,
+  "guide": *[_type == "guidePage"][0]._updatedAt,
+  "about": *[_type == "aboutPage"][0]._updatedAt,
+  "contact": *[_type == "contactPage"][0]._updatedAt
+}`)
+
+export const sitemapStoriesQuery = defineQuery(`*[_type == "journalPost" && defined(slug.current)] | order(date desc) { "slug": slug.current, _updatedAt }`)
+
+export const sitemapLocationsQuery = defineQuery(`*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }`)

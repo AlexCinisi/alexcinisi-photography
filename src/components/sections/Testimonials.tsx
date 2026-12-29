@@ -2,13 +2,13 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 // Solo recensioni reali da Sanity. Nessun fallback: senza recensioni la sezione non si mostra.
 interface TestimonialItem {
-    quote: string;
-    flag?: string;
-    countryFlag?: string;
-    author?: string;
-    coupleName?: string;
-    location?: string;
-    rating?: number;
+    quote?: string | null;
+    flag?: string | null;
+    countryFlag?: string | null;
+    author?: string | null;
+    coupleName?: string | null;
+    location?: string | null;
+    rating?: number | null;
 }
 
 interface TestimonialsProps {

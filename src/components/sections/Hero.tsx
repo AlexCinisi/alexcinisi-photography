@@ -1,11 +1,12 @@
 import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import HeroImage from '@/components/ui/HeroImage';
+import type { SanityPhoto } from '@/lib/sanity/image';
 
 interface HeroProps {
-    image?: any;
-    alt?: string;
-    darkText?: boolean;
+    image?: SanityPhoto | null;
+    alt?: string | null;
+    darkText?: boolean | null;
 }
 
 export default function Hero({ image, alt, darkText }: HeroProps) {

@@ -33,8 +33,7 @@ export const revalidate = 3600;
 
 // SSG: generate all location slugs at build time
 export async function generateStaticParams() {
-  const slugs = await client.fetch(allLocationSlugsQuery);
-  return (slugs || []).map((s: { slug: string }) => ({ slug: s.slug }));
+  return client.fetch(allLocationSlugsQuery);
 }
 
 // Dynamic SEO metadata
@@ -78,7 +77,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   const collection = resolveCollection(settings);
 
   // Le prime due altre venue, già in ordine di `priority`
-  const otherVenues = (allLocations || []).filter((v: any) => v.slug?.current && v.slug.current !== slug).slice(0, 2);
+  const otherVenues = allLocations.filter((v) => v.slug.current !== slug).slice(0, 2);
 
   // Disponibilità: la venue vince se ha righe proprie, altrimenti eredita
   // quelle del sito. Un array vuoto in Studio significa «usa quelle del sito»,
@@ -135,7 +134,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       {/* Schema Markup */}
       <JsonLd data={placeSchema} />
       <JsonLd data={serviceSchema} />
-      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
+      {!!data.faqs?.length && <JsonLd data={faqPage(data.faqs)} />}
       <JsonLd data={breadcrumbList(['Locations', '/locations'], [data.venueName, `/locations/${slug}`])} />
 
       {/* Breadcrumb */}
@@ -157,8 +156,8 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       />
 
       {/* Trust Bar */}
-      {data.trustBarItems?.length > 0 && (
-        <TrustBar items={data.trustBarItems.map((item: any) => ({
+      {!!data.trustBarItems?.length && (
+        <TrustBar items={data.trustBarItems.map((item) => ({
           number: item.number,
           label: <>{item.label}</>
         }))} />
@@ -176,7 +175,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       )}
 
       {/* Photo Locations / Venue Details */}
-      {data.photoLocations?.length > 0 && (
+      {!!data.photoLocations?.length && (
         <VenueDetails
           label={data.photoSpotsLabel || 'Best Photo Locations'}
           title={data.photoSpotsTitle ? <span dangerouslySetInnerHTML={{ __html: data.photoSpotsTitle }} /> : undefined}
@@ -185,24 +184,19 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       )}
 
       {/* Gallery */}
-      {data.galleryImages?.length > 0 && (
+      {!!data.galleryImages?.length && (
         <PortfolioGrid
           intro={{
             label: data.galleryIntroLabel || `${data.venueName} Gallery`,
             title: data.galleryIntroTitle ? <span dangerouslySetInnerHTML={{ __html: data.galleryIntroTitle }} /> : <>Gallery</>,
             note: data.galleryIntroNote || ''
           }}
-          items={data.galleryImages.map((item: any) => ({
-            coupleName: item.title || '',
-            location: item.subtitle || '',
-            badge: item.badge || '',
-            image: item.image
-          }))}
+          items={data.galleryImages.map((item) => ({ coupleName: item.title || '', image: item.image }))}
         />
       )}
 
       {/* Pillars — Why Choose Me */}
-      {data.pillars?.length > 0 && (
+      {!!data.pillars?.length && (
         <Pillars
           intro={{
             label: data.pillarsLabel || 'Why Choose Me',
@@ -241,9 +235,9 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       />
 
       {/* Testimonials */}
-      {data.testimonials?.length > 0 && (
+      {!!data.testimonials?.length && (
         <Testimonials
-          items={data.testimonials.map((t: any) => ({
+          items={data.testimonials.map((t) => ({
             flag: t.countryFlag || '',
             quote: t.quote,
             coupleName: t.coupleName,
@@ -254,11 +248,11 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       )}
 
       {/* FAQ */}
-      {data.faqs?.length > 0 && (
+      {!!data.faqs?.length && (
         <FAQ
           heading={data.faqHeading || undefined}
           label={data.faqLabel || `Questions About ${data.venueName}`}
-          items={data.faqs.map((faq: any) => ({
+          items={data.faqs.map((faq) => ({
             q: faq.question,
             a: faq.answer
           }))}
@@ -276,7 +270,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             <p>
               <Button kind="text" href="/getting-married-in-sicily">Getting married in Sicily — the practical guide</Button>
             </p>
-            {otherVenues.map((v: any) => (
+            {otherVenues.map((v) => (
               <p key={v._id}>
                 <Button kind="text" href={`/locations/${v.slug.current}`}>{v.venueName} — {v.city}</Button>
               </p>
@@ -289,7 +283,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       <Availability items={availabilityItems} text={availabilityText} />
 
       {/* Related Stories from this venue (task 4.4 — cross-linking) */}
-      {data.relatedStories?.length > 0 && (
+      {data.relatedStories.length > 0 && (
         <section className="s-white pad">
           <div className="max">
             <RevealOnScroll className="sec-head" style={{ marginBottom: 48 }}>
@@ -297,7 +291,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
               <h2 className="h2">Real Weddings<br /><em>At This Venue</em></h2>
             </RevealOnScroll>
             <div className="journal-related">
-              {data.relatedStories.slice(0, 2).map((story: any) => (
+              {data.relatedStories.slice(0, 2).map((story) => (
                 <RevealOnScroll key={story._id}>
                   <Link href={`/journal/${story.slug.current}`} className="journal-related-card">
                     <div className="journal-related-img">

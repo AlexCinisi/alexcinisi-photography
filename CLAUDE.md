@@ -13,6 +13,7 @@ Sito luxury wedding photography, pubblico USA/UK/AU. Custom CSS (NO Tailwind). S
 8. Contact form 5 livelli (CSRF → Upstash 3/h/IP → Zod → honeypot → Turnstile): non toccare senza task dedicato.
 9. Prima di cambi slug: audit href raw in seoContent + redirect 301 nello stesso commit.
 10. Check NEXT_PUBLIC_VERCEL_ENV === 'production' per non caricare GTM su preview.
+11. Letture da Sanity in `src/lib/sanity/queries.ts`, con `defineQuery`. Cambiata una lettura o uno schema: `npm run typegen`, e `types.generated.ts` va nello stesso commit. Niente `any`.
 
 ## Design system
 Palette **chiusa a 12 token** in `:root`: non aggiungerne. `--error`, un rosso scuro, serve solo agli errori dei moduli, insieme al bordo a 2px e alla frase. Font: Jost 300 testo corrente, Red Hat Display per il display, Bodoni Moda italic è l'unico corsivo, caricato solo al peso 400. 3:4 dominante; proporzioni per componente, hover e movimento (§10) in `../vault/03-Resources/design-system.md`; heroTextDark per hero chiari; `.hero` vuole un'immagine Sanity reale. Titoli sezione: SectionHead/.sec-title. `.ads-h2` è deprecata, tranne nella landing della guida; le altre classi `ads-*` restano.

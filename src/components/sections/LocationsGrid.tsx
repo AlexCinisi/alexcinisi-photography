@@ -1,19 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import type { HomepageLocationsQueryResult } from '@/lib/sanity/types.generated';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
-interface LocationItem {
-  _id: string;
-  venueName: string;
-  city: string;
-  slug: { current: string };
-  homepageDescription?: string;
-  heroImage?: any;
-}
-
 interface LocationsGridProps {
-  locations?: LocationItem[] | null;
+  locations: HomepageLocationsQueryResult;
 }
 
 export default function LocationsGrid({ locations }: LocationsGridProps) {

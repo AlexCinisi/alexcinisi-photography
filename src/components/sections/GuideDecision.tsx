@@ -1,8 +1,12 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
-interface DecisionPath { label?: string; title?: string; description?: string }
-interface GuideDecisionProps { heading?: string; intro?: string; paths?: DecisionPath[] }
+interface GuideDecisionProps {
+  heading: GuidePageData['decisionHeading']
+  intro: GuidePageData['decisionIntro']
+  paths: GuidePageData['decisionPaths']
+}
 
 export default function GuideDecision({ heading, intro, paths }: GuideDecisionProps) {
   if (!paths?.length) return null

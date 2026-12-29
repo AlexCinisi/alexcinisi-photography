@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 interface TrustBarItem {
-    number: string;
+    number?: string;
     label: ReactNode;
 }
 

@@ -1,10 +1,11 @@
 import { PortableText } from '@portabletext/react'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { ProposalPageData } from '@/lib/sanity/queries'
 
 interface SvcIntroProps {
-  heading?: string
-  body?: any
+  heading: ProposalPageData['introHeading']
+  body: ProposalPageData['introBody']
 }
 
 export default function SvcIntro({ heading, body }: SvcIntroProps) {

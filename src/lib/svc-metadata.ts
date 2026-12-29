@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
+import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 
 /** Titolo, descrizione e anteprima social di Getting Married e Proposal, dal documento di Sanity. */
-export function svcMetadata(data: any, url: string, type: 'article' | 'website'): Metadata {
+export function svcMetadata(data: GuidePageData | ProposalPageData | null, url: string, type: 'article' | 'website'): Metadata {
   // Senza documento la pagina resta in piedi, ma fuori da Google
   if (!data) return { alternates: { canonical: url }, robots: { index: false, follow: true } }
 
   const title = data.metaTitle || data.title
-  const description = data.metaDescription
+  const description = data.metaDescription ?? undefined
   const image = data.ogImage?.asset?.url || data.heroImage?.asset?.url
   const alt = data.ogImage?.alt || data.heroImage?.alt || data.heroHeading || data.title
 

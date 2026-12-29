@@ -2,9 +2,9 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import SectionHead from '@/components/ui/SectionHead';
 
 interface DetailItem {
-    icon: string;
-    title: string;
-    description: string;
+    icon?: string;
+    title?: string;
+    description?: string;
 }
 
 interface VenueDetailsProps {

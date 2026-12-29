@@ -9,6 +9,7 @@ import useFormErrors from '@/components/ui/useFormErrors';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
 import { STUDIO_EMAIL } from '@/lib/studio';
+import type { ContactPageData } from '@/lib/sanity/queries';
 
 const HOW_FOUND_OPTIONS = [
     'Google',
@@ -26,13 +27,8 @@ interface ContactFormProps {
     venueHidden?: boolean;            // true nelle location pages
     venueValue?: string;              // pre-filled venue name
     ctaText?: string;                 // testo bottone submit
-    sidebarImage?: any;               // Sanity image object (solo nella contact page)
-    sidebarTestimonial?: {            // Testimonial nel sidebar (solo dove serve)
-        quote: string;
-        author: string;
-        location: string;
-        country: string;
-    };
+    sidebarImage?: ContactPageData['sidebarImage'];             // solo nella pagina contatti
+    sidebarTestimonial?: ContactPageData['sidebarTestimonial'];
 }
 
 export default function ContactForm({
@@ -152,9 +148,7 @@ export default function ContactForm({
         clearError(name);
     };
 
-    // Special handler for privacy consent since it has a specific name
-    const handlePrivacyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const checked = e.target.checked;
+    const setPrivacyConsent = (checked: boolean) => {
         setFormData(prev => ({ ...prev, privacyConsent: checked }));
         if (checked) clearError('privacyConsent');
     };
@@ -211,8 +205,8 @@ export default function ContactForm({
                     return 'other';
                 })();
 
-                (window as any).dataLayer = (window as any).dataLayer || [];
-                (window as any).dataLayer.push({
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
                     event: 'form_submit_success',
                     event_id: eventId,
                     form_name: 'contact_form',
@@ -412,7 +406,7 @@ export default function ContactForm({
                         name="privacyConsent"
                         aria-label="I have read the Privacy Policy"
                         checked={formData.privacyConsent}
-                        onChange={handlePrivacyChange}
+                        onChange={(e) => setPrivacyConsent(e.target.checked)}
                         {...errorProps('privacyConsent')}
                         style={{
                             opacity: 0,
@@ -442,7 +436,7 @@ export default function ContactForm({
                         )}
                     </span>
                 </label>
-                <span style={{ fontSize: 'var(--type-13)', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => handlePrivacyChange({ target: { checked: !formData.privacyConsent } } as any)}>
+                <span style={{ fontSize: 'var(--type-13)', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => setPrivacyConsent(!formData.privacyConsent)}>
                     I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
                 </span>
             </div>

@@ -4,30 +4,13 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_HOME } from '@/lib/constants';
 import PortfolioLightbox from '@/components/PortfolioLightbox';
 import Image from 'next/image';
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
+import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
 
-export interface SanityPortfolioItem {
+export interface PortfolioItem {
   coupleName: string
-  location: string
-  badge?: string
-  slug?: { current: string }
-  image?: {
-    asset: {
-      _id: string
-      url: string
-      metadata: {
-        dimensions: {
-          width: number
-          height: number
-          aspectRatio: number
-        }
-        lqip?: string
-      }
-    }
-    hotspot?: { x: number; y: number }
-    crop?: any
-    alt?: string
-  }
+  image: SanityPhoto | null
+  /** Proporzione dei riquadri di riserva, che non hanno la foto. */
+  ratio?: string
 }
 
 interface PortfolioIntro {
@@ -38,10 +21,10 @@ interface PortfolioIntro {
 
 interface PortfolioGridProps {
     intro?: PortfolioIntro;
-    items?: SanityPortfolioItem[] | null;
+    items?: PortfolioItem[] | null;
 }
 
-function getAspectRatio(item: any): string {
+function getAspectRatio(item: PortfolioItem): string {
   if (item.image?.asset?.metadata?.dimensions) {
     const { width, height } = item.image.asset.metadata.dimensions
     return `${width}/${height}`
@@ -49,7 +32,7 @@ function getAspectRatio(item: any): string {
   return item.ratio || '3/4'
 }
 
-function PortfolioItem({ item, index, onOpenLightbox }: { item: any, index: number, onOpenLightbox: () => void }) {
+function PortfolioCard({ item, index, onOpenLightbox }: { item: PortfolioItem, index: number, onOpenLightbox: () => void }) {
     const ref = useRef<HTMLDivElement>(null);
     const [visible, setVisible] = useState(false);
     
@@ -101,7 +84,7 @@ function PortfolioItem({ item, index, onOpenLightbox }: { item: any, index: numb
                             objectPosition: getHotspotPosition(item.image),
                         }}
                         placeholder={item.image.asset.metadata?.lqip ? 'blur' : 'empty'}
-                        blurDataURL={item.image.asset.metadata?.lqip}
+                        blurDataURL={item.image.asset.metadata?.lqip || undefined}
                     />
                 ) : (
                     <div style={{
@@ -171,7 +154,7 @@ export default function PortfolioGrid({
 
                 <div className="port-grid">
                     {portfolioItems.map((item, i) => (
-                        <PortfolioItem 
+                        <PortfolioCard 
                             key={i} 
                             item={item} 
                             index={i} 

@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import { urlFor } from '@/lib/sanity/image'
+import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 
 const components: PortableTextComponents = {
   types: {
@@ -22,7 +23,7 @@ const components: PortableTextComponents = {
 }
 
 /** Il testo lungo con le foto dentro, in fondo a Getting Married e Proposal. */
-export default function SvcSeo({ body }: { body?: any }) {
+export default function SvcSeo({ body }: { body: (GuidePageData | ProposalPageData)['seoContent'] }) {
   if (!body) return null
   return (
     <section className="svc-seo">

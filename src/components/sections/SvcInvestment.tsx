@@ -1,9 +1,15 @@
 import Button from '@/components/ui/Button'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { ProposalPageData } from '@/lib/sanity/queries'
 
-interface SvcPackage { name?: string; price?: string; includes?: string[] }
-interface SvcInvestmentProps { eyebrow?: string; heading?: string; packages?: SvcPackage[]; ctaText?: string; ctaHref?: string }
+interface SvcInvestmentProps {
+  eyebrow?: string
+  heading: ProposalPageData['investmentHeading']
+  packages: ProposalPageData['investmentPackages']
+  ctaText?: string
+  ctaHref?: string
+}
 
 export default function SvcInvestment({ eyebrow = 'Investment', heading, packages, ctaText = 'Start the conversation →', ctaHref = '/contact' }: SvcInvestmentProps) {
   if (!packages?.length) return null

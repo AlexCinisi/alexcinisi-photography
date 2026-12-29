@@ -1,14 +1,9 @@
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
-
-interface PressLogo {
-  name: string;
-  logo: any;
-  url?: string;
-}
+import type { HomePageQueryResult } from '@/lib/sanity/types.generated';
 
 interface PressBarProps {
-  logos?: PressLogo[];
+  logos?: NonNullable<HomePageQueryResult>['pressLogos'];
 }
 
 const FALLBACK_NAMES = [

@@ -2,13 +2,14 @@ import Image from 'next/image'
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
 interface GuideLightProps {
-  eyebrow?: string
-  heading?: string
-  image?: any
-  body?: string
-  pullquote?: string
+  eyebrow: GuidePageData['lightEyebrow']
+  heading: GuidePageData['lightHeading']
+  image: GuidePageData['lightImage']
+  body: GuidePageData['lightBody']
+  pullquote: GuidePageData['lightPullquote']
 }
 
 export default function GuideLight({ eyebrow, heading, image, body, pullquote }: GuideLightProps) {
@@ -30,7 +31,7 @@ export default function GuideLight({ eyebrow, heading, image, body, pullquote }:
                 height={dims?.height || 1750}
                 sizes="(max-width: 600px) 100vw, 50vw"
                 placeholder={lqip ? 'blur' : 'empty'}
-                blurDataURL={lqip}
+                blurDataURL={lqip || undefined}
                 style={{ width: '100%', height: 'auto', objectPosition: getHotspotPosition(image) }}
               />
             </RevealOnScroll>

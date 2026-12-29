@@ -1,8 +1,8 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 interface FAQItemData {
-    q: string;
-    a: string;
+    q?: string;
+    a?: string;
 }
 
 interface FAQProps {

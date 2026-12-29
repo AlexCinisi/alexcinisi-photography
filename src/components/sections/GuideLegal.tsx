@@ -1,8 +1,12 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
-interface LegalRow { nationality?: string; requirements?: string }
-interface GuideLegalProps { heading?: string; rows?: LegalRow[]; disclaimer?: string }
+interface GuideLegalProps {
+  heading: GuidePageData['legalHeading']
+  rows: GuidePageData['legalRows']
+  disclaimer: GuidePageData['legalDisclaimer']
+}
 
 export default function GuideLegal({ heading, rows, disclaimer }: GuideLegalProps) {
   if (!rows?.length) return null

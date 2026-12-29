@@ -2,10 +2,14 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 import type { ReactNode } from 'react'
 
-interface SvcRelatedPost { slug?: string; heroImage?: any; coupleName?: string; title?: string; location?: string }
-interface SvcRelatedProps { eyebrow?: string; heading?: ReactNode; posts?: SvcRelatedPost[] }
+interface SvcRelatedProps {
+  eyebrow?: string
+  heading?: ReactNode
+  posts: (GuidePageData | ProposalPageData)['relatedJournalPosts']
+}
 
 export default function SvcRelated({ eyebrow = 'Real Stories', heading, posts }: SvcRelatedProps) {
   if (!posts?.length) return null

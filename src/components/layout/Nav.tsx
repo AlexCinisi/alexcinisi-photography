@@ -4,10 +4,11 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { STUDIO_EMAIL } from '@/lib/studio';
+import type { SiteLogoQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
 
 interface NavProps {
-    logo?: any;
+    logo?: NonNullable<SiteLogoQueryResult>['siteLogo'];
 }
 
 export default function Nav({ logo }: NavProps) {

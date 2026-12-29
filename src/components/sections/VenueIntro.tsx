@@ -2,14 +2,14 @@ import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface VenueIntroProps {
   label: string;
   title: React.ReactNode;
   description: React.ReactNode;
   galleryLinkText?: string;
-  image?: any;
+  image?: SanityPhoto | null;
 }
 
 export default function VenueIntro({ label, title, description, galleryLinkText = "See Weddings", image }: VenueIntroProps) {

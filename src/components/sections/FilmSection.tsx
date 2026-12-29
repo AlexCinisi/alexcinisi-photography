@@ -4,11 +4,11 @@ import { useRef, useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface FilmSectionProps {
-    image?: any;
-    alt?: string;
+    image?: SanityPhoto | null;
+    alt?: string | null;
 }
 
 export default function FilmSection({ image, alt }: FilmSectionProps) {

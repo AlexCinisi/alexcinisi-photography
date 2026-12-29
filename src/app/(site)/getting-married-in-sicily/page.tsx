@@ -46,48 +46,25 @@ export default async function GettingMarriedInSicily() {
         fallbackHeading="Getting Married in Sicily|The Practical Guide"
       />
 
-      {data.introBody && (
-        <GuideIntro
-          eyebrow={data.lastReviewed ? `Last reviewed: ${data.lastReviewed}` : undefined}
-          body={data.introBody}
-        />
-      )}
-
-      {data.decisionPaths?.length > 0 && (
-        <GuideDecision heading={data.decisionHeading} intro={data.decisionIntro} paths={data.decisionPaths} />
-      )}
-
-      {data.legalRows?.length > 0 && (
-        <GuideLegal heading={data.legalHeading} rows={data.legalRows} disclaimer={data.legalDisclaimer} />
-      )}
-
-      {data.lightHeading && (
-        <GuideLight
-          eyebrow={data.lightEyebrow}
-          heading={data.lightHeading}
-          image={data.lightImage}
-          body={data.lightBody}
-          pullquote={data.lightPullquote}
-        />
-      )}
-
-      {data.regionCards?.length > 0 && (
-        <GuideRegions heading={data.regionsHeading} intro={data.regionsIntro} cards={data.regionCards} />
-      )}
-
-      {data.timelineSteps?.length > 0 && (
-        <GuideTimeline heading={data.timelineHeading} steps={data.timelineSteps} />
-      )}
-
-      {data.faqs?.length > 0 && (
-        <SvcFaq label="Questions" heading={<>Questions Couples <em>Actually Ask</em></>} items={data.faqs} />
-      )}
-
+      {/* Ogni sezione senza contenuto in Sanity non si mostra: lo decide il suo componente */}
+      <GuideIntro
+        eyebrow={data.lastReviewed ? `Last reviewed: ${data.lastReviewed}` : undefined}
+        body={data.introBody}
+      />
+      <GuideDecision heading={data.decisionHeading} intro={data.decisionIntro} paths={data.decisionPaths} />
+      <GuideLegal heading={data.legalHeading} rows={data.legalRows} disclaimer={data.legalDisclaimer} />
+      <GuideLight
+        eyebrow={data.lightEyebrow}
+        heading={data.lightHeading}
+        image={data.lightImage}
+        body={data.lightBody}
+        pullquote={data.lightPullquote}
+      />
+      <GuideRegions heading={data.regionsHeading} intro={data.regionsIntro} cards={data.regionCards} />
+      <GuideTimeline heading={data.timelineHeading} steps={data.timelineSteps} />
+      <SvcFaq label="Questions" heading={<>Questions Couples <em>Actually Ask</em></>} items={data.faqs} />
       <SvcSeo body={data.seoContent} />
-
-      {data.relatedJournalPosts?.length > 0 && (
-        <SvcRelated eyebrow="Real Stories" heading={<>Weddings I&apos;ve <em>Photographed Here</em></>} posts={data.relatedJournalPosts} />
-      )}
+      <SvcRelated eyebrow="Real Stories" heading={<>Weddings I&apos;ve <em>Photographed Here</em></>} posts={data.relatedJournalPosts} />
 
       <SvcCTA
         eyebrow="Your Sicily Wedding"
@@ -113,7 +90,7 @@ export default async function GettingMarriedInSicily() {
           mainEntityOfPage: CANONICAL,
         }}
       />
-      {data.faqs?.length > 0 && <JsonLd data={faqPage(data.faqs)} />}
+      {!!data.faqs?.length && <JsonLd data={faqPage(data.faqs)} />}
     </main>
   )
 }

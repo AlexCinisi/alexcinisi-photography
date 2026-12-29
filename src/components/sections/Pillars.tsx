@@ -3,9 +3,9 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import SectionHead from '@/components/ui/SectionHead';
 
 interface PillarItem {
-    number: string;
-    title: string;
-    description: string;
+    number?: string;
+    title?: string;
+    description?: string;
     quote?: string;
     quoteAuthor?: string;
 }

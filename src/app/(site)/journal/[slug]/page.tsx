@@ -8,6 +8,7 @@ import {
   journalPostBySlugQuery,
   allJournalSlugsQuery,
 } from '@/lib/sanity/queries';
+import type { JournalPostBySlugQueryResult } from '@/lib/sanity/types.generated';
 import { nextStories } from '@/lib/related-stories';
 import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
@@ -24,8 +25,7 @@ export const revalidate = 3600;
    Static Params
    ────────────────────────────────────── */
 export async function generateStaticParams() {
-  const slugs = await client.fetch(allJournalSlugsQuery);
-  return (slugs || []).map((s: { slug: string }) => ({ slug: s.slug }));
+  return client.fetch(allJournalSlugsQuery);
 }
 
 /* ──────────────────────────────────────
@@ -106,22 +106,7 @@ function categoryLabel(cat: string) {
    - Two consecutive non-fullWidth portraits → side-by-side pair
    - Lone portrait at end                  → centered at 60%
    ────────────────────────────────────── */
-type GalleryImage = {
-  _key?: string;
-  alt?: string;
-  caption?: string;
-  fullWidth?: boolean;
-  asset?: {
-    _id: string;
-    url: string;
-    metadata?: {
-      dimensions?: { width: number; height: number; aspectRatio: number };
-      lqip?: string;
-    };
-  };
-  hotspot?: { x: number; y: number };
-  crop?: { top: number; bottom: number; left: number; right: number };
-};
+type GalleryImage = NonNullable<NonNullable<JournalPostBySlugQueryResult>['gallery']>[number];
 
 type GalleryRow =
   | { type: 'full'; img: GalleryImage }
@@ -220,9 +205,9 @@ export default async function JournalPostPage({
   const post = await client.fetch(journalPostBySlugQuery, { slug });
   if (!post) notFound();
 
-  const relatedStories = nextStories<any>(post.allStories || [], slug);
+  const relatedStories = nextStories(post.allStories, slug);
 
-  const gallery: GalleryImage[] = post.gallery || [];
+  const gallery = post.gallery || [];
   const rows = buildGalleryRows(gallery);
 
   // Split rows for pull-quote insertion at ~40%
@@ -262,7 +247,7 @@ export default async function JournalPostPage({
           description: `Wedding photography gallery from ${post.location}`,
           image: gallery
             .slice(0, 10)
-            .map((img: GalleryImage, i: number) => ({
+            .map((img, i) => ({
               '@type': 'ImageObject',
               url: galleryImageUrl(img, 1200),
               name:
@@ -276,7 +261,7 @@ export default async function JournalPostPage({
       : null;
 
   /* ── Render helper for gallery rows ── */
-  function renderRow(row: GalleryRow, index: number) {
+  const renderRow = (row: GalleryRow, index: number) => {
     switch (row.type) {
       case 'full': {
         const dims = getImageDimensions(row.img, 2400);
@@ -399,7 +384,7 @@ export default async function JournalPostPage({
         );
       }
     }
-  }
+  };
 
   return (
     <main>
@@ -541,7 +526,7 @@ export default async function JournalPostPage({
       {/* ═══════════════════════════════════════════
           SECTION 6: VENDOR CREDITS
           ═══════════════════════════════════════════ */}
-      {post.vendorCredits?.length > 0 && (
+      {!!post.vendorCredits?.length && (
         <section
           className="s-white"
           style={{ padding: '0 64px 72px' }}
@@ -562,7 +547,7 @@ export default async function JournalPostPage({
                 </div>
                 <div className="journal-credits">
                   {post.vendorCredits.map(
-                    (v: any, i: number) => (
+                    (v, i) => (
                       <div key={i} className="journal-credit">
                         <span className="journal-credit-role">
                           {v.role}
@@ -605,7 +590,7 @@ export default async function JournalPostPage({
             </RevealOnScroll>
             <div className="journal-related">
               {relatedStories
-                .map((related: any) => (
+                .map((related) => (
                   <RevealOnScroll key={related._id}>
                     <Link
                       href={`/journal/${related.slug.current}`}

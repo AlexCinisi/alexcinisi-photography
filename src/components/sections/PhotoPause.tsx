@@ -1,8 +1,8 @@
 import Image from 'next/image'
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image'
 
 interface PhotoPauseProps {
-    image?: any // Sanity image object
+    image?: SanityPhoto | null
     alt?: string
     fallbackGradient?: string
 }

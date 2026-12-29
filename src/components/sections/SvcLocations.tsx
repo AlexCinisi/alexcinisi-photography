@@ -3,9 +3,14 @@ import Link from 'next/link'
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { ProposalPageData } from '@/lib/sanity/queries'
 
-interface SvcLocationCard { image?: any; name?: string; city?: string; description?: string; locationPageRef?: { slug?: string } }
-interface SvcLocationsProps { eyebrow?: string; heading?: string; intro?: string; cards?: SvcLocationCard[] }
+interface SvcLocationsProps {
+  eyebrow?: string
+  heading: ProposalPageData['locationsHeading']
+  intro: ProposalPageData['locationsIntro']
+  cards: ProposalPageData['locationCards']
+}
 
 export default function SvcLocations({ eyebrow = 'Sicily Locations', heading, intro, cards }: SvcLocationsProps) {
   if (!cards?.length) return null

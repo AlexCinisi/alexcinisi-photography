@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 // Senza `eslint-config-next`: tre dei suoi plugin si fermano a ESLint 9, non più supportato
 // (29/12/2026). Qui restano le regole di Next, di TypeScript e degli hook di React.
 export default tseslint.config(
-    { ignores: ['.next/', 'node_modules/', 'ds-bundle/', '.sanity-bozze/', 'next-env.d.ts'] },
+    { ignores: ['.next/', 'node_modules/', 'ds-bundle/', '.sanity-bozze/', 'next-env.d.ts', 'src/lib/sanity/types.generated.ts'] },
     ...tseslint.configs.recommended,
     reactHooks.configs.flat.recommended,
     next.configs['core-web-vitals'],
@@ -17,8 +17,6 @@ export default tseslint.config(
                 { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true },
             ],
             '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
-            // I dati di Sanity arrivano ancora senza tipi: si accende quando saranno generati dallo schema
-            '@typescript-eslint/no-explicit-any': 'off',
             // Le pagine sono statiche: indirizzo e scorrimento si leggono nel browser, dopo il montaggio
             'react-hooks/set-state-in-effect': 'off',
         },
@@ -38,6 +36,10 @@ export default tseslint.config(
             }],
         },
     },
-    // Landing spente: restano come sono
+    // Landing spente: restano come sono, senza tipi. Il banner dei cookie si tocca solo nel suo task
+    {
+        files: ['src/app/ads/**', 'src/components/ads/AdsForm.tsx', 'src/sanity/schemas/ads*.ts', 'src/components/CookieConsent.tsx'],
+        rules: { '@typescript-eslint/no-explicit-any': 'off' },
+    },
     { files: ['src/components/ads/**'], rules: { '@next/next/no-img-element': 'off' } },
 );

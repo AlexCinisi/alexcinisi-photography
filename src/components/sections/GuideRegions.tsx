@@ -1,14 +1,13 @@
 import Link from 'next/link'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import type { GuidePageData } from '@/lib/sanity/queries'
 
-interface RegionCard {
-  name?: string
-  description?: string
-  airport?: string
-  locationPageRef?: { slug?: string }
+interface GuideRegionsProps {
+  heading: GuidePageData['regionsHeading']
+  intro: GuidePageData['regionsIntro']
+  cards: GuidePageData['regionCards']
 }
-interface GuideRegionsProps { heading?: string; intro?: string; cards?: RegionCard[] }
 
 export default function GuideRegions({ heading, intro, cards }: GuideRegionsProps) {
   if (!cards?.length) return null

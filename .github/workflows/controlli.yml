@@ -41,6 +41,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm test
 
+      # Rosso se è cambiato uno schema o una lettura e manca `npm run typegen`
+      - name: Tipi di Sanity
+        if: ${{ !cancelled() }}
+        run: npm run typegen && git diff --exit-code --stat src/lib/sanity/types.generated.ts
+
       # cc-toggle è la sola classe senza stile già nota: sta nel banner dei cookie, che non si tocca
       - name: Design system
         if: ${{ !cancelled() }}

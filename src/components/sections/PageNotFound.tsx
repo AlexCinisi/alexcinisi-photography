@@ -12,8 +12,8 @@ export default async function PageNotFound() {
   // Questa pagina resta ferma fino al deploy successivo: deve reggere anche senza storie.
   const featured = await client.fetch(featuredJournalPostsQuery).catch(() => null);
   const stories = (featured || [])
-    .map((story: any) => ({ ...story, image: story.portfolioImage?.asset ? story.portfolioImage : story.heroImage }))
-    .filter((story: any) => story.image?.asset && story.slug?.current)
+    .map((story) => ({ ...story, image: story.portfolioImage?.asset ? story.portfolioImage : story.heroImage }))
+    .filter((story) => story.image?.asset && story.slug?.current)
     .slice(0, 3);
 
   return (
@@ -40,7 +40,7 @@ export default async function PageNotFound() {
                 <h2 className="sec-title sec-title--h3">Stories <em>from Sicily</em></h2>
               </div>
               <div className="journal-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
-                {stories.map((story: any) => (
+                {stories.map((story) => (
                   <Link key={story._id} href={`/journal/${story.slug.current}`} className="journal-card">
                     <div className="journal-card-img">
                       <Image

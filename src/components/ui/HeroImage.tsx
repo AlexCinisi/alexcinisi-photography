@@ -1,5 +1,5 @@
 import { getImageProps } from 'next/image';
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image';
+import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
 import sanityImageLoader from '@/lib/sanity/image-loader';
 
 interface PhoneCrop {
@@ -9,7 +9,7 @@ interface PhoneCrop {
 }
 
 interface HeroImageProps {
-    image: any;
+    image: SanityPhoto;
     alt: string;
     /** Larghezza massima e qualità della foto orizzontale. */
     width?: number;
