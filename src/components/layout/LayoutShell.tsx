@@ -48,6 +48,9 @@ const buildBusinessSchema = (logoUrl?: string) => ({
     ],
     sameAs: [
         "https://www.instagram.com/alexcinisi",
+        "https://www.facebook.com/alexcinisiphotography/",
+        // La scheda Google dello studio
+        "https://www.google.com/maps?cid=17815285128906855797",
         "https://wezoree.com/it/vendors/profile/19253-alex-cinisi/",
         "https://anfm.it/fotografo/3902-alex-cinisi/",
     ],
