@@ -247,13 +247,13 @@ async function pesa(chrome, base, percorso, schermo) {
   return { kb: Math.round(tutti.reduce((somma, f) => somma + f.byte, 0) / 1024), estranee: estranee.size };
 }
 
-/** /_next/image deve rifiutare: la usa solo chi vuole consumare la quota del server. */
+/** /_next/image deve rifiutare foto di Sanity e file del sito: la usa solo chi vuole consumare la quota del server. */
 async function ridimensionaIlServer(base) {
   const html = await (await fetch(`${base}/`)).text();
   const foto = html.match(/https:\/\/cdn\.sanity\.io\/images\/[^"'?&\\\s]+/)?.[0];
   if (!foto) throw new Error('nessuna foto di Sanity in home: il controllo su /_next/image non si può fare');
-  const risposta = await fetch(`${base}/_next/image?url=${encodeURIComponent(foto)}&w=640&q=75`);
-  return risposta.ok;
+  const risposte = await Promise.all([foto, '/og-default.jpg'].map((url) => fetch(`${base}/_next/image?url=${encodeURIComponent(url)}&w=640&q=75`)));
+  return risposte.some((risposta) => risposta.ok);
 }
 
 async function main(argomento) {
