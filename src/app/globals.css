@@ -244,13 +244,8 @@ nav.scrolled .nav-logo img {
 }
 
 .nav-cta {
-  font-size: var(--type-11);
-  font-weight: 400;
-  letter-spacing: .136rem;
-  text-transform: uppercase;
   color: var(--white);
   background: var(--ink);
-  padding: 11px 24px;
   text-decoration: none;
   transition: background .25s;
   z-index: 202;
@@ -609,24 +604,58 @@ nav.scrolled .nav-logo img {
 
 /* ============================================
    BUTTONS
+   Quattro tipi, una scritta sola. Qui carattere e misure; colori e hover nella
+   regola di ciascuno.
+   1. Pieno, 16×36, con la variante a contorno sul fondo scuro
+   2. Invio del modulo, largo quanto il modulo
+   3. Compatto, 11×24, nei menu. La barra sul telefono ha la sua imbottitura
+   4. Testo sottolineato
    ============================================ */
 .btn-fill,
+.svc-btn,
+.svc-cta-btn,
+.ads-hero-cta,
+.ads-closing-cta,
+.btn-sub,
+.ads-form-submit,
+.nav-cta,
+.lp-header-cta,
+.sticky-mob a,
 .btn-text,
-[class*="btn-"] {
+.story-card-cta,
+.stories-intro-cta-link,
+.loc-card-link {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
+  font-size: var(--type-12);
+  font-weight: 400;
+  letter-spacing: .15rem;
+  text-transform: uppercase;
+}
+
+.btn-fill,
+.svc-btn,
+.svc-cta-btn,
+.ads-hero-cta,
+.ads-closing-cta {
+  display: inline-block;
+  padding: 16px 36px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-sub,
+.ads-form-submit {
+  padding: 17px;
+}
+
+.nav-cta,
+.lp-header-cta {
+  padding: 11px 24px;
 }
 
 .btn-fill {
-  display: inline-block;
-  text-align: center;
   background: var(--ink);
   color: var(--white);
-  text-decoration: none;
-  font-size: var(--type-12);
-  font-weight: 400;
-  letter-spacing: .158rem;
-  text-transform: uppercase;
-  padding: 16px 36px;
   transition: background .25s, transform .25s, color .25s;
 }
 
@@ -635,13 +664,26 @@ nav.scrolled .nav-logo img {
   transform: translateY(-1px);
 }
 
+/* Pieno, variante a contorno */
+.film-copy .btn-fill,
+.svc-cta-btn {
+  background: transparent;
+  color: var(--off-white);
+  border: 1px solid var(--accent);
+  transition: background .3s ease, color .3s ease;
+}
+
+.film-copy .btn-fill:hover,
+.svc-cta-btn:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
 .btn-text {
-  font-size: var(--type-13);
-  font-weight: 400;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  background: none;
   color: var(--ink);
   text-decoration: none;
+  border: none;
   border-bottom: 1px solid var(--ink);
   padding-bottom: 3px;
   transition: color .25s, border-color .25s;
@@ -1590,14 +1632,10 @@ nav.scrolled .nav-logo img {
 
 .stories-intro-cta-link {
   display: inline-block;
-  margin-top: 48px;
-  font-size: var(--type-13);
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  margin-top: 43px;
   color: inherit;
   text-decoration: none;
-  padding-bottom: 3px;
+  padding: 5px 0 3px;
   border-bottom: 1px solid currentColor;
   transition: color 0.25s, border-color 0.25s;
 }
@@ -1697,10 +1735,6 @@ nav.scrolled .nav-logo img {
 }
 
 .story-card-h-copy .story-card-cta {
-  font-size: var(--type-12);
-  font-weight: 400;
-  letter-spacing: .13rem;
-  text-transform: uppercase;
   color: rgba(250, 250, 248, .55);
   text-decoration: none;
   border-bottom: 1px solid rgba(250, 250, 248, .18);
@@ -1784,26 +1818,6 @@ nav.scrolled .nav-logo img {
 
 .s-warm .film-copy p {
   color: rgba(250, 250, 248, .55);
-}
-
-.film-copy .btn-fill,
-.film-copy .btn-text,
-.film-copy a[class*="btn"],
-.film-copy [class*="btn"] {
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  background: transparent !important;
-  border: 1px solid rgba(250, 250, 248, 0.2) !important;
-  color: var(--off-white) !important;
-  transition: border-color 0.3s, background 0.3s;
-}
-
-.film-copy .btn-fill:hover,
-.film-copy .btn-text:hover,
-.film-copy a[class*="btn"]:hover,
-.film-copy [class*="btn"]:hover {
-  border-color: var(--off-white);
-  background: rgba(250, 250, 248, 0.05) !important;
-  color: var(--off-white) !important;
 }
 
 /* ============================================
@@ -2036,9 +2050,6 @@ nav.scrolled .nav-logo img {
   transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .loc-card-link {
-  font-size: var(--type-11);
-  letter-spacing: .136rem;
-  text-transform: uppercase;
   color: var(--charcoal);
   margin-top: auto;
   padding-top: 24px;
@@ -2280,12 +2291,8 @@ textarea {
   -webkit-appearance: none;
 }
 
-/* `button` non era nel gruppo qui sopra, e i controlli di form non ereditano il
-   font dal body: il default UA è Arial. Chi si chiama `btn-*` era coperto per
-   caso da `[class*="btn-"]` — un selettore per sottostringa, che né un grep di
-   `button` né ds:check possono vedere. Gli altri cinque no: misurati in Arial il
-   16/9 — .hamburger, .lb-close, .lb-arrow, .cc-close e .cc-customise, l'unico dei
-   cinque con testo visibile. Le classi che dichiarano un font proprio vincono. */
+/* I controlli di form non ereditano il font dal body: il default del browser è
+   Arial. Le classi che dichiarano un font proprio vincono. */
 button {
   font-family: inherit;
   font-size: inherit;
@@ -2358,11 +2365,6 @@ textarea {
   background: var(--ink);
   color: var(--white);
   border: none;
-  font-weight: 400;
-  font-size: var(--type-11);
-  letter-spacing: .182rem;
-  text-transform: uppercase;
-  padding: 17px;
   cursor: pointer;
   transition: background .25s;
   margin-top: 6px;
@@ -2545,10 +2547,6 @@ footer {
   background: var(--ink);
   color: var(--white);
   text-decoration: none;
-  font-size: var(--type-11);
-  font-weight: 400;
-  letter-spacing: .154rem;
-  text-transform: uppercase;
   padding: 13px;
   text-align: center;
   width: 100%;
@@ -3503,8 +3501,7 @@ a.journal-credit-name:hover {
   }
 
   .stories-intro-cta-link {
-    margin-top: 32px;
-    padding-bottom: 10px;
+    margin-top: 27px;
   }
 
   .stories-intro-description {
@@ -4149,11 +4146,8 @@ a.journal-credit-name:hover {
   }
 }
 .lp-header-cta {
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: var(--type-11); font-weight: 400;
-  letter-spacing: .15rem; text-transform: uppercase;
   color: var(--white); background: var(--ink);
-  padding: 12px 28px; border: none; cursor: pointer;
+  border: none; cursor: pointer;
   transition: background .25s;
 }
 .lp-header-cta:hover { background: var(--charcoal); }
@@ -4195,15 +4189,8 @@ a.journal-credit-name:hover {
   margin: 0 auto 36px; line-height: 1.65;
 }
 .ads-hero-cta {
-  display: inline-block;
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: var(--type-11); font-weight: 400;
-  letter-spacing: .136rem; text-transform: uppercase;
   color: var(--ink); background: var(--white);
-  padding: 18px 42px;
   border: 1px solid var(--white);
-  cursor: pointer;
-  text-decoration: none;
   transition: background .3s ease, color .3s ease;
 }
 .ads-hero-cta:hover {
@@ -4681,15 +4668,9 @@ a.journal-credit-name:hover {
 
 .ads-form-submit {
   width: 100%;
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
   background: var(--ink);
   color: var(--white);
   border: none;
-  font-weight: 400;
-  font-size: var(--type-11);
-  letter-spacing: .182rem;
-  text-transform: uppercase;
-  padding: 17px;
   cursor: pointer;
   transition: background .25s;
 }
@@ -4842,13 +4823,8 @@ a.journal-credit-name:hover {
   margin: 0 auto 32px; line-height: 1.3;
 }
 .ads-closing-cta {
-  display: inline-block;
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  font-size: var(--type-11); font-weight: 400;
-  letter-spacing: .136rem; text-transform: uppercase;
   color: var(--white); background: var(--ink);
-  padding: 16px 36px; border: none; cursor: pointer;
-  text-decoration: none; transition: background .25s;
+  transition: background .25s;
 }
 .ads-closing-cta:hover { background: var(--charcoal); }
 .ads-closing-copyright { font-weight: 300; font-size: .75rem; color: var(--mid); margin-top: 40px; }
@@ -5013,21 +4989,11 @@ a.svc-loc-card:hover .svc-loc-img img { opacity: 0.85; }
 .svc-cta .sec-title { color: #fff; max-width: 20ch; margin: 0 auto; }
 .svc-cta .f-label { color: var(--accent); }
 .svc-cta p { color: rgba(250,250,248,0.7); max-width: 52ch; margin: 20px auto 0; line-height: 1.7; }
-.svc-cta-btn {
-  display: inline-block; margin-top: 36px; padding: 17px 44px;
-  border: 1px solid var(--accent); color: var(--off-white); text-decoration: none;
-  font-size: var(--type-13); letter-spacing: 0.18em; text-transform: uppercase;
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-.svc-cta-btn:hover { background: var(--accent); color: var(--ink); }
+.svc-cta-btn { margin-top: 36px; }
 
 /* ── BUTTON (hero / invest) ── */
 .svc-btn {
-  display: inline-block; padding: 16px 40px;
-  background: var(--ink); color: var(--off-white); text-decoration: none;
-  font-size: var(--type-13); letter-spacing: 0.16em; text-transform: uppercase;
-  font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
+  background: var(--ink); color: var(--off-white);
   transition: opacity 0.3s ease;
 }
 .svc-btn:hover { opacity: 0.85; }

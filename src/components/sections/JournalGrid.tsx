@@ -93,7 +93,7 @@ export default function JournalGrid({ posts }: { posts: JournalPost[] }) {
           <button
             className="btn-text"
             onClick={() => setVisibleCount(prev => prev + 12)}
-            style={{ fontSize: 'var(--type-11)', letterSpacing: '.22em', textTransform: 'uppercase', cursor: 'pointer' }}
+            style={{ cursor: 'pointer' }}
           >
             Load More Stories
           </button>
