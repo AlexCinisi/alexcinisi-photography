@@ -9,7 +9,7 @@
  * Per rimetterlo in Sanity: npx sanity datasets import <archivio> <dataset>
  */
 import { execFile, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseEnv, promisify } from 'node:util';
@@ -80,9 +80,18 @@ async function copia() {
 
   console.log("Rileggo l'archivio…");
   const client = createClient({ projectId, dataset, token, apiVersion: '2026-03-01', useCdn: false, perspective: 'raw' });
-  const [attesi, trovati] = await Promise.all([client.fetch(CONTEGGI), contaArchivio(archivio)]);
-  const diverse = differenze(attesi, trovati);
-  if (diverse.length) throw new Error(`copia incompleta, ${archivio}\n  ${diverse.join('\n  ')}`);
+  let trovati;
+  try {
+    const [attesi, letti] = await Promise.all([client.fetch(CONTEGGI), contaArchivio(archivio)]);
+    const diverse = differenze(attesi, letti);
+    if (diverse.length) throw new Error(`copia incompleta\n  ${diverse.join('\n  ')}`);
+    trovati = letti;
+  } catch (errore) {
+    // Una copia che non torna, o che non si è potuta controllare, non deve sembrare buona
+    const dubbia = `${archivio}.da-rifare`;
+    renameSync(archivio, dubbia);
+    throw new Error(`${errore.message}\n  ${dubbia}`);
+  }
 
   const byte = statSync(archivio).size;
   writeFileSync(ULTIMA, `${JSON.stringify({ data, archivio, byte, ...trovati }, null, 2)}\n`);
