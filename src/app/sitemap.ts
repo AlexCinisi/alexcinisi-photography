@@ -6,51 +6,24 @@ export const revalidate = 3600 // rigenera ogni ora
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://alexcinisiphotography.com'
 
-  // Pagine statiche
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/journal`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/locations`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/proposal-photography-sicily`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/getting-married-in-sicily`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ]
+  // Data vera dell'ultima modifica, dai contenuti che la pagina mostra. Google usa
+  // lastmod solo se è affidabile: se Sanity non risponde si omette, mai "adesso".
+  const fetchPageDates = async (): Promise<Record<string, string | null>> => {
+    try {
+      return await client.fetch(`{
+        "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,
+        "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
+        "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
+        "proposal": *[_type == "proposalPage"][0]._updatedAt,
+        "guide": *[_type == "guidePage"][0]._updatedAt,
+        "about": *[_type == "aboutPage"][0]._updatedAt,
+        "contact": *[_type == "contactPage"][0]._updatedAt
+      }`)
+    } catch (e) {
+      console.error('Sitemap: failed to fetch page dates', e)
+      return {}
+    }
+  }
 
   // Journal posts da Sanity
   const fetchJournalPages = async (): Promise<MetadataRoute.Sitemap> => {
@@ -95,7 +68,56 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Insieme, ognuna col suo try: se una fallisce l'altra resta
-  const [journalPages, locationPages] = await Promise.all([fetchJournalPages(), fetchLocationPages()])
+  const [dates, journalPages, locationPages] = await Promise.all([
+    fetchPageDates(),
+    fetchJournalPages(),
+    fetchLocationPages(),
+  ])
+
+  const staticPages: MetadataRoute.Sitemap = [
+    {
+      url: baseUrl,
+      lastModified: dates.home ?? undefined,
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/journal`,
+      lastModified: dates.journal ?? undefined,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/locations`,
+      lastModified: dates.locations ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/proposal-photography-sicily`,
+      lastModified: dates.proposal ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/getting-married-in-sicily`,
+      lastModified: dates.guide ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: dates.about ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: dates.contact ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+  ]
 
   return [...staticPages, ...journalPages, ...locationPages]
 }

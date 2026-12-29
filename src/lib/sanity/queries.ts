@@ -435,6 +435,7 @@ export const proposalPageQuery = `*[_type == "proposalPage"][0] {
 }`
 
 export const guidePageQuery = `*[_type == "guidePage"][0] {
+  _updatedAt,
   title,
   heroImage {
     ...,

@@ -177,6 +177,8 @@ export default async function GettingMarriedInSicily() {
           headline: data.metaTitle || data.title,
           description: data.metaDescription,
           image: data.heroImage?.asset?.url,
+          datePublished: '2026-07-20', // tolto il noindex
+          dateModified: data._updatedAt,
           author: { '@type': 'Person', '@id': 'https://alexcinisiphotography.com/#alex', name: 'Alex Cinisi', url: 'https://alexcinisiphotography.com/about' },
           publisher: { '@id': 'https://alexcinisiphotography.com/#business' },
           mainEntityOfPage: CANONICAL,

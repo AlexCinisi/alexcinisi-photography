@@ -268,6 +268,7 @@ export default async function JournalPostPage({
           .url()
       : undefined,
     datePublished: post.date,
+    dateModified: post._updatedAt,
     author: {
       '@type': 'Person',
       '@id': 'https://alexcinisiphotography.com/#alex',
