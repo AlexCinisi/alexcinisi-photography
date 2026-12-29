@@ -8,6 +8,7 @@ import {
   journalPostBySlugQuery,
   allJournalSlugsQuery,
 } from '@/lib/sanity/queries';
+import { nextStories } from '@/lib/related-stories';
 import { PortableText } from '@portabletext/react';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
@@ -214,6 +215,8 @@ export default async function JournalPostPage({
   const { slug } = await params;
   const post = await client.fetch(journalPostBySlugQuery, { slug });
   if (!post) notFound();
+
+  const relatedStories = nextStories<any>(post.allStories || [], slug);
 
   const gallery: GalleryImage[] = post.gallery || [];
   const rows = buildGalleryRows(gallery);
@@ -652,7 +655,7 @@ export default async function JournalPostPage({
       {/* ═══════════════════════════════════════════
           SECTION 7: RELATED STORIES (2 cards)
           ═══════════════════════════════════════════ */}
-      {post.relatedStories?.length > 0 && (
+      {relatedStories.length > 0 && (
         <section className="pad">
           <div className="max">
             <RevealOnScroll
@@ -662,8 +665,7 @@ export default async function JournalPostPage({
               <div className="f-label">Continue Exploring</div>
             </RevealOnScroll>
             <div className="journal-related">
-              {post.relatedStories
-                .slice(0, 2)
+              {relatedStories
                 .map((related: any) => (
                   <RevealOnScroll key={related._id}>
                     <Link
