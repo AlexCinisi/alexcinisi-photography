@@ -12,11 +12,13 @@ async function visitaLePagine(sito: string) {
   const leggi = async (percorso: string) => (await fetch(sito + percorso)).text();
 
   await attesa(); // che le pagine risultino vecchie ovunque
-  await leggi('/sitemap.xml'); // è ancora quella di prima, ma fa partire la nuova
+  // Ancora quella di prima: ha le storie appena tolte, e leggerla fa partire la nuova
+  const prima = await leggi('/sitemap.xml');
   await attesa();
-  const indirizzi = (await leggi('/sitemap.xml')).matchAll(/<loc>([^<]+)<\/loc>/g);
+  const dopo = await leggi('/sitemap.xml'); // ha le storie appena pubblicate
+  const indirizzi = (prima + dopo).matchAll(/<loc>([^<]+)<\/loc>/g);
   const pagine = [...indirizzi].map(([, url]) => new URL(url).pathname);
-  await Promise.allSettled([...FUORI_SITEMAP, ...pagine].map(leggi));
+  await Promise.allSettled([...new Set([...FUORI_SITEMAP, ...pagine])].map(leggi));
 }
 
 // Sanity chiama qui a ogni pubblicazione. Le pagine si rifanno tutte insieme: una storia
