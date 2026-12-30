@@ -1,4 +1,3 @@
-import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
 import type { SanityPhoto } from '@/lib/sanity/image';
@@ -26,7 +25,7 @@ export default function HeroLocation({
     <section className={`hero hero--location${darkText ? ' hero--dark-text' : ''}`}>
       {/* Background image — identical pattern to Hero.tsx */}
       <div className="hero-bg">
-        {image ? (
+        {image && (
           <HeroImage
             image={image}
             alt={image.alt || `${titleL1} — luxury wedding venue photography`}
@@ -34,11 +33,6 @@ export default function HeroLocation({
             quality={80}
             phone={PHONE_UNDER_BREADCRUMB}
           />
-        ) : (
-          <div className="iph">
-            <PhotoIcon size={48} />
-            Full-Width Hero Photo
-          </div>
         )}
       </div>
 

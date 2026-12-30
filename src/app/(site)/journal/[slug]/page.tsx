@@ -12,7 +12,6 @@ import type { JournalPostBySlugQueryResult } from '@/lib/sanity/types.generated'
 import { nextStories } from '@/lib/related-stories';
 import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
-import PhotoIcon from '@/components/ui/PhotoIcon';
 import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
@@ -412,7 +411,7 @@ export default async function JournalPostPage({
       >
         {/* Background image — identical to HeroLocation */}
         <div className="hero-bg">
-          {post.heroImage ? (
+          {post.heroImage && (
             <HeroImage
               image={post.heroImage}
               alt={
@@ -423,11 +422,6 @@ export default async function JournalPostPage({
               quality={80}
               phone={PHONE_UNDER_BREADCRUMB}
             />
-          ) : (
-            <div className="iph">
-              <PhotoIcon size={48} />
-              Hero Photo
-            </div>
           )}
         </div>
 

@@ -1,4 +1,3 @@
-import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import HeroImage from '@/components/ui/HeroImage';
 import type { SanityPhoto } from '@/lib/sanity/image';
@@ -13,16 +12,11 @@ export default function Hero({ image, alt, darkText }: HeroProps) {
     return (
         <section className={`hero hero--home ${darkText ? 'hero--dark-text' : ''}`}>
             <div className="hero-bg">
-                {image ? (
+                {image && (
                     <HeroImage
                         image={image}
                         alt={alt || 'Luxury destination wedding photography in Sicily by Alex Cinisi'}
                     />
-                ) : (
-                    <div className="iph">
-                        <PhotoIcon size={48} />
-                        Full-Width Hero Photo
-                    </div>
                 )}
             </div>
             <div className="hero-content">
