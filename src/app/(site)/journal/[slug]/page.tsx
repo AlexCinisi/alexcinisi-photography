@@ -518,57 +518,62 @@ export default async function JournalPostPage({
       )}
 
       {/* ═══════════════════════════════════════════
-          SECTION 6: VENDOR CREDITS
+          SECTION 6: CREDITS — i fornitori e, sempre,
+          Alex con il link alla home
           ═══════════════════════════════════════════ */}
-      {!!post.vendorCredits?.length && (
-        <section
-          className="s-white"
-          style={{ padding: '0 64px 72px' }}
-        >
-          <div className="max" style={{ maxWidth: 680 }}>
-            <RevealOnScroll>
+      <section
+        className="s-white"
+        style={{ padding: '0 64px 72px' }}
+      >
+        <div className="max" style={{ maxWidth: 680 }}>
+          <RevealOnScroll>
+            <div
+              style={{
+                borderTop: '1px solid var(--rule)',
+                paddingTop: 32,
+              }}
+            >
               <div
-                style={{
-                  borderTop: '1px solid var(--rule)',
-                  paddingTop: 32,
-                }}
+                className="f-label"
+                style={{ marginBottom: 16 }}
               >
-                <div
-                  className="f-label"
-                  style={{ marginBottom: 16 }}
-                >
-                  Credits
-                </div>
-                <div className="journal-credits">
-                  {post.vendorCredits.map(
-                    (v, i) => (
-                      <div key={i} className="journal-credit">
-                        <span className="journal-credit-role">
-                          {v.role}
+                Credits
+              </div>
+              <div className="journal-credits">
+                {post.vendorCredits?.map(
+                  (v, i) => (
+                    <div key={i} className="journal-credit">
+                      <span className="journal-credit-role">
+                        {v.role}
+                      </span>
+                      {v.url ? (
+                        <a
+                          href={v.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="journal-credit-name"
+                        >
+                          {v.name}
+                        </a>
+                      ) : (
+                        <span className="journal-credit-name">
+                          {v.name}
                         </span>
-                        {v.url ? (
-                          <a
-                            href={v.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="journal-credit-name"
-                          >
-                            {v.name}
-                          </a>
-                        ) : (
-                          <span className="journal-credit-name">
-                            {v.name}
-                          </span>
-                        )}
-                      </div>
-                    )
-                  )}
+                      )}
+                    </div>
+                  )
+                )}
+                <div className="journal-credit" style={{ gridColumn: '1 / -1' }}>
+                  <span className="journal-credit-role">Photography</span>
+                  <Link href="/" className="journal-credit-name">
+                    Alex Cinisi, wedding photographer in Palermo, Sicily
+                  </Link>
                 </div>
               </div>
-            </RevealOnScroll>
-          </div>
-        </section>
-      )}
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
 
       {/* ═══════════════════════════════════════════
           SECTION 7: RELATED STORIES (2 cards)

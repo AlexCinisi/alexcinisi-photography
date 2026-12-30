@@ -267,12 +267,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
             <h2 className="h2">Before You<br /><em>Decide</em></h2>
           </RevealOnScroll>
           <RevealOnScroll>
-            <p>
-              <Button kind="text" href="/getting-married-in-sicily">Getting married in Sicily — the practical guide</Button>
-            </p>
-            {otherVenues.map((v) => (
-              <p key={v._id}>
-                <Button kind="text" href={`/locations/${v.slug.current}`}>{v.venueName} — {v.city}</Button>
+            {[
+              ['/getting-married-in-sicily', 'Getting married in Sicily — the practical guide'],
+              ['/', "Wedding photography in Sicily and Puglia — how I work and what's\u00a0included"],
+              ...otherVenues.map((v) => [`/locations/${v.slug.current}`, `${v.venueName} — ${v.city}`]),
+            ].map(([href, label]) => (
+              <p key={href} style={{ marginBottom: 14 }}>
+                <Button kind="text" href={href}>{label}</Button>
               </p>
             ))}
           </RevealOnScroll>
