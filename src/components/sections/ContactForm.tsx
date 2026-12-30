@@ -110,6 +110,10 @@ export default function ContactForm({
     const { formRef, onPointerDown, fieldId, fieldClass, errorProps, errorMsg, clearError, check } =
         useFormErrors('contact-form', formData, validateForm);
 
+    // Resta finché manca qualcosa, poi sparisce da solo. Un errore d'invio invece rimane.
+    const generalError = errorMessage
+        || (Object.keys(validateForm(formData)).length > 0 ? 'Please complete all required fields before submitting' : '');
+
     // Turnstile pesa oltre 1 MB: si carica quando il modulo è a una schermata di
     // distanza, o al primo focus. Una volta montato resta montato.
     const [turnstileNeeded, setTurnstileNeeded] = useState(false);
@@ -157,7 +161,7 @@ export default function ContactForm({
         e.preventDefault();
 
         if (!check()) {
-            setErrorMessage("Please complete all required fields before submitting");
+            setErrorMessage('');
             setStatus('error');
             return;
         }
@@ -466,9 +470,9 @@ export default function ContactForm({
                 {status === 'submitting' ? 'Sending...' : (ctaText || defaultCtaText)}
             </Button>
 
-            {status === 'error' && errorMessage && (
+            {status === 'error' && generalError && (
                 <div style={{ gridColumn: '1 / -1' }}>
-                    <p className="fg-error" role="alert">{errorMessage}</p>
+                    <p className="fg-error" role="alert">{generalError}</p>
                 </div>
             )}
         </form>
