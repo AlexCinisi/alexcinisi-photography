@@ -1806,6 +1806,9 @@ nav.menu-open .bar-back { opacity: 0; }
   top: 0;
   height: 100vh;
   width: 100%;
+  /* La foto sale in linea col logo; poi il margine scorre via con la fila. Qui e non sulla
+     fila: allargherebbe la corsa, e l'ultima foto si fermerebbe al bordo */
+  padding-left: 64px;
   overflow: clip; /* non hidden: con hidden il Tab sposta scrollLeft e le schede escono dallo schermo */
   background: var(--warm-black);
 }
@@ -3356,6 +3359,7 @@ a.journal-credit-name:hover {
   .stories-hscroll-sticky {
     position: relative;
     height: auto;
+    padding-left: 0;
     overflow: visible;
   }
 
