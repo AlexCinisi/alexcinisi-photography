@@ -4872,6 +4872,22 @@ a.journal-credit-name:hover {
   .svc-hero-bg::after { background: rgba(30,29,27,0.68); }
   .svc-hero .svc-eyebrow { color: rgba(250, 250, 248, .9); }
 }
+/* Telefono e tablet in verticale: il testo sta fra il menu (83 px) e la barra fissa (71 px),
+   così la barra non copre il pulsante. Il titolo va a capo come sugli altri schermi: tiene
+   24 px in più per lato, meno solo sotto i 360 */
+@media (max-width: 960px) and (orientation: portrait) {
+  .svc-page .svc-hero { min-height: 100svh; padding: 83px 0 71px; }
+  .svc-hero-content { padding: 16px 24px; }
+  .svc-hero h1 { padding: 0 min(24px, 50vw - 156px); }
+}
+/* Schermi corti, come l'iPhone SE con le barre di Safari, o molto stretti, dove il testo
+   fa più righe: meno aria, titolo uguale */
+@media (max-width: 960px) and (orientation: portrait) and (max-height: 626px),
+  (max-width: 359px) and (orientation: portrait) and (max-height: 700px) {
+  .svc-hero-content { padding: 4px 24px 12px; }
+  .svc-hero .svc-eyebrow, .svc-hero h1 { margin-bottom: 12px; }
+  .svc-hero-sub { font-size: var(--type-16); line-height: 1.5; margin-bottom: 16px; }
+}
 
 /* ── INTRO ── */
 .svc-intro { background: var(--off-white); }
