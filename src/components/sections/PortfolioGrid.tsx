@@ -103,7 +103,7 @@ export default function PortfolioGrid({
     items,
 }: PortfolioGridProps) {
     const headerLabel = intro?.label || 'Selected Work';
-    const headerTitle = intro?.title || <>Moments That Speak<br /><em>for Themselves</em></>;
+    const headerTitle = intro?.title || <>Wedding Photographs<br /><em>From Sicily &amp;&nbsp;Puglia</em></>;
     const headerNote = intro?.note;
 
     const headRef = useRef<HTMLDivElement>(null);

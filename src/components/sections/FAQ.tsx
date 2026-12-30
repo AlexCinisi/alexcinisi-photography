@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import { COLLECTION_FALLBACK, costAnswer } from '@/lib/collection';
 
@@ -7,7 +8,7 @@ interface FAQItemData {
 }
 
 interface FAQProps {
-    heading?: string;
+    heading?: ReactNode;
     label?: string;
     items?: FAQItemData[];
     /** Solo per le domande della home, quando non c'è `items`. */

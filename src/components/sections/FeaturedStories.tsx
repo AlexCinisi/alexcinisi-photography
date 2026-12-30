@@ -215,8 +215,8 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                 <RevealOnScroll>
                     <div className="f-label">Real Weddings</div>
                     <h2 className="h2-lg">
-                        Every Wedding Story Is<br />
-                        <em>Unique</em>
+                        Sicily Weddings &amp;&nbsp;Proposals,<br />
+                        <em>Told in Full</em>
                     </h2>
                     <div className="stories-intro-bottom">
                         <div className="stories-intro-description">

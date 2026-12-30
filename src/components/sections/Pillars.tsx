@@ -41,7 +41,7 @@ const defaultItems: PillarItem[] = [
 export default function Pillars({ intro, items }: PillarsProps) {
     const displayItems = items || defaultItems;
     const label = intro?.label || 'Why Couples Choose Alex';
-    const title = intro?.title || <>Three Pillars of<br /><em>Unforgettable Imagery</em></>;
+    const title = intro?.title || <>How I Photograph<br /><em>Your Wedding&nbsp;Day</em></>;
 
     return (
         <section className="s-pearl pad" id="approach">

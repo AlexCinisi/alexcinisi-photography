@@ -211,7 +211,11 @@ export default async function Home() {
                 alt={homePage?.photoBreakImage3?.alt || 'Destination wedding photography in Sicily'}
                 fallbackGradient="linear-gradient(150deg, #c0b4a0 0%, #a49888 40%, #887c6c 100%)"
             />
-            <FAQ price={collection.price} priceRange={collection.priceRange} />
+            <FAQ
+                heading={<>Before You Book<br /><em>a Photographer in&nbsp;Sicily</em></>}
+                price={collection.price}
+                priceRange={collection.priceRange}
+            />
             <Availability
                 items={resolveAvailability(settings?.availabilityItems, {
                     autoYear: settings?.availabilityAutoYear,
