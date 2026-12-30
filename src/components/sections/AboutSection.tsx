@@ -11,7 +11,7 @@ export default function AboutSection({ image, alt }: AboutSectionProps) {
     return (
         <div className="about-grid s-warm" id="about">
             <div className="about-img">
-                {image ? (
+                {image?.asset ? (
                     <Image
                         src={urlFor(image)
                             .width(1200)

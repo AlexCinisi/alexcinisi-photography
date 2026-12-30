@@ -43,6 +43,9 @@ export default function HeroImage({
     phone = PHONE_HOME,
     position = getHotspotPosition(image),
 }: HeroImageProps) {
+    // Togliendo la foto in Studio resta il suo testo: senza il file si vede il fondo caldo
+    if (!image.asset) return null;
+
     const { props } = getImageProps({
         src: urlFor(image).fit('crop').crop('focalpoint').width(width).auto('format').quality(quality).url(),
         alt,
