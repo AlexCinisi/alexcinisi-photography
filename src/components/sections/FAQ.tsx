@@ -34,7 +34,7 @@ const defaultItems: FAQItemData[] = [
     },
     {
         q: "When will we receive our photos?",
-        a: "Within 72 hours you'll have a preview to share. Your complete gallery is delivered within 8–10 weeks.",
+        a: "Within 72 hours you'll have a preview to share. Your complete gallery is delivered within 8–10 weeks. If your collection includes an album, it arrives within 10 months.",
     },
     {
         q: "Do you speak Italian and English?",
