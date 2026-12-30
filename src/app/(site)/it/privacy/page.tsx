@@ -167,7 +167,7 @@ export default function InformativaPrivacyPage() {
             <LegalTable
               head={["Destinatario", "Ruolo", "Sede", "Garanzia"]}
               rows={[
-                ["Google (Google Workspace: email e calendario)", "La nostra posta di lavoro; il calendario con i vostri nomi, la data che ci avete chiesto, e orario, luogo, programma e lista delle foto della vostra giornata", "Stati Uniti", "EU-US Data Privacy Framework"],
+                ["Google (Google Workspace: email e calendario)", "La nostra posta di lavoro, dove il laboratorio fotografico ci manda anche le scansioni dei vostri rullini; il calendario con i vostri nomi, la data che ci avete chiesto, e orario, luogo, programma e lista delle foto della vostra giornata", "Stati Uniti", "EU-US Data Privacy Framework"],
                 ["Resend", "Consegna dei messaggi del modulo di contatto alla nostra casella, della conferma automatica a voi e della nostra guida, se la chiedete", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
                 ["Cloudflare", "Dominio, sicurezza, il controllo che protegge i moduli del sito dai bot (Turnstile) e il collegamento protetto al nostro portale clienti, che gira su un nostro server in Italia", "Stati Uniti", "EU-US Data Privacy Framework; Clausole contrattuali standard"],
                 ["Anthropic Ireland, Limited", "Bozze dei nostri messaggi e note di lavoro scritte con l'IA, come dice la sezione 5. Titolare autonomo per il proprio servizio.", "Irlanda (UE); dati trasferiti negli Stati Uniti", "Clausole contrattuali standard"],
@@ -177,7 +177,7 @@ export default function InformativaPrivacyPage() {
                 ["Aruba PEC", "Fatturazione elettronica e conservazione a norma", "Italia", "—"],
                 ["Aruba (Aruba Drive)", "Archivio online dei file delle vostre foto e dei vostri video. Non si usa con l'opzione PRIVATE/NDA.", "Italia", "—"],
                 ["Il nostro laboratorio di stampa", "Le foto per gli album e le stampe che ordinate", "Italia", "—"],
-                ["Il nostro laboratorio fotografico", "I rullini della vostra giornata o sessione, se ci sono, per svilupparli e scansionarli", "Italia", "—"],
+                ["Il nostro laboratorio fotografico", "I rullini della vostra giornata o sessione, se ci sono, per svilupparli e scansionarli, anche con l'opzione PRIVATE/NDA", "Italia", "—"],
                 ["La nostra banca", "I pagamenti con bonifico. Titolare autonomo.", "Italia", "—"],
                 ["Pic-Time", "Gallerie online per la consegna di foto e video", "Israele", "Decisione di adeguatezza della Commissione europea"],
                 ["Tailscale", "Rete privata con cui raggiungiamo i nostri sistemi dai nostri dispositivi", "Stati Uniti o Canada", "Clausole contrattuali standard"],
@@ -223,7 +223,7 @@ export default function InformativaPrivacyPage() {
                 ["Aperture delle pagine del portale clienti", "Come la richiesta o la prenotazione a cui appartengono"],
                 ["Accesso al portale clienti (il vostro link privato)", "Spento 12 mesi dopo la consegna finale, o prima se la richiesta è chiusa o la prenotazione annullata"],
                 ["Galleria online", "12 mesi dopo la consegna finale"],
-                ["File originali (RAW), che non si consegnano", "Almeno 6 mesi dopo la consegna finale; dopo possiamo cancellarli"],
+                ["File originali (RAW) e negativi dei rullini, che non si consegnano", "Almeno 6 mesi dopo la consegna finale; dopo possiamo cancellarli o distruggerli"],
                 ["Foto e video finiti nel nostro archivio", "10 anni dalla fine del rapporto, come il contratto; quelle pubblicate come nella riga qui sotto"],
                 ["Foto pubblicate", "Finché sono pubblicate, salvo revoca del consenso (sezione 5)"],
                 ["Recensioni mostrate sul sito", "Finché sono pubbliche sulla piattaforma, o finché non ci chiedete di toglierle"],
@@ -236,7 +236,7 @@ export default function InformativaPrivacyPage() {
               ]}
             />
             <p>La vostra scelta sui cookie è registrata in un cookie di prima parte sul vostro dispositivo, con data e ora, le categorie scelte e la versione della Cookie Policy in vigore. Serve a documentare il consenso, secondo le linee guida del Garante del 10 giugno 2021.</p>
-            <p>I messaggi che ci avete mandato per email, su Instagram o su WhatsApp restano in quei servizi finché non li cancelliamo a mano, alla fine degli stessi periodi. Le conversazioni su Lens &amp; Vows le conserva Lens &amp; Vows secondo la propria informativa.</p>
+            <p>I messaggi che ci avete mandato per email, su Instagram o su WhatsApp, e le email del laboratorio fotografico con le vostre scansioni, restano in quei servizi finché non li cancelliamo a mano, alla fine degli stessi periodi. Le conversazioni su Lens &amp; Vows le conserva Lens &amp; Vows secondo la propria informativa.</p>
 
             <h2>9. I vostri diritti</h2>
             <p>Il GDPR (articoli 15–22) vi dà questi diritti:</p>

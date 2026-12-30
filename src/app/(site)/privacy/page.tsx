@@ -167,7 +167,7 @@ export default function PrivacyPage() {
             <LegalTable
               head={["Recipient", "Role", "Location", "Safeguard"]}
               rows={[
-                ["Google (Google Workspace: email and calendar)", "Our business email; the calendar with your names, the date you asked us about, and the time, place, plan and shot list of your day", "United States", "EU-US Data Privacy Framework"],
+                ["Google (Google Workspace: email and calendar)", "Our business email, where our film laboratory also sends us the scans of your rolls; the calendar with your names, the date you asked us about, and the time, place, plan and shot list of your day", "United States", "EU-US Data Privacy Framework"],
                 ["Resend", "Delivery of contact form submissions to our inbox, of the automatic confirmation to you, and of our guide if you ask for it", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
                 ["Cloudflare", "Domain, security, the check that protects our website forms from bots (Turnstile), and the secure connection to our own client portal, which runs on our own server in Italy", "United States", "EU-US Data Privacy Framework; Standard Contractual Clauses"],
                 ["Anthropic Ireland, Limited", "AI-assisted drafting of our messages and work notes, as described in section 5. Independent controller for its own service.", "Ireland (EU); data transferred to the United States", "Standard Contractual Clauses"],
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
                 ["Aruba PEC", "Electronic invoicing and its legal storage", "Italy", "—"],
                 ["Aruba (Aruba Drive)", "Online storage of your photograph and film files. Not used if you choose the PRIVATE/NDA option.", "Italy", "—"],
                 ["Our print laboratory", "The photographs for the albums and prints you order", "Italy", "—"],
-                ["Our film laboratory", "The rolls of film from your day or session, if any, to develop and scan them", "Italy", "—"],
+                ["Our film laboratory", "The rolls of film from your day or session, if any, to develop and scan them, with the PRIVATE/NDA option too", "Italy", "—"],
                 ["Our bank", "Payments by bank transfer. Independent controller.", "Italy", "—"],
                 ["Pic-Time", "Online galleries for delivering your photographs and films", "Israel", "European Commission adequacy decision"],
                 ["Tailscale", "Private network that lets us reach our own systems from our devices", "United States or Canada", "Standard Contractual Clauses"],
@@ -223,7 +223,7 @@ export default function PrivacyPage() {
                 ["Openings of the client portal pages", "As the enquiry or the booking they belong to"],
                 ["Access to the client portal (your private link)", "Switched off 12 months after the final delivery, or earlier if your enquiry is closed or your booking is cancelled"],
                 ["Online gallery", "12 months after the final delivery"],
-                ["Original files (RAW), which are not delivered", "At least 6 months after the final delivery; after that we may delete them"],
+                ["Original files (RAW) and film negatives, which are not delivered", "At least 6 months after the final delivery; after that we may delete or destroy them"],
                 ["Edited photographs and films in our archive", "10 years after the end of our relationship, like the contract; published ones as in the row below"],
                 ["Published photographs", "As long as they are published, unless you withdraw your consent (section 5)"],
                 ["Reviews shown on our website", "As long as they are public on the platform, or until you ask us to remove them"],
@@ -236,7 +236,7 @@ export default function PrivacyPage() {
               ]}
             />
             <p>Your cookie consent choice is recorded as a first-party cookie on your device, containing a timestamp, the categories you selected, and the version of our Cookie Policy in effect at the time. This serves as a documentable record of your consent in accordance with the Italian Data Protection Authority&apos;s guidelines of 10 June 2021.</p>
-            <p>Messages you sent us by email, Instagram or WhatsApp stay in those services until we delete them by hand, at the end of the same periods. Conversations on Lens &amp; Vows are kept by Lens &amp; Vows under its own policy.</p>
+            <p>Messages you sent us by email, Instagram or WhatsApp, and our film laboratory&apos;s emails with your scans, stay in those services until we delete them by hand, at the end of the same periods. Conversations on Lens &amp; Vows are kept by Lens &amp; Vows under its own policy.</p>
 
             <h2>9. Your Rights</h2>
             <p>Under the GDPR (Articles 15–22), you have the following rights:</p>
