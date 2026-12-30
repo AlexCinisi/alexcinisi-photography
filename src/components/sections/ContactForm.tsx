@@ -437,7 +437,7 @@ export default function ContactForm({
                     </span>
                 </label>
                 <span style={{ fontSize: 'var(--type-13)', lineHeight: '1.5', cursor: 'pointer', color: 'var(--mid)' }} onClick={() => setPrivacyConsent(!formData.privacyConsent)}>
-                    I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
+                    I have read the <a href="/privacy" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>
                 </span>
             </div>
             <div style={{ gridColumn: '1 / -1' }}>{errorMsg('privacyConsent')}</div>
