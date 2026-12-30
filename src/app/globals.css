@@ -3032,7 +3032,9 @@ footer {
 .journal-body p {
   margin-bottom: 1.2em;
 }
-.journal-body a {
+/* Link dentro una frase: storie e risposte delle FAQ */
+.journal-body a,
+.faq-nat-a a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;

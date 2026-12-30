@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import { COLLECTION_FALLBACK, costAnswer } from '@/lib/collection';
 
 interface FAQItemData {
     q?: string;
-    a?: string;
+    a?: ReactNode;
 }
 
 interface FAQProps {
@@ -35,7 +36,17 @@ const homeItems = (cost: string): FAQItemData[] => [
     },
     {
         q: "What wedding venues in Sicily do you photograph at?",
-        a: "I have extensive experience at Villa Igiea, Tonnara di Scopello, Villa Valguarnera, venues throughout Taormina, Noto's baroque palazzi, and many more. I'm happy to recommend venues based on your vision and guest count.",
+        // La Tonnara di Scopello non c'è: è chiusa ai matrimoni
+        a: (
+            <>
+                In and around Palermo: <Link href="/locations/villa-igiea-wedding-photographer">Villa Igiea</Link>,{' '}
+                <Link href="/journal/villa-alliata-cardillo-wedding">Villa Alliata Cardillo</Link>,{' '}
+                <Link href="/locations/castello-di-trabia-wedding-photographer">Castello di Trabia</Link>,{' '}
+                <Link href="/journal/sea-club-terrasini-wedding">Sea Club in Terrasini</Link> and Villa Valguarnera in Bagheria.
+                In the east: <Link href="/locations/villa-mon-repos-wedding-photographer">Villa Mon Repos in Taormina</Link>, and Noto.
+                If you haven&apos;t chosen yet, tell me your guest count and the kind of day you want, and I&apos;ll suggest a few.
+            </>
+        ),
     },
     {
         q: "When will we receive our photos?",
