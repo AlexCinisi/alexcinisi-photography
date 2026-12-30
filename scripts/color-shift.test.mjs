@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { isSettled, reachAt, START, stepShift, toneAt } from '../src/lib/color-shift.ts';
+import { blockDarkness, isSettled, reachAt, START, stepShift, toneAt } from '../src/lib/color-shift.ts';
 
 /** Scorre fra i punti dati, `each` secondi per tratto, poi sta fermo un secondo e mezzo. */
 function scroll(points, { fps = 60, each = 0.5, from = stepShift(START, points[0], 0, 0) } = {}) {
@@ -58,13 +58,32 @@ test('anche col dito velocissimo il salto resta sotto il 12%, uguale a 60 e a 12
     assert.ok(Math.abs(at(60) - at(120)) < 0.03);
 });
 
+test('il blocco nero comincia col primo cambio e finisce col secondo', () => {
+    assert.equal(blockDarkness(0, 0), 0);
+    assert.equal(blockDarkness(1, 0), 1);
+    assert.equal(blockDarkness(1, 1), 0);
+    assert.equal(blockDarkness(0, 1), 0, 'mai sotto zero, qualunque dei due si legga per primo');
+});
+
+const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
+const rgb = (token) => css.match(new RegExp(`--${token}: #(\\w{6});`))[1].match(/../g).map((h) => parseInt(h, 16));
+const light = (c) => {
+    const [r, g, b] = c.map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+test('logo e righe del menu si leggono sul vetro, anche sopra una foto bianca', () => {
+    const glass = Number(css.match(/opacity: min\(var\(--shift, 0\), (\.\d+)\)/)[1]);
+    const mark = { light: rgb('black'), dark: rgb('white') };
+    for (let d = 0; d <= 1; d += 0.005) {
+        const back = rgb('white').map((v, i) => v + (rgb('warm-black')[i] - v) * Math.min(d, glass));
+        const [a, b] = [light(back), light(mark[toneAt(d)])].sort((x, y) => y - x);
+        const contrast = (a + 0.05) / (b + 0.05);
+        assert.ok(contrast > (d === 0 || d > glass ? 4.5 : 3.9), `a ${Math.round(d * 100)}% il contrasto è ${contrast.toFixed(2)}`);
+    }
+});
+
 test('i testi si leggono in ogni momento del cambio: contrasto sopra 4,3', () => {
-    const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8');
-    const rgb = (token) => css.match(new RegExp(`--${token}: #(\\w{6});`))[1].match(/../g).map((h) => parseInt(h, 16));
-    const light = (c) => {
-        const [r, g, b] = c.map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    };
     const text = { light: rgb('black'), dark: rgb('white') };
     for (let d = 0; d <= 1; d += 0.005) {
         const back = rgb('pearl').map((v, i) => v + (rgb('warm-black')[i] - v) * d);

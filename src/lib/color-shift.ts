@@ -69,5 +69,8 @@ export function stepShift(shift: Shift, reach: number, seconds: number, idle: nu
 
 export const isSettled = ({ value, shown }: Shift) => shown === value && (value === 0 || value === 1);
 
+/** Quanto è scuro il blocco nero: ci si entra col primo cambio e se ne esce col secondo */
+export const blockDarkness = (entered: number, left: number) => clamp(entered - left);
+
 /** Testi chiari o scuri: si cambia dove i due si leggono uguale. `darkness`: 0 perla, 1 nero */
 export const toneAt = (darkness: number) => (darkness > 0.52 ? 'dark' : 'light');

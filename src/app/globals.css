@@ -270,13 +270,13 @@ nav.scrolled .nav-logo img {
   width: 100%;
   height: 1.5px;
   background: var(--ink);
-  transition: all .35s cubic-bezier(.4, 0, .2, 1);
+  transition: all .35s cubic-bezier(.4, 0, .2, 1), background-color 0s .16s;
   transform-origin: center center;
 }
 
 .hamburger.active span:nth-child(1) {
   transform: translateY(8.25px) rotate(45deg);
-  transition-delay: .1s;
+  transition-delay: .1s, .16s;
 }
 
 .hamburger.active span:nth-child(2) {
@@ -290,7 +290,7 @@ nav.scrolled .nav-logo img {
 
 .hamburger.active span:nth-child(3) {
   transform: translateY(-8.25px) rotate(-45deg);
-  transition-delay: .1s;
+  transition-delay: .1s, .16s;
 }
 
 /* Fullscreen Overlay Menu */
@@ -1680,6 +1680,67 @@ nav.scrolled .nav-logo img {
 .shift--light:is([data-tone='dark'], [data-moving]) .tcard {
   background: transparent;
   box-shadow: 1px 1px 0 rgba(222, 219, 214, .3);
+}
+
+/* ============================================
+   LE BARRE SUL BLOCCO NERO — menu e "Reserve Your Date", solo in home
+   Le scrive src/lib/shift-bars.ts, con lo stesso passo del fondo. --shift: 0 chiaro, 1 nero.
+   .bar-back è il vetro: si ferma a .72, e solo alla fine il bianco sotto si toglie (--veil)
+   e lascia vedere le foto sfocate. Senza data-tone le barre sono quelle di sempre.
+   ============================================ */
+.bar-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--warm-black);
+  opacity: min(var(--shift, 0), .72);
+  pointer-events: none;
+  transition: opacity .45s cubic-bezier(.4, 0, .2, 1);
+}
+
+nav[data-tone]:not(.menu-open),
+.sticky-mob[data-tone] {
+  --veil: min(1, (1 - var(--shift)) / .28);
+  background: rgba(255, 255, 255, calc(.96 * var(--veil)));
+  background-clip: padding-box;
+  backdrop-filter: blur(16px) saturate(1.15);
+  border-color: color-mix(in srgb, var(--rule) calc(100% * var(--veil)), rgba(250, 250, 248, .12));
+}
+
+/* Col dito sullo schermo decide lo scorrimento: niente dissolvenze proprie */
+nav[data-moving] { transition: padding .4s; }
+[data-moving] > .bar-back { transition: none; }
+
+/* Logo e righe cambiano di colpo, come i testi. Aprendo il menu, a metà della sua dissolvenza */
+.nav-logo img { transition: filter 0s .16s; }
+nav[data-moving] .nav-logo img { transition: none; filter: brightness(0); }
+nav[data-moving] .hamburger span { transition-delay: 0s; }
+nav[data-tone='dark']:not(.menu-open) .nav-logo { color: var(--off-white); }
+nav[data-tone='dark']:not(.menu-open) .nav-logo img { filter: brightness(0) invert(1); }
+nav[data-tone='dark']:not(.menu-open) .hamburger span { background: var(--off-white); }
+
+[data-tone] > .btn-fill,
+nav[data-tone] .btn-compact { transition: none; }
+
+.sticky-mob[data-tone='dark'] .btn-fill,
+nav[data-tone='dark']:not(.menu-open) .btn-compact {
+  background: var(--off-white);
+  color: var(--ink);
+}
+
+.sticky-mob[data-tone='dark'] .btn-fill:hover,
+nav[data-tone='dark']:not(.menu-open) .btn-compact:hover {
+  background: var(--white);
+}
+
+/* A menu aperto la barra è bianca come il menu, anche sopra il nero */
+nav.menu-open .bar-back { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-back,
+  nav[data-tone],
+  nav[data-tone] .nav-logo img,
+  nav[data-tone] .hamburger span { transition: none; }
 }
 
 /* --- STORIES --- */

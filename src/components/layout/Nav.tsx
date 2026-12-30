@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useState, useEffect, useRef } from 'react';
 import { STUDIO_EMAIL } from '@/lib/studio';
 import type { SiteLogoQueryResult } from '@/lib/sanity/types.generated';
+import BarBack from '@/components/ui/BarBack';
 import Button from '@/components/ui/Button';
 
 interface NavProps {
@@ -69,7 +70,8 @@ export default function Nav({ logo }: NavProps) {
 
     return (
         <>
-            <nav id="nav" ref={navRef} className={scrolled ? 'scrolled' : ''}>
+            <nav id="nav" ref={navRef} className={`${scrolled ? 'scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
+                <BarBack />
                 <Link href="/" className="nav-logo">
                     {logo?.asset?.url ? (
                         <Image
