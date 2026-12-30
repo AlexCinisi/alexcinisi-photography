@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { enquiryHref, hasEnquiryForm, PROPOSAL_PATH } from '@/lib/enquiry-form';
+import { enquiryHref, hasEnquiryForm, isProposalPath } from '@/lib/enquiry-form';
 import Button from '@/components/ui/Button';
 
 export default function StickyMobileCTA() {
@@ -24,7 +24,7 @@ export default function StickyMobileCTA() {
     return (
         <div className="sticky-mob">
             <Button href={enquiryHref(pathname)}>
-                {pathname === PROPOSAL_PATH ? 'Plan Your Proposal' : 'Reserve Your Date'}
+                {isProposalPath(pathname) ? 'Plan Your Proposal' : 'Reserve Your Date'}
             </Button>
         </div>
     );

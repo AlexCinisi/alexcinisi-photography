@@ -8,6 +8,7 @@ import useFormErrors from '@/components/ui/useFormErrors';
 
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
+import { isProposalPath } from '@/lib/enquiry-form';
 import { STUDIO_EMAIL } from '@/lib/studio';
 import type { ContactPageData } from '@/lib/sanity/queries';
 
@@ -205,7 +206,7 @@ export default function ContactForm({
                     if (path.startsWith('/contact')) return 'contact';
                     if (path.startsWith('/locations/')) return 'location';
                     if (path.startsWith('/journal/')) return 'journal';
-                    if (path === '/proposal-photography-sicily') return 'proposal';
+                    if (isProposalPath(path)) return 'proposal';
                     return 'other';
                 })();
 
