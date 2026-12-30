@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent, useRef, useEffect } from 'react';
+import { useState, FormEvent, useRef } from 'react';
 import Turnstile, { type BoundTurnstileObject } from 'react-turnstile';
 import { STUDIO_EMAIL } from '@/lib/studio';
 import Button from '@/components/ui/Button';
@@ -19,24 +19,6 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
         weddingYear: '',
         privacyConsent: false,
     });
-
-    const [trackingData, setTrackingData] = useState({
-        pageUrl: '',
-        referrer: '',
-        userAgent: '',
-        browserLang: '',
-        formStartTime: 0,
-    });
-
-    useEffect(() => {
-        setTrackingData({
-            pageUrl: window.location.href,
-            referrer: document.referrer || 'Direct',
-            userAgent: navigator.userAgent,
-            browserLang: navigator.language || (navigator.languages && navigator.languages[0]) || 'unknown',
-            formStartTime: Date.now(),
-        });
-    }, []);
 
     const [honeypot, setHoneypot] = useState('');
     const [turnstileToken, setTurnstileToken] = useState('');
@@ -76,8 +58,6 @@ export default function GuideForm({ heading, ctaLabel, gdprMicrocopy }: GuideFor
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     ...formData,
-                    ...trackingData,
-                    timeOnPage: Math.round((Date.now() - trackingData.formStartTime) / 1000),
                     website: honeypot,
                     turnstileToken,
                 }),
