@@ -34,6 +34,7 @@ export const MISURE = {
   '/journal/villa-igiea-wedding': [831, 1381],
   '/contact': [470, 683],
   '/proposal-photography-sicily': [443, 713],
+  '/proposal-photography-sicily/cefalu': [521, 817],
   '/about': [503, 755],
   '/getting-married-in-sicily': [401, 697],
   '/locations': [753, 922],
