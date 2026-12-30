@@ -1,4 +1,5 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
+import { COLLECTION_FALLBACK, costAnswer } from '@/lib/collection';
 
 interface FAQItemData {
     q?: string;
@@ -9,12 +10,15 @@ interface FAQProps {
     heading?: string;
     label?: string;
     items?: FAQItemData[];
+    /** Solo per le domande della home, quando non c'è `items`. */
+    price?: string;
+    priceRange?: string;
 }
 
-const defaultItems: FAQItemData[] = [
+const homeItems = (cost: string): FAQItemData[] => [
     {
         q: "How much does a luxury wedding photographer in Sicily cost?",
-        a: "The collection in the Investment section above covers the full wedding day with two photographers, and includes an album. A wedding video, a welcome dinner or a larger album can be added. After our call, your proposal lists every option with its investment.",
+        a: cost,
     },
     {
         q: "How far in advance should we book?",
@@ -42,8 +46,14 @@ const defaultItems: FAQItemData[] = [
     },
 ];
 
-export default function FAQ({ heading, label, items }: FAQProps) {
-    const displayItems = items || defaultItems;
+export default function FAQ({
+    heading,
+    label,
+    items,
+    price = COLLECTION_FALLBACK.price,
+    priceRange = COLLECTION_FALLBACK.priceRange,
+}: FAQProps) {
+    const displayItems = items || homeItems(costAnswer(price, priceRange));
     const displayLabel = label || 'Common Questions';
     const displayHeading = heading
         ? <h2 className="h2-lg">{heading}</h2>

@@ -41,6 +41,13 @@ export function resolveCollection(settings: CollectionSettings) {
   };
 }
 
+/** La risposta sul costo nelle FAQ della home, con le cifre di Impostazioni sito. */
+export function costAnswer(price: string, priceRange: string) {
+  const amount = price.trim().replace(/€\s+/g, '€');
+  const range = priceRange.trim().replace(/\.$/, '');
+  return `The collection in the Investment section above is ${amount}: the full wedding day with two photographers, and an album. ${range}. A wedding video, a welcome dinner or a larger album can be added. After our call, your proposal lists every option with its investment.`;
+}
+
 /** "€ 2,500" → "2500", per i dati strutturati. Il primo importo scritto, senza centesimi. */
 export function priceDigits(price: string) {
   const amount = price.match(/\d[\d.,\s]*/)?.[0].trim() ?? '';
