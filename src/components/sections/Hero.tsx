@@ -20,10 +20,12 @@ export default function Hero({ image, alt, darkText }: HeroProps) {
                 )}
             </div>
             <div className="hero-content">
-                <div className="hero-eyebrow f-label">Luxury Wedding Photographer · Sicily &amp; Worldwide</div>
+                {/* L'occhiello sta nell'h1: il titolo dice anche mestiere e luogo. Gli spazi tengono
+                    staccate le righe per chi legge solo il testo, come Google. */}
                 <h1>
-                    <span className="l1">Your Love Story,</span>
-                    <span className="l2">Told Like a Film</span>
+                    <span className="hero-eyebrow f-label">Luxury Wedding Photographer · Sicily &amp; Worldwide</span>{' '}
+                    <span className="l1">Your Love Story,</span>{' '}
+                    <span className="l2">Told Like a Film</span>{' '}
                     <span className="l3">You&apos;ll Never Forget</span>
                 </h1>
                 <p className="hero-sub">

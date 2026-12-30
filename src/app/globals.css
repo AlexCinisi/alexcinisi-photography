@@ -473,6 +473,23 @@ nav.scrolled .nav-logo img {
   margin-bottom: 28px;
 }
 
+/* In home l'occhiello sta dentro l'h1. Entra lo stesso per primo, poi le tre righe insieme:
+   si muovono loro, non l'h1, che si porterebbe dietro anche l'occhiello. */
+.hero--home h1 {
+  opacity: 1;
+  animation: none;
+}
+
+.hero--home h1 .hero-eyebrow {
+  line-height: normal;
+}
+
+.hero--home h1 .l1,
+.hero--home h1 .l2,
+.hero--home h1 .l3 {
+  animation: fadeUp .9s ease .5s both;
+}
+
 .hero h1 .l1,
 .hero h1 .l3 {
   font-family: var(--font-redhat), 'Red Hat Display', sans-serif;
