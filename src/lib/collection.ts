@@ -41,7 +41,8 @@ export function resolveCollection(settings: CollectionSettings) {
   };
 }
 
-/** "€ 2,500" → "2500", per i dati strutturati. */
+/** "€ 2,500" → "2500", per i dati strutturati. Il primo importo scritto, senza centesimi. */
 export function priceDigits(price: string) {
-  return price.replace(/[^0-9]/g, '');
+  const amount = price.match(/\d[\d.,\s]*/)?.[0].trim() ?? '';
+  return amount.replace(/[.,]\d{1,2}$/, '').replace(/\D/g, '');
 }
