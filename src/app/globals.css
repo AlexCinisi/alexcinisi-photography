@@ -1570,6 +1570,8 @@ nav.scrolled .nav-logo img {
 }
 
 .tcard {
+  display: flex;
+  flex-direction: column;
   background: var(--pearl);
   padding: 44px 38px;
 }
@@ -1601,6 +1603,9 @@ nav.scrolled .nav-logo img {
   color: var(--ink);
   margin-bottom: 24px;
 }
+
+/* In fondo alla scheda: i nomi stanno sulla stessa riga, qualunque sia la lunghezza dei testi */
+.tcard-auth { margin-top: auto; }
 
 .tcard-auth strong {
   font-size: var(--type-10);
