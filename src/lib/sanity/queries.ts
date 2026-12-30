@@ -566,3 +566,10 @@ export const sitemapProposalPlacesQuery = defineQuery(`*[_type == "proposalPlace
 export const siteMapDocsQuery = defineQuery(`*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {
   _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)
 }`)
+
+// Per «Bozze da pubblicare»: ogni bozza intera, perché si controlla prima di pubblicarla. Vuole `perspective: 'raw'`
+export const draftsQuery = defineQuery(`*[_id in path("drafts.**")] | order(_updatedAt desc) {
+  "doc": @,
+  "name": coalesce(venueName, placeName, coupleName),
+  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev
+}`)

@@ -12,7 +12,7 @@ import { styled } from 'styled-components'
 import { siteMapDocsQuery } from '@/lib/sanity/queries'
 import type { SiteMapDocsQueryResult } from '@/lib/sanity/types.generated'
 import { FOLDERS, PAGES, pagePath, pageType } from '../page-paths'
-import { COLLECTIONS, GROUPS, SETTINGS } from '../structure'
+import { COLLECTIONS, GROUPS, SETTINGS, typeSection, typeTitle } from '../structure'
 import { findProblems, isBroken, readSite, type SitePage } from './read-site'
 
 type Doc = SiteMapDocsQueryResult[number]
@@ -31,7 +31,6 @@ interface MapPage extends SitePage {
     orphan: boolean
 }
 
-const TYPE_TITLES = new Map([...GROUPS.flatMap((group) => group.types), ...COLLECTIONS, SETTINGS])
 // Le sezioni sono quelle del menu dello Studio; in fondo le pagine senza un documento
 const SECTIONS: { title: string; types: (string | undefined)[] }[] = [
     ...GROUPS.map(({ title, types }) => ({ title, types: types.map(([type]) => type) })),
@@ -39,9 +38,8 @@ const SECTIONS: { title: string; types: (string | undefined)[] }[] = [
     { title: 'Altre pagine', types: [undefined] },
 ]
 
-const typeSection = (type: string) => GROUPS.find((group) => group.types.some(([name]) => name === type))?.title ?? TYPE_TITLES.get(type) ?? type
 const isDraft = (doc: Doc) => doc._id.startsWith('drafts.')
-const docName = (doc: Doc) => doc.name || TYPE_TITLES.get(doc._type) || doc._type
+const docName = (doc: Doc) => doc.name || typeTitle(doc._type) || doc._type
 const answer = (page: SitePage) => (page.status ? `errore ${page.status}` : 'non risponde')
 
 function summary(all: MapPage[]) {
@@ -100,7 +98,7 @@ function toMapPages({ pages, docs }: Reading): MapPage[] {
 
 function pageName(page: SitePage, doc?: Doc) {
     const type = pageType(page.path) ?? ''
-    const title = TYPE_TITLES.get(type)
+    const title = typeTitle(type)
     if (doc?.name) return doc.name
     if (title && page.path === PAGES[type]) return title
     if (title && page.path === FOLDERS[type]) return `Elenco ${title}`

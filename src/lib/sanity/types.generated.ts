@@ -3149,6 +3149,1393 @@ export type SiteMapDocsQueryResult = Array<
     }
 >;
 
+// Source: src/lib/sanity/queries.ts
+// Variable: draftsQuery
+// Query: *[_id in path("drafts.**")] | order(_updatedAt desc) {  "doc": @,  "name": coalesce(venueName, placeName, coupleName),  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev}
+export type DraftsQueryResult = Array<
+  | {
+      doc: {
+        _id: string;
+        _type: "aboutPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        heroFullImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroTextDark?: boolean;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        philosophyImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        filmImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        sicilyImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        testimonials?: Array<{
+          flag: string;
+          quote: string;
+          author?: string;
+          location?: string;
+          _type: "aboutTestimonial";
+          _key: string;
+        }>;
+        faqItems?: Array<{
+          question: string;
+          answer: string;
+          _type: "faqItem";
+          _key: string;
+        }>;
+        metaTitle?: string;
+        metaDescription?: string;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "adsLuxuryPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroEyebrow?: string;
+        heroTitle?: string;
+        heroSubtitle?: string;
+        heroCtaText?: string;
+        heroMicroText?: string;
+        trustBarItems?: Array<{
+          number?: string;
+          label?: string;
+          sublabel?: string;
+          _key: string;
+        }>;
+        selectedWork?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+          _key: string;
+        }>;
+        experienceTitle?: string;
+        experienceSubtitle?: string;
+        experiencePillars?: Array<{
+          title?: string;
+          description?: string;
+          _key: string;
+        }>;
+        galleryTitle?: string;
+        galleryImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+          _key: string;
+        }>;
+        filmImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+          _key: string;
+        }>;
+        investmentStartingPrice?: string;
+        investmentRange?: string;
+        investmentIncludes?: Array<string>;
+        testimonials?: Array<{
+          quote?: string;
+          author?: string;
+          flag?: string;
+          location?: string;
+          _key: string;
+        }>;
+        formHeading?: string;
+        formDescription?: string;
+        formUrgency?: string;
+        closingQuote?: string;
+        socialProofBadges?: Array<{
+          name?: string;
+          image?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            _type: "image";
+          };
+          _key: string;
+        }>;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "adsProposalPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroEyebrow?: string;
+        heroTitle?: string;
+        heroSubtitle?: string;
+        heroCtaText?: string;
+        heroMicroText?: string;
+        trustBarItems?: Array<{
+          number?: string;
+          label?: string;
+          sublabel?: string;
+          _key: string;
+        }>;
+        locationCards?: Array<{
+          image?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt: string;
+            _type: "image";
+          };
+          name?: string;
+          city?: string;
+          description?: string;
+          _key: string;
+        }>;
+        experienceTitle?: string;
+        experienceSubtitle?: string;
+        experiencePillars?: Array<{
+          title?: string;
+          description?: string;
+          _key: string;
+        }>;
+        howItWorks?: Array<{
+          step?: string;
+          title?: string;
+          description?: string;
+          _key: string;
+        }>;
+        galleryTitle?: string;
+        galleryImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+          _key: string;
+        }>;
+        investmentPackages?: Array<{
+          name: string;
+          price: string;
+          tagline?: string;
+          includes?: Array<string>;
+          featured?: boolean;
+          _type: "package";
+          _key: string;
+        }>;
+        testimonials?: Array<{
+          quote?: string;
+          author?: string;
+          flag?: string;
+          location?: string;
+          _key: string;
+        }>;
+        formHeading?: string;
+        formDescription?: string;
+        formUrgency?: string;
+        closingQuote?: string;
+        faqs?: Array<{
+          question: string;
+          answer: string;
+          _key: string;
+        }>;
+        socialProofBadges?: Array<{
+          name?: string;
+          image?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            _type: "image";
+          };
+          _key: string;
+        }>;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "contactPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroTextDark?: boolean;
+        title?: string;
+        subtitle?: string;
+        sidebarTestimonial?: {
+          quote?: string;
+          author?: string;
+          location?: string;
+          country?: string;
+        };
+        metaTitle?: string;
+        sidebarImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        metaDescription?: string;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "guideLandingPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroEyebrow?: string;
+        heroHeading?: string;
+        heroSubtitle?: string;
+        heroCtaLabel?: string;
+        heroCtaMicrocopy?: string;
+        heroTextDark?: boolean;
+        pressLabel?: string;
+        pressOutlets?: Array<string>;
+        insideEyebrow?: string;
+        insideHeading?: string;
+        insideBullets?: Array<{
+          label: string;
+          text: string;
+          _type: "insideBullet";
+          _key: string;
+        }>;
+        portfolioImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+          _key: string;
+        }>;
+        formSectionEyebrow?: string;
+        formSectionHeading?: string;
+        formSectionBody?: string;
+        formReassurance?: Array<string>;
+        formHeading?: string;
+        formCtaLabel?: string;
+        formGdprMicrocopy?: string;
+        aboutLabel?: string;
+        aboutBody?: string;
+        aboutPortrait?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        finalHeading?: string;
+        finalBody?: string;
+        finalCtaLabel?: string;
+        finalSecondaryLabel?: string;
+        tyHeading?: string;
+        tyBody?: string;
+        tyVideo?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        tySoftCtaLabel?: string;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "guidePage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        heroEyebrow?: string;
+        heroHeading?: string;
+        heroSubtitle?: string;
+        heroTextDark?: boolean;
+        lastReviewed?: string;
+        introBody?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?:
+            "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        decisionHeading?: string;
+        decisionIntro?: string;
+        decisionPaths?: Array<{
+          label?: string;
+          title: string;
+          description: string;
+          _type: "decisionPath";
+          _key: string;
+        }>;
+        legalHeading?: string;
+        legalRows?: Array<{
+          nationality: string;
+          requirements: string;
+          _type: "legalRow";
+          _key: string;
+        }>;
+        legalDisclaimer?: string;
+        lightEyebrow?: string;
+        lightHeading?: string;
+        lightImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          _type: "image";
+        };
+        lightBody?: string;
+        lightPullquote?: string;
+        regionsHeading?: string;
+        regionsIntro?: string;
+        regionCards?: Array<{
+          name: string;
+          description?: string;
+          airport?: string;
+          locationPageRef?: LocationPageReference;
+          _type: "regionCard";
+          _key: string;
+        }>;
+        timelineHeading?: string;
+        timelineSteps?: Array<{
+          when: string;
+          what: string;
+          _type: "timelineStep";
+          _key: string;
+        }>;
+        faqs?: Array<{
+          question: string;
+          answer: string;
+          _type: "faqItem";
+          _key: string;
+        }>;
+        seoContent?: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal";
+              listItem?: "bullet" | "number";
+              markDefs?: Array<{
+                href?: string;
+                _type: "link";
+                _key: string;
+              }>;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              caption?: string;
+              _type: "image";
+              _key: string;
+            }
+        >;
+        relatedJournalPosts?: Array<
+          {
+            _key: string;
+          } & JournalPostReference
+        >;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "homePage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        heroTextDark?: boolean;
+        manifestoImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        aboutImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        filmSectionImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        photoBreakImage1?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        photoBreakImage2?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        photoBreakImage3?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+        };
+        siteLogo?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        siteLogoFooter?: {
+          asset?: SanityFileAssetReference;
+          media?: unknown;
+          _type: "file";
+        };
+        favicon?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        appleTouchIcon?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        webManifestIcon?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        pressLogos?: Array<{
+          name: string;
+          logo: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            _type: "image";
+          };
+          url?: string;
+          _type: "pressLogo";
+          _key: string;
+        }>;
+        ogImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        metaTitle?: string;
+        metaDescription?: string;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "journalPost";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        slug: Slug;
+        coupleName: string;
+        subtitle?: string;
+        pullQuote?: string;
+        location: string;
+        locationRef?: LocationPageReference;
+        country?: string;
+        date?: string;
+        category: "bts" | "editorial" | "engagement" | "travel" | "wedding";
+        tags?: Array<string>;
+        heroImage: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        heroTextDark?: boolean;
+        portfolioImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        gallery?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          caption?: string;
+          fullWidth?: boolean;
+          _type: "image";
+          _key: string;
+        }>;
+        seoContent?: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal";
+              listItem?: "bullet" | "number";
+              markDefs?: Array<{
+                href?: string;
+                _type: "link";
+                _key: string;
+              }>;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              caption?: string;
+              _type: "image";
+              _key: string;
+            }
+        >;
+        vendorCredits?: Array<{
+          role?: string;
+          name?: string;
+          url?: string;
+          _key: string;
+        }>;
+        metaTitle?: string;
+        metaDescription?: string;
+        featured?: boolean;
+        order?: number;
+      };
+      name: string;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "locationPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        slug: Slug;
+        venueName: string;
+        city: string;
+        region?: string;
+        priority?: number;
+        showOnHomepage?: boolean;
+        hideFromOtherVenues?: boolean;
+        homepageDescription?: string;
+        heroEyebrow?: string;
+        heroLine1?: string;
+        heroLine2Italic?: string;
+        heroLine3?: string;
+        heroDescription?: string;
+        heroCTAText?: string;
+        heroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        heroTextDark?: boolean;
+        trustBarItems?: Array<{
+          number?: string;
+          label?: string;
+          _key: string;
+        }>;
+        venueIntroLabel?: string;
+        venueIntroTitle?: string;
+        venueIntroText?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?:
+            "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        venueIntroImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        venueGalleryLinkText?: string;
+        photoSpotsLabel?: string;
+        photoSpotsTitle?: string;
+        photoLocations?: Array<{
+          icon?: string;
+          title?: string;
+          description?: string;
+          _key: string;
+        }>;
+        galleryIntroLabel?: string;
+        galleryIntroTitle?: string;
+        galleryIntroNote?: string;
+        galleryImages?: Array<{
+          image?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: "image";
+          };
+          title?: string;
+          subtitle?: string;
+          badge?: string;
+          _key: string;
+        }>;
+        galleryCTAText?: string;
+        galleryCTALink?: string;
+        pillarsLabel?: string;
+        pillarsTitle?: string;
+        pillars?: Array<{
+          number?: string;
+          title?: string;
+          description?: string;
+          quote?: string;
+          quoteAuthor?: string;
+          _key: string;
+        }>;
+        calloutLabel?: string;
+        calloutTitle?: string;
+        calloutText?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?:
+            "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        calloutImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        investmentHeading?: string;
+        investmentPrice?: string;
+        investmentRange?: string;
+        investmentIncludes?: Array<string>;
+        investmentCTAText?: string;
+        faqHeading?: string;
+        faqLabel?: string;
+        faqs?: Array<{
+          question?: string;
+          answer?: string;
+          _key: string;
+        }>;
+        availabilityItems?: Array<{
+          year?: string;
+          status?: string;
+          substatus?: string;
+          dotClass?: "closed" | "open" | "soon";
+          _key: string;
+        }>;
+        availabilityText?: string;
+        testimonials?: Array<
+          {
+            _key: string;
+          } & TestimonialReference
+        >;
+        metaTitle?: string;
+        metaDescription?: string;
+        keywords?: string;
+        schemaGeoLat?: number;
+        schemaGeoLng?: number;
+      };
+      name: string;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "portfolioItem";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        coupleName: string;
+        location: string;
+        badge?: string;
+        image: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: "image";
+        };
+        slug?: Slug;
+        order?: number;
+        featured?: boolean;
+      };
+      name: string;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "proposalPage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        heroImage?: HeroImage;
+        heroEyebrow?: string;
+        heroHeading: string;
+        heroSubtitle?: string;
+        heroTextDark?: boolean;
+        introHeading?: string;
+        introBody?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?:
+            "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        galleryImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+          _key: string;
+        }>;
+        approachHeading?: string;
+        approachPillars?: Array<{
+          title: string;
+          description: string;
+          _type: "pillar";
+          _key: string;
+        }>;
+        locationsHeading?: string;
+        locationsIntro?: string;
+        locationCards?: Array<{
+          image?: ServiceLocationCardImage;
+          name: string;
+          city?: string;
+          description?: string;
+          locationPageRef?: LocationPageReference | ProposalPlacePageReference;
+          _type: "serviceLocationCard";
+          _key: string;
+        }>;
+        processHeading?: string;
+        processSteps?: Array<{
+          step?: string;
+          title: string;
+          description: string;
+          _type: "processStep";
+          _key: string;
+        }>;
+        investmentHeading?: string;
+        investmentPackages?: Array<{
+          name?: string;
+          price?: string;
+          includes?: Array<string>;
+          _type: "package";
+          _key: string;
+        }>;
+        testimonials?: Array<
+          {
+            _key: string;
+          } & TestimonialReference
+        >;
+        faqs?: Array<{
+          question: string;
+          answer: string;
+          _type: "faqItem";
+          _key: string;
+        }>;
+        seoContent?: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal";
+              listItem?: "bullet" | "number";
+              markDefs?: Array<{
+                href?: string;
+                _type: "link";
+                _key: string;
+              }>;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              caption?: string;
+              _type: "image";
+              _key: string;
+            }
+        >;
+        relatedJournalPosts?: Array<
+          {
+            _key: string;
+          } & JournalPostReference
+        >;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: OgImage;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "proposalPlacePage";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        placeName: string;
+        slug: Slug;
+        heroImage?: HeroImage;
+        heroEyebrow?: string;
+        heroHeading: string;
+        heroSubtitle?: string;
+        heroTextDark?: boolean;
+        introHeading?: string;
+        introBody?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?:
+            "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }>;
+        galleryImages?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt: string;
+          caption?: string;
+          _type: "image";
+          _key: string;
+        }>;
+        approachHeading?: string;
+        approachPillars?: Array<{
+          title: string;
+          description: string;
+          _type: "pillar";
+          _key: string;
+        }>;
+        locationsHeading?: string;
+        locationsIntro?: string;
+        locationCards?: Array<{
+          image?: ServiceLocationCardImage;
+          name: string;
+          city?: string;
+          description?: string;
+          locationPageRef?: LocationPageReference | ProposalPlacePageReference;
+          _type: "serviceLocationCard";
+          _key: string;
+        }>;
+        processHeading?: string;
+        processSteps?: Array<{
+          step?: string;
+          title: string;
+          description: string;
+          _type: "processStep";
+          _key: string;
+        }>;
+        investmentHeading?: string;
+        investmentPackages?: Array<{
+          name?: string;
+          price?: string;
+          includes?: Array<string>;
+          _type: "package";
+          _key: string;
+        }>;
+        faqs?: Array<{
+          question: string;
+          answer: string;
+          _type: "faqItem";
+          _key: string;
+        }>;
+        seoContent?: Array<
+          | {
+              children?: Array<{
+                marks?: Array<string>;
+                text?: string;
+                _type: "span";
+                _key: string;
+              }>;
+              style?:
+                | "blockquote"
+                | "h1"
+                | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "normal";
+              listItem?: "bullet" | "number";
+              markDefs?: Array<{
+                href?: string;
+                _type: "link";
+                _key: string;
+              }>;
+              level?: number;
+              _type: "block";
+              _key: string;
+            }
+          | {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              caption?: string;
+              _type: "image";
+              _key: string;
+            }
+        >;
+        relatedJournalPosts?: Array<
+          {
+            _key: string;
+          } & JournalPostReference
+        >;
+        metaTitle?: string;
+        metaDescription?: string;
+        ogImage?: OgImage;
+        galleryHeading?: string;
+        galleryNote?: string;
+        investmentNote?: string;
+        relatedHeading?: string;
+        relatedIntro?: string;
+        closingHeading?: string;
+        closingBody?: string;
+      };
+      name: string;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "sanity.fileAsset";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        originalFilename?: string;
+        label?: string;
+        title?: string;
+        description?: string;
+        altText?: string;
+        sha1hash: string;
+        extension: string;
+        mimeType: string;
+        size: number;
+        assetId: string;
+        uploadId?: string;
+        path: string;
+        url: string;
+        source?: SanityAssetSourceData;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "sanity.imageAsset";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        originalFilename?: string;
+        label?: string;
+        title?: string;
+        description?: string;
+        altText?: string;
+        sha1hash: string;
+        extension: string;
+        mimeType: string;
+        size: number;
+        assetId: string;
+        uploadId?: string;
+        path: string;
+        url: string;
+        metadata?: SanityImageMetadata;
+        source?: SanityAssetSourceData;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "siteSettings";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title: string;
+        availabilityAutoYear?: boolean;
+        availabilityRolloverMonth?:
+          1 | 10 | 11 | 12 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+        availabilityItems?: Array<{
+          year?: string;
+          status: string;
+          substatus?: string;
+          dotClass?: "closed" | "open" | "soon";
+          _type: "availabilityItem";
+          _key: string;
+        }>;
+        availabilityText?: string;
+        collectionPrice?: string;
+        collectionPriceRange?: string;
+        collectionIncludes?: Array<string>;
+        collectionEnhancements?: Array<string>;
+        adsFormUrgency?: string;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "system.release";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        name?: string;
+        state?:
+          | "active"
+          | "archived"
+          | "archiving"
+          | "published"
+          | "publishing"
+          | "scheduled"
+          | "scheduling"
+          | "unarchiving";
+        error?: {
+          message?: string;
+        };
+        publishAt?: string;
+        publishedAt?: string;
+        metadata?: SanityReleaseMetadata;
+        finalDocumentStates?: Array<{
+          id?: string;
+          _key: string;
+        }>;
+        userId?: string;
+      };
+      name: null;
+      publishedRev: string | null;
+    }
+  | {
+      doc: {
+        _id: string;
+        _type: "testimonial";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        coupleName: string;
+        quote: string;
+        translatedFrom?: "French" | "German" | "Italian" | "Spanish";
+        source: "Airbnb" | "Google" | "matrimonio.com" | "Wezoree";
+        sourceUrl: string;
+        reviewDate: string;
+        rating?: number;
+        location?: string;
+        country?: string;
+        countryFlag?: string;
+        featured?: boolean;
+      };
+      name: string;
+      publishedRev: string | null;
+    }
+>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -3181,6 +4568,7 @@ declare global {
     '*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }': SitemapLocationsQueryResult;
     '*[_type == "proposalPlacePage" && defined(slug.current)] | order(_createdAt asc) { "slug": slug.current, _updatedAt }': SitemapProposalPlacesQueryResult;
     '*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {\n  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)\n}': SiteMapDocsQueryResult;
+    '*[_id in path("drafts.**")] | order(_updatedAt desc) {\n  "doc": @,\n  "name": coalesce(venueName, placeName, coupleName),\n  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev\n}': DraftsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

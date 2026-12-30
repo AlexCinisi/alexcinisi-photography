@@ -42,6 +42,13 @@ export const COLLECTIONS: [type: string, title: string][] = [
 
 export const SETTINGS: [type: string, title: string] = ['siteSettings', 'Impostazioni del sito']
 
+const TYPE_TITLES = new Map([...GROUPS.flatMap((group) => group.types), ...COLLECTIONS, SETTINGS])
+
+/** Il nome di un tipo nel menu dello Studio. */
+export const typeTitle = (type: string) => TYPE_TITLES.get(type)
+/** La sezione del menu in cui sta un tipo. */
+export const typeSection = (type: string) => GROUPS.find((group) => group.types.some(([name]) => name === type))?.title ?? typeTitle(type) ?? type
+
 export const structure: StructureResolver = (S) => {
     const placed = new Set([...GROUPS.flatMap((g) => g.types), ...COLLECTIONS].map(([type]) => type).concat(SETTINGS[0]))
     // Un tipo nuovo che nessuno ha messo in un gruppo compare in fondo, non sparisce.

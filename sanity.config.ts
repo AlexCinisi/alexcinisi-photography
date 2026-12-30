@@ -4,6 +4,7 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemas'
 import { PAGES, pagePath } from './src/sanity/page-paths'
+import { draftsTool } from './src/sanity/drafts'
 import { siteMapTool } from './src/sanity/site-map'
 import { SETTINGS, structure } from './src/sanity/structure'
 
@@ -23,7 +24,7 @@ export default defineConfig({
     basePath: '/studio',
 
     plugins: [structureTool({ structure })],
-    tools: [siteMapTool],
+    tools: [siteMapTool, draftsTool],
 
     schema: {
         types: schemaTypes,
