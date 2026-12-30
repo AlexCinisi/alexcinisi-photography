@@ -1,13 +1,13 @@
 import { client } from '@/lib/sanity/client'
-import { siteLogoQuery } from '@/lib/sanity/queries'
+import { siteLogoQuery, siteSettingsQuery } from '@/lib/sanity/queries'
 import Nav from './Nav'
 import Footer from './Footer'
 import StickyMobileCTA from './StickyMobileCTA'
-import { COLLECTION_FALLBACK, priceDigits } from '@/lib/collection'
+import { priceDigits, resolveCollection } from '@/lib/collection'
 import { STUDIO_EMAIL } from '@/lib/studio'
 import JsonLd from '@/components/ui/JsonLd'
 
-const buildBusinessSchema = (logoUrl?: string) => ({
+const buildBusinessSchema = (logoUrl: string | undefined, price: string) => ({
     "@context": "https://schema.org",
     "@id": "https://alexcinisiphotography.com/#business",
     "@type": "ProfessionalService",
@@ -67,7 +67,7 @@ const buildBusinessSchema = (logoUrl?: string) => ({
                 priceSpecification: {
                     "@type": "PriceSpecification",
                     priceCurrency: "EUR",
-                    price: priceDigits(COLLECTION_FALLBACK.price),
+                    price: priceDigits(price),
                 },
             },
         ],
@@ -78,12 +78,15 @@ const buildBusinessSchema = (logoUrl?: string) => ({
 // src/app/(site) e la 404. Una pagina fuori da quella cartella nasce spoglia: così
 // sono la guida, il suo grazie, le recensioni e le landing.
 export default async function SiteShell({ children }: { children: React.ReactNode }) {
-  const data = await client.fetch(siteLogoQuery).catch(() => null)
+  const [data, settings] = await Promise.all([
+    client.fetch(siteLogoQuery).catch(() => null),
+    client.fetch(siteSettingsQuery).catch(() => null),
+  ])
   const logo = data?.siteLogo
 
   return (
     <>
-      <JsonLd id="schema-local-business" data={buildBusinessSchema(logo?.asset?.url)} />
+      <JsonLd id="schema-local-business" data={buildBusinessSchema(logo?.asset?.url, resolveCollection(settings).price)} />
       <Nav logo={logo} />
       {children}
       <Footer logo={logo} logoFooter={data?.siteLogoFooter} />
