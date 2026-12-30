@@ -10,7 +10,7 @@ export default defineType({
   title: 'Service — Proposal in un luogo',
   type: 'document',
   fieldsets: [
-    ...(proposalPage.fieldsets ?? []),
+    ...(proposalPage.fieldsets ?? []).filter((fieldset) => fieldset.name !== 'testimonials'),
     { name: 'closing', title: '🟡 Chiusura — ultimo invito', options: { collapsible: true, collapsed: true } },
   ],
   fields: [
@@ -24,7 +24,8 @@ export default defineType({
       description: 'Dopo /proposal-photography-sicily/. Una volta online non si cambia senza un redirect.',
       validation: (Rule) => Rule.required(),
     }),
-    ...proposalPage.fields.filter((field) => field.name !== 'title'),
+    // Il nome è già sopra; le recensioni questa pagina non le mostra
+    ...proposalPage.fields.filter((field) => !['title', 'testimonials'].includes(field.name)),
     defineField({ name: 'galleryHeading', title: 'Titolo della gallery', type: 'string', fieldset: 'gallery', description: TWO_FONTS }),
     defineField({ name: 'galleryNote', title: 'Nota sotto il titolo', type: 'text', rows: 2, fieldset: 'gallery', description: 'Dice che foto sono: sessioni di fidanzamento o proposte vere.' }),
     defineField({ name: 'investmentNote', title: 'Riga sotto i prezzi', type: 'string', fieldset: 'investment' }),

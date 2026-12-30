@@ -546,11 +546,6 @@ export type ProposalPlacePage = {
     _type: "package";
     _key: string;
   }>;
-  testimonials?: Array<
-    {
-      _key: string;
-    } & TestimonialReference
-  >;
   faqs?: Array<{
     question: string;
     answer: string;
@@ -2568,14 +2563,7 @@ export type ProposalPlaceBySlugQueryResult = {
     price: string | null;
     includes: Array<string> | null;
   }> | null;
-  testimonials: Array<{
-    coupleName: string;
-    country: string | null;
-    countryFlag: string | null;
-    location: string | null;
-    quote: string;
-    rating: number | null;
-  }> | null;
+  testimonials: null;
   faqs: Array<{
     question: string;
     answer: string;
