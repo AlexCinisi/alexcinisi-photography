@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import LegalTable from '@/components/LegalTable'
-import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
-import { GARANTE_EMAIL, GARANTE_PEC, LEGAL_EMAIL, LEGAL_PEC, PRIVACY_URL, privacyUpdated } from '@/lib/legal'
+import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS } from '@/lib/consent'
+import { GARANTE_EMAIL, GARANTE_PEC, LEGAL_EMAIL, LEGAL_PEC, PRIVACY_URL, PRIVACY_VERSION, privacyUpdated } from '@/lib/legal'
 
 // Stesso testo di /privacy: ogni modifica va fatta nelle due lingue.
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function InformativaPrivacyPage() {
       <section className="legal-page">
         <div className="legal-max">
           <h1 className="legal-title">Informativa sulla privacy</h1>
-          <p className="legal-meta">Ultimo aggiornamento: {privacyUpdated('it-IT')} &middot; Versione:&nbsp;{CONSENT_VERSION} &middot; <Link href="/privacy" hrefLang="en" lang="en">English</Link></p>
+          <p className="legal-meta">Ultimo aggiornamento: {privacyUpdated('it-IT')} &middot; Versione:&nbsp;{PRIVACY_VERSION} &middot; <Link href="/privacy" hrefLang="en" lang="en">English</Link></p>
 
           <div className="legal-body">
 
@@ -133,7 +133,7 @@ export default function InformativaPrivacyPage() {
                 ["Statistiche del sito (traffico e comportamento)", "Dati di navigazione, cookie", "Art. 6, par. 1, lett. a: vostro consenso esplicito"],
                 ...(ANALYTICS_NOTICE_LIVE ? [["Statistiche del sito per chi lo visita dall'Australia (Google Analytics, senza funzioni pubblicitarie)", "Pagine viste, dispositivo, posizione approssimativa", "Art. 6, par. 1, lett. f: legittimo interesse a capire come il sito è usato. Potete opporvi in qualsiasi momento, dal banner o da \"Cookie Preferences\""]] : []),
                 ["Contare le visite e misurare la velocità delle pagine", "I dati indicati in 3d per Vercel", "Art. 6, par. 1, lett. f: legittimo interesse a sapere come il sito è usato e funziona"],
-                ["Conservare la prova del vostro consenso ai cookie, e contare i rifiuti", "Un numero casuale, data e ora, categorie accettate, versione dell'informativa, paese e, se cambiate idea, quando. Nessun indirizzo IP e nessun dato del browser. Per i rifiuti, solo un conteggio giornaliero", "Art. 6, par. 1, lett. c: obbligo di legge di dimostrare il consenso (art. 7, par. 1, GDPR)"],
+                ["Conservare la prova del vostro consenso ai cookie, e contare i rifiuti", "Un numero casuale, data e ora, categorie accettate, versione della Cookie Policy, paese e, se cambiate idea, quando. Nessun indirizzo IP e nessun dato del browser. Per i rifiuti, solo un conteggio giornaliero", "Art. 6, par. 1, lett. c: obbligo di legge di dimostrare il consenso (art. 7, par. 1, GDPR)"],
                 ["Registrazioni delle sessioni e mappe di calore (migliorare il sito)", "Interazioni, pagine viste", "Art. 6, par. 1, lett. a: vostro consenso esplicito"],
                 ["Funzionamento del sito (cookie tecnici)", "Cookie tecnici", "Art. 6, par. 1, lett. f: legittimo interesse"],
                 ["Misurare l'efficacia della pubblicità sulle piattaforme Meta (Facebook, Instagram)", "Navigazione, clic sugli annunci, invii dei moduli; quando mandate un modulo, anche email, telefono e nome trasformati in un'impronta (hash SHA-256), indirizzo IP e browser, mandati a Meta dal nostro server", "Art. 6, par. 1, lett. a: vostro consenso esplicito"],
@@ -163,7 +163,7 @@ export default function InformativaPrivacyPage() {
             <p>Con il consenso dato nel contratto possiamo pubblicare una selezione di foto e video della vostra giornata nel portfolio, sul sito, sul blog, sui social e nel materiale promozionale, e mandarla a riviste e concorsi. Potete rifiutarlo senza costi in più, alla firma o scrivendoci prima di firmare, e revocarlo in qualsiasi momento dopo: smettiamo di pubblicare contenuti nuovi e togliamo i post esistenti dal nostro sito e dai nostri canali entro 30 giorni. I contenuti già condivisi da altri, o il materiale già stampato o mandato a riviste e concorsi, possono sfuggire al nostro controllo. Evitiamo le immagini in cui i minori sono chiaramente riconoscibili, salvo l&apos;autorizzazione dei genitori o dei tutori. Battesimi, comunioni e compleanni si pubblicano solo con l&apos;autorizzazione esplicita di chi firma. Senza una revoca, i post pubblicati restano online senza limite di tempo.</p>
 
             <h2>6. Destinatari e responsabili del trattamento</h2>
-            <p>I vostri dati vanno solo ai destinatari qui sotto, e a ciascuno solo quelli che gli servono. I fornitori tecnologici trattano i dati per nostro conto come responsabili del trattamento, secondo le loro condizioni sul trattamento dei dati; quelli segnati &quot;titolare autonomo&quot; decidono come usarli secondo la propria informativa. Il laboratorio di stampa e i collaboratori del nostro team ricevono i dati solo per fare il lavoro che chiediamo loro.</p>
+            <p>I vostri dati vanno solo ai destinatari qui sotto, e a ciascuno solo quelli che gli servono. I fornitori tecnologici trattano i dati per nostro conto come responsabili del trattamento, secondo le loro condizioni sul trattamento dei dati; quelli segnati &quot;titolare autonomo&quot; decidono come usarli secondo la propria informativa. Il laboratorio di stampa, il laboratorio fotografico e i collaboratori del nostro team ricevono i dati solo per fare il lavoro che chiediamo loro.</p>
             <LegalTable
               head={["Destinatario", "Ruolo", "Sede", "Garanzia"]}
               rows={[
@@ -177,6 +177,7 @@ export default function InformativaPrivacyPage() {
                 ["Aruba PEC", "Fatturazione elettronica e conservazione a norma", "Italia", "—"],
                 ["Aruba (Aruba Drive)", "Archivio online dei file delle vostre foto e dei vostri video. Non si usa con l'opzione PRIVATE/NDA.", "Italia", "—"],
                 ["Il nostro laboratorio di stampa", "Le foto per gli album e le stampe che ordinate", "Italia", "—"],
+                ["Il nostro laboratorio fotografico", "I rullini della vostra giornata o sessione, se ci sono, per svilupparli e scansionarli", "Italia", "—"],
                 ["La nostra banca", "I pagamenti con bonifico. Titolare autonomo.", "Italia", "—"],
                 ["Pic-Time", "Gallerie online per la consegna di foto e video", "Israele", "Decisione di adeguatezza della Commissione europea"],
                 ["Tailscale", "Rete privata con cui raggiungiamo i nostri sistemi dai nostri dispositivi", "Stati Uniti o Canada", "Clausole contrattuali standard"],
@@ -234,7 +235,7 @@ export default function InformativaPrivacyPage() {
                 ["Dati del Meta Pixel (misurazione e remarketing)", "Fino a 2 anni per i dati su visite e azioni (massimo indicato nelle condizioni di Meta); i pubblici di remarketing finché non li cancelliamo"],
               ]}
             />
-            <p>La vostra scelta sui cookie è registrata in un cookie di prima parte sul vostro dispositivo, con data e ora, le categorie scelte e la versione dell&apos;informativa in vigore. Serve a documentare il consenso, secondo le linee guida del Garante del 10 giugno 2021.</p>
+            <p>La vostra scelta sui cookie è registrata in un cookie di prima parte sul vostro dispositivo, con data e ora, le categorie scelte e la versione della Cookie Policy in vigore. Serve a documentare il consenso, secondo le linee guida del Garante del 10 giugno 2021.</p>
             <p>I messaggi che ci avete mandato per email, su Instagram o su WhatsApp restano in quei servizi finché non li cancelliamo a mano, alla fine degli stessi periodi. Le conversazioni su Lens &amp; Vows le conserva Lens &amp; Vows secondo la propria informativa.</p>
 
             <h2>9. I vostri diritti</h2>

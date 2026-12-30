@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import LegalTable from '@/components/LegalTable'
-import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS, CONSENT_VERSION } from '@/lib/consent'
-import { GARANTE_EMAIL, GARANTE_PEC, LEGAL_EMAIL, LEGAL_PEC, PRIVACY_URL, privacyUpdated } from '@/lib/legal'
+import { ANALYTICS_NOTICE_LIVE, CONSENT_DAYS } from '@/lib/consent'
+import { GARANTE_EMAIL, GARANTE_PEC, LEGAL_EMAIL, LEGAL_PEC, PRIVACY_URL, PRIVACY_VERSION, privacyUpdated } from '@/lib/legal'
 
 // Stesso testo di /it/privacy: ogni modifica va fatta nelle due lingue.
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <section className="legal-page">
         <div className="legal-max">
           <h1 className="legal-title">Privacy Policy</h1>
-          <p className="legal-meta">Last updated: {privacyUpdated('en-GB')} &middot; Policy version:&nbsp;{CONSENT_VERSION} &middot; <Link href="/it/privacy" hrefLang="it" lang="it">Italiano</Link></p>
+          <p className="legal-meta">Last updated: {privacyUpdated('en-GB')} &middot; Policy version:&nbsp;{PRIVACY_VERSION} &middot; <Link href="/it/privacy" hrefLang="it" lang="it">Italiano</Link></p>
 
           <div className="legal-body">
 
@@ -133,7 +133,7 @@ export default function PrivacyPage() {
                 ["Website analytics (understanding traffic and behaviour)", "Browsing data, cookies", "Art. 6(1)(a), your explicit consent"],
                 ...(ANALYTICS_NOTICE_LIVE ? [["Website analytics for visitors from Australia (Google Analytics, without advertising features)", "Pages viewed, device, approximate location", "Art. 6(1)(f), legitimate interest in understanding how the website is used. You can object at any time, from the banner or from \"Cookie Preferences\""]] : []),
                 ["Counting visits and measuring page speed", "The data listed in 3d for Vercel", "Art. 6(1)(f), legitimate interest in knowing how our website is used and works"],
-                ["Keeping proof of your cookie consent, and counting refusals", "A random number, date and time, categories accepted, policy version, country and, if you change your mind, when. No IP address and no browser details. For refusals, only a daily count", "Art. 6(1)(c), legal obligation to demonstrate consent (Art. 7(1) GDPR)"],
+                ["Keeping proof of your cookie consent, and counting refusals", "A random number, date and time, categories accepted, Cookie Policy version, country and, if you change your mind, when. No IP address and no browser details. For refusals, only a daily count", "Art. 6(1)(c), legal obligation to demonstrate consent (Art. 7(1) GDPR)"],
                 ["Session recordings and heatmaps (improving user experience)", "Interaction data, pages viewed", "Art. 6(1)(a), your explicit consent"],
                 ["Website functionality (essential cookies)", "Technical cookies", "Art. 6(1)(f), legitimate interest"],
                 ["Measuring effectiveness of our advertising on Meta platforms (Facebook, Instagram)", "Browsing data, advertising click data, form interaction events; when you send a form, also your email address, phone number and name in hashed form (SHA-256), your IP address and browser, sent from our server to Meta", "Art. 6(1)(a), your explicit consent"],
@@ -163,7 +163,7 @@ export default function PrivacyPage() {
             <p>With your consent in the contract, we may publish a selection of photographs and films of your day in our portfolio, on our website, blog and social media and in promotional material, and submit them to magazines and competitions. You can refuse it at no extra cost, when you sign or by writing to us before you sign, and you can withdraw it at any time afterwards: we will stop publishing new content and remove the existing posts from our own website and channels within 30 days. Content that others have already shared, or material already printed or sent to magazines and competitions, may be beyond our control. We avoid images in which children can be clearly identified, unless their parents or guardians authorise them. Baptisms, communions and birthdays are published only with the explicit authorisation of the person who signs. Without a withdrawal, published posts stay online with no time limit.</p>
 
             <h2>6. Data Recipients and Processors</h2>
-            <p>Your data is shared only with the recipients below, and only with the data each one needs. Our technology providers act as data processors on our behalf, under their data processing terms; those marked &quot;independent controller&quot; decide how to use the data under their own privacy policy. Our print laboratory and the collaborators of our team receive the data only to do the work we ask of them.</p>
+            <p>Your data is shared only with the recipients below, and only with the data each one needs. Our technology providers act as data processors on our behalf, under their data processing terms; those marked &quot;independent controller&quot; decide how to use the data under their own privacy policy. Our print laboratory, our film laboratory and the collaborators of our team receive the data only to do the work we ask of them.</p>
             <LegalTable
               head={["Recipient", "Role", "Location", "Safeguard"]}
               rows={[
@@ -177,6 +177,7 @@ export default function PrivacyPage() {
                 ["Aruba PEC", "Electronic invoicing and its legal storage", "Italy", "—"],
                 ["Aruba (Aruba Drive)", "Online storage of your photograph and film files. Not used if you choose the PRIVATE/NDA option.", "Italy", "—"],
                 ["Our print laboratory", "The photographs for the albums and prints you order", "Italy", "—"],
+                ["Our film laboratory", "The rolls of film from your day or session, if any, to develop and scan them", "Italy", "—"],
                 ["Our bank", "Payments by bank transfer. Independent controller.", "Italy", "—"],
                 ["Pic-Time", "Online galleries for delivering your photographs and films", "Israel", "European Commission adequacy decision"],
                 ["Tailscale", "Private network that lets us reach our own systems from our devices", "United States or Canada", "Standard Contractual Clauses"],
@@ -234,7 +235,7 @@ export default function PrivacyPage() {
                 ["Meta Pixel data (advertising measurement, remarketing)", "Up to 2 years for the data on your visits and actions (maximum set by Meta's terms); remarketing audiences until we delete them"],
               ]}
             />
-            <p>Your cookie consent choice is recorded as a first-party cookie on your device, containing a timestamp, the categories you selected, and the policy version in effect at the time. This serves as a documentable record of your consent in accordance with the Italian Data Protection Authority&apos;s guidelines of 10 June 2021.</p>
+            <p>Your cookie consent choice is recorded as a first-party cookie on your device, containing a timestamp, the categories you selected, and the version of our Cookie Policy in effect at the time. This serves as a documentable record of your consent in accordance with the Italian Data Protection Authority&apos;s guidelines of 10 June 2021.</p>
             <p>Messages you sent us by email, Instagram or WhatsApp stay in those services until we delete them by hand, at the end of the same periods. Conversations on Lens &amp; Vows are kept by Lens &amp; Vows under its own policy.</p>
 
             <h2>9. Your Rights</h2>
