@@ -31,7 +31,8 @@ export default function SvcHero({
         <div className="svc-eyebrow">{eyebrow || fallbackEyebrow}</div>
         <h1>
           {lines.map((line, i) => (
-            <span key={i} className={i > 0 ? 'svc-serif' : ''}>{line}</span>
+            // Lo spazio non si vede, le righe sono blocchi: serve a chi legge il testo senza lo stile
+            <span key={i} className={i > 0 ? 'svc-serif' : ''}>{i > 0 && ' '}{line}</span>
           ))}
         </h1>
         {subtitle && <p className="svc-hero-sub">{subtitle}</p>}
