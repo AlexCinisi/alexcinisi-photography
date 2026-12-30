@@ -2,9 +2,12 @@
 
 import { useRef, useEffect } from 'react';
 import Image from 'next/image';
+import { chase } from '@/lib/color-shift';
+import { followScroll } from '@/lib/follow-scroll';
 import { urlFor } from '@/lib/sanity/image';
 import type { FeaturedJournalPostsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
+import ColorShift from '@/components/ui/ColorShift';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 interface FeaturedStoriesProps {
@@ -18,89 +21,18 @@ const GRADIENTS = [
   'linear-gradient(162deg, #F0ECE6, #E5E0D9, #DAD4CC)',
 ];
 
+/** Sul telefono la foto entra ingrandita e si apre mentre sale */
+const ZOOM = 0.35;
+
 function getBadge(story: FeaturedJournalPostsQueryResult[number]): string {
   if (story.tags && story.tags.length > 0) return story.tags[0];
   return 'Wedding';
 }
 
 export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
-    const introSectionRef = useRef<HTMLElement>(null);
     const hScrollSectionRef = useRef<HTMLDivElement>(null);
     const hScrollStickyRef = useRef<HTMLDivElement>(null);
     const hScrollFrameRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const section = introSectionRef.current;
-        if (!section) return;
-
-        // Color endpoints for background
-        const BG_FROM = { r: 245, g: 243, b: 239 }; // pearl
-        const BG_TO = { r: 10, g: 10, b: 9 }; // warm-black
-
-        // Color endpoints for text
-        const TEXT_FROM = { r: 30, g: 29, b: 27 };     // ink (dark text)
-        const TEXT_TO = { r: 230, g: 228, b: 224 };   // off-white (light text)
-
-        let ticking = false;
-
-        function lerp(from: number, to: number, t: number) {
-            return Math.round(from + (to - from) * t);
-        }
-
-        function easeInOutCubic(t: number) {
-            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        function updateColors() {
-            const rect = section!.getBoundingClientRect();
-
-            // Transition starts when the section is 60% into the viewport from the bottom
-            // and completes when the section top reaches 20% from the top
-            // Transition starts when section top passes viewport top (rect.top ≤ 0)
-            // Completes when 70% of the section has scrolled past the viewport top
-            const scrolledPast = Math.max(0, -rect.top);
-            const transitionDistance = rect.height * 0.7;
-            const rawProgress = scrolledPast / transitionDistance;
-            const clampedProgress = Math.max(0, Math.min(1, rawProgress));
-            const progress = easeInOutCubic(clampedProgress);
-
-            // Background
-            const r = lerp(BG_FROM.r, BG_TO.r, progress);
-            const g = lerp(BG_FROM.g, BG_TO.g, progress);
-            const b = lerp(BG_FROM.b, BG_TO.b, progress);
-            section!.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-
-            // Sync the sticky container background with the intro transition
-            const sticky = hScrollStickyRef.current;
-            if (sticky) {
-                sticky.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-            }
-
-            // CTA changes color to stay visible
-            const cta = section!.querySelector('.stories-intro-cta-link');
-            if (cta) {
-                const tr = lerp(TEXT_FROM.r, TEXT_TO.r, progress);
-                const tg = lerp(TEXT_FROM.g, TEXT_TO.g, progress);
-                const tb = lerp(TEXT_FROM.b, TEXT_TO.b, progress);
-                (cta as HTMLElement).style.color = `rgb(${tr}, ${tg}, ${tb})`;
-                (cta as HTMLElement).style.borderBottomColor = `rgba(${tr}, ${tg}, ${tb}, 0.4)`;
-            }
-
-            ticking = false;
-        }
-
-        function onScroll() {
-            if (!ticking) {
-                requestAnimationFrame(updateColors);
-                ticking = true;
-            }
-        }
-
-        window.addEventListener("scroll", onScroll, { passive: true });
-        updateColors(); // initial state
-
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
 
     // Horizontal scroll mechanism
     useEffect(() => {
@@ -115,7 +47,8 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
         let ticking = false;
 
         function updateScroll() {
-            const sectionTop = section!.offsetTop;
+            // Non offsetTop: partirebbe da ColorShift, non dalla pagina
+            const sectionTop = section!.getBoundingClientRect().top + window.scrollY;
             const sectionHeight = section!.offsetHeight;
             const viewportHeight = window.innerHeight;
             const scrollDistance = sectionHeight - viewportHeight;
@@ -157,7 +90,8 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
 
             const scrollDistance = section!.offsetHeight - window.innerHeight;
             const progress = cards.length > 1 ? index / (cards.length - 1) : 0;
-            window.scrollTo({ top: section!.offsetTop + progress * scrollDistance, behavior: 'instant' });
+            const sectionTop = section!.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: sectionTop + progress * scrollDistance, behavior: 'instant' });
             updateScroll();
         }
 
@@ -171,47 +105,41 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
         };
     }, []);
 
-    // Zoom-out effect on mobile story cards (IntersectionObserver)
+    // Sul telefono la foto si apre mentre sale, seguendo il dito
     useEffect(() => {
-        if (typeof window === 'undefined' || window.innerWidth > 960) return;
+        const frame = hScrollFrameRef.current;
+        if (!frame || window.innerWidth > 960) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        const containers = document.querySelectorAll('.story-card-h-img');
-        if (containers.length === 0) return;
-
-        // Target the child element (img or placeholder div) inside each container
-        containers.forEach(container => {
-            const child = container.querySelector('img, .story-card-img-ph') as HTMLElement;
-            if (child) child.style.transform = 'scale(1.08)';
+        const photos = Array.from(frame.querySelectorAll<HTMLElement>('.story-card-h-img')).flatMap((box) => {
+            const photo = box.querySelector<HTMLElement>('img, .story-card-img-ph');
+            return photo ? [{ box, photo, scale: 0 }] : [];
         });
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(entry => {
-                    const child = entry.target.querySelector('img, .story-card-img-ph') as HTMLElement;
-                    if (!child) return;
-                    if (entry.isIntersecting) {
-                        child.style.transform = 'scale(1)';
-                    } else {
-                        child.style.transform = 'scale(1.08)';
-                    }
-                });
-            },
-            {
-                threshold: 0.3,
+        return followScroll((seconds) => {
+            const height = window.innerHeight;
+            let moving = false;
+            for (const item of photos) {
+                const { top, bottom } = item.box.getBoundingClientRect();
+                if (top > height * 1.3 || bottom < 0) continue;
+                const left = 1 - Math.max(0, Math.min(1, (height - top) / (height * 0.9)));
+                const target = 1 + ZOOM * left * left;
+                const scale = item.scale ? chase(item.scale, target, seconds) : target;
+                if (scale !== target) moving = true;
+                if (scale === item.scale) continue;
+                item.scale = scale;
+                item.photo.style.transform = `scale(${scale.toFixed(4)})`;
             }
-        );
-
-        containers.forEach(container => observer.observe(container));
-
-        return () => observer.disconnect();
+            return moving;
+        });
     }, []);
 
     // Non mostrare la sezione se non ci sono stories da Sanity
     if (!stories || stories.length === 0) return null;
 
     return (
-        <>
-            <section ref={introSectionRef} className="stories-intro-section s-pearl pad-lg">
+        <ColorShift to="dark">
+            <section className="stories-intro-section s-pearl pad-lg">
                 <RevealOnScroll>
                     <div className="f-label">Real Weddings</div>
                     <h2 className="h2-lg">
@@ -279,6 +207,6 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                     </div>
                 </div>
             </div>
-        </>
+        </ColorShift>
     );
 }

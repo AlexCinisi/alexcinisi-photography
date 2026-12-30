@@ -1618,19 +1618,79 @@ nav.scrolled .nav-logo img {
 }
 
 
-/* --- STORIES --- */
-.stories-intro-section {
-  will-change: background-color, color;
+/* ============================================
+   COLOR SHIFT — dal chiaro al nero e dal nero al chiaro
+   Un componente solo: src/components/ui/ColorShift.tsx. Sfuma un fondo sopra l'altro.
+   --tone: il colore dei testi della prima sezione. --tone-after: quello della seconda,
+   solo finché non è arrivata al suo colore. A metà cambio i testi sono --black o --white,
+   perché il contrasto resti sopra 4,3. Senza data-tone ogni sezione tiene il suo colore.
+   ============================================ */
+.shift {
+  position: relative;
+  isolation: isolate;
 }
 
+.shift-back {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+}
+
+.shift--dark,
+.shift--light .shift-back {
+  background: var(--pearl);
+}
+
+.shift--light,
+.shift--dark .shift-back {
+  background: var(--warm-black);
+}
+
+.shift[data-moving] .shift-back { will-change: opacity; }
+
+.shift[data-tone='light'] { --tone: var(--ink); --tone-line: var(--ink); }
+.shift[data-tone='dark'] { --tone: var(--off-white); }
+.shift[data-tone='light'][data-moving] { --tone: var(--black); }
+.shift[data-tone='dark'][data-moving] { --tone: var(--white); }
+
+.shift--dark[data-tone='light'],
+.shift--light[data-tone='dark'],
+.shift[data-moving] {
+  --tone-after: var(--tone);
+}
+
+.shift[data-tone] :is(.stories-intro-section, .stories-hscroll-sticky, .film-wrap, .testimonials-section) {
+  background: transparent;
+}
+
+/* Il testo cambia di colpo, a metà: sfumando anche lui, per un attimo sparirebbe */
+.shift :is(.btn-text, .btn-outline) { transition: background .3s ease; }
+
+.shift--light:is([data-tone='dark'], [data-moving]) .testimonials-section :is(.f-label, h2, .tcard-stars span, .tcard-quote, .tcard-auth strong, .tcard-auth span) {
+  color: var(--tone-after);
+}
+
+/* Le schede prendono il fondo della sezione; restano le linee fra l'una e l'altra */
+.shift--light:is([data-tone='dark'], [data-moving]) :is(.test-grid, .test-grid-2) {
+  background: transparent;
+  overflow: clip;
+}
+
+.shift--light:is([data-tone='dark'], [data-moving]) .tcard {
+  background: transparent;
+  box-shadow: 1px 1px 0 rgba(222, 219, 214, .3);
+}
+
+/* --- STORIES --- */
 .stories-intro-section h2,
 .stories-intro-section h2 em {
-  color: var(--ink);
+  color: var(--tone, var(--ink));
 }
 
 .stories-intro-section p,
 .stories-intro-section .f-label {
-  color: var(--charcoal);
+  color: var(--tone, var(--charcoal));
 }
 .stories-intro-bottom {
   display: flex;
@@ -1652,7 +1712,6 @@ nav.scrolled .nav-logo img {
   text-transform: uppercase;
   line-height: 1.65;
   margin: 0;
-  color: inherit;
 }
 
 .stories-intro-cta-link {
@@ -1662,7 +1721,7 @@ nav.scrolled .nav-logo img {
 
 .stories-intro-cta-link,
 .stories-intro-cta-link:hover {
-  color: inherit;
+  color: var(--tone, var(--ink));
   border-color: currentColor;
 }
 
@@ -1682,8 +1741,7 @@ nav.scrolled .nav-logo img {
   height: 100vh;
   width: 100%;
   overflow: clip; /* non hidden: con hidden il Tab sposta scrollLeft e le schede escono dallo schermo */
-  background: var(--pearl);
-  will-change: background-color;
+  background: var(--warm-black);
 }
 
 .stories-hscroll-frame {
@@ -1738,7 +1796,7 @@ nav.scrolled .nav-logo img {
   font-weight: 400;
   letter-spacing: .122rem;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .6);
+  color: var(--tone-after, rgba(250, 250, 248, .6));
 }
 
 .story-card-h-copy .story-card-couple {
@@ -1748,7 +1806,7 @@ nav.scrolled .nav-logo img {
   font-size: clamp(2rem, 3.2vw, 2.8rem);
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: var(--off-white);
+  color: var(--tone-after, var(--off-white));
   max-width: 500px;
 }
 
@@ -1757,12 +1815,12 @@ nav.scrolled .nav-logo img {
   font-weight: 300;
   letter-spacing: .101rem;
   text-transform: uppercase;
-  color: rgba(250, 250, 248, .6);
+  color: var(--tone-after, rgba(250, 250, 248, .6));
 }
 
 .story-card-h-copy .story-card-cta {
-  color: rgba(250, 250, 248, .55);
-  border-color: rgba(250, 250, 248, .18);
+  color: var(--tone-after, rgba(250, 250, 248, .55));
+  border-color: var(--tone-after, rgba(250, 250, 248, .18));
   padding-top: 4px;
   margin-top: 4px;
   align-self: flex-start;
@@ -1783,7 +1841,6 @@ nav.scrolled .nav-logo img {
   gap: 64px;
   align-items: center;
   margin-bottom: 0;
-  will-change: background-color;
 }
 
 .film-media {
@@ -1817,30 +1874,26 @@ nav.scrolled .nav-logo img {
   background: transparent;
 }
 
-.film-copy .f-label {
-  color: rgba(250, 250, 248, .6);
+.film-copy .f-label,
+.film-copy h2,
+.film-copy p {
+  color: var(--tone, var(--off-white));
 }
 
-.film-copy .h2,
 .film-copy h2 {
-  color: var(--off-white);
   margin-bottom: 22px;
 }
 
 .film-copy p {
   font-size: var(--type-14);
   line-height: 1.9;
-  color: var(--charcoal);
   margin-bottom: 14px;
   max-width: 440px;
 }
 
-.s-warm .film-copy .h2 {
-  color: var(--off-white);
-}
-
-.s-warm .film-copy p {
-  color: rgba(250, 250, 248, .55);
+.film-copy .btn-outline:not(:hover) {
+  color: var(--tone, var(--off-white));
+  border-color: var(--tone-line, var(--accent));
 }
 
 /* ============================================
@@ -3262,7 +3315,6 @@ a.journal-credit-name:hover {
   }
   .story-card-h-img img,
   .story-card-h-img .story-card-img-ph {
-    transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     will-change: transform;
   }
 

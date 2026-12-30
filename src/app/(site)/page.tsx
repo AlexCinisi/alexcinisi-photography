@@ -20,6 +20,7 @@ import Investment from "@/components/sections/Investment";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import AboutSection from "@/components/sections/AboutSection";
 import LocationsGrid from "@/components/sections/LocationsGrid";
+import ColorShift from '@/components/ui/ColorShift';
 import JsonLd from '@/components/ui/JsonLd';
 import PhotoPause from '@/components/sections/PhotoPause'
 import FeaturedStories from '@/components/sections/FeaturedStories'
@@ -191,8 +192,10 @@ export default async function Home() {
             <FeaturedStories stories={featuredStories} />
             <PortfolioGrid items={portfolio} />
             <AboutSection image={homePage?.aboutImage} alt={homePage?.aboutImage?.alt} />
-            <FilmSection image={homePage?.filmSectionImage} alt={homePage?.filmSectionImage?.alt} />
-            <Testimonials items={testimonials} />
+            <ColorShift to="light">
+                <FilmSection image={homePage?.filmSectionImage} alt={homePage?.filmSectionImage?.alt} />
+                <Testimonials items={testimonials} />
+            </ColorShift>
             <Investment
                 price={collection.price}
                 priceRange={collection.priceRange}
