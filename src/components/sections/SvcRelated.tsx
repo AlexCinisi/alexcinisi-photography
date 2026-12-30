@@ -8,15 +8,17 @@ import type { ReactNode } from 'react'
 interface SvcRelatedProps {
   eyebrow?: string
   heading?: ReactNode
+  intro?: string | null
   posts: (GuidePageData | ProposalPageData)['relatedJournalPosts']
 }
 
-export default function SvcRelated({ eyebrow = 'Real Stories', heading, posts }: SvcRelatedProps) {
+export default function SvcRelated({ eyebrow = 'Real Stories', heading, intro, posts }: SvcRelatedProps) {
   if (!posts?.length) return null
   return (
     <section className="svc-related">
       <div className="svc-wrap">
         <SectionHead as="h2" label={eyebrow} title={heading} />
+        {intro && <p>{intro}</p>}
         <div className={posts.length > 2 ? 'svc-rel-slider' : 'svc-rel-grid'}>
           {posts.map((post, i) => (
             post?.slug && (

@@ -15,6 +15,40 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: .sanity/schema.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type HeroImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  _type: "image";
+};
+
+export type ServiceLocationCardImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "serviceLocationCard.image.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt: string;
+  _type: "image";
+};
+
+export type OgImage = {
+  asset?: SanityImageAssetReference;
+  media?: unknown; // Unable to locate the referenced type "ogImage.media" in schema
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+  _type: "image";
+};
+
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -38,13 +72,6 @@ export type SiteSettings = {
   collectionIncludes?: Array<string>;
   collectionEnhancements?: Array<string>;
   adsFormUrgency?: string;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type SanityFileAssetReference = {
@@ -308,21 +335,16 @@ export type TestimonialReference = {
   [internalGroqTypeReferenceTo]?: "testimonial";
 };
 
-export type ProposalPage = {
+export type ProposalPlacePage = {
   _id: string;
-  _type: "proposalPage";
+  _type: "proposalPlacePage";
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   title: string;
-  heroImage?: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    _type: "image";
-  };
+  placeName: string;
+  slug: Slug;
+  heroImage?: HeroImage;
   heroEyebrow?: string;
   heroHeading: string;
   heroSubtitle?: string;
@@ -366,14 +388,7 @@ export type ProposalPage = {
   locationsHeading?: string;
   locationsIntro?: string;
   locationCards?: Array<{
-    image?: {
-      asset?: SanityImageAssetReference;
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      alt: string;
-      _type: "image";
-    };
+    image?: ServiceLocationCardImage;
     name: string;
     city?: string;
     description?: string;
@@ -446,14 +461,147 @@ export type ProposalPage = {
   >;
   metaTitle?: string;
   metaDescription?: string;
-  ogImage?: {
+  ogImage?: OgImage;
+  galleryHeading?: string;
+  galleryNote?: string;
+  investmentNote?: string;
+  relatedHeading?: string;
+  relatedIntro?: string;
+  closingHeading?: string;
+  closingBody?: string;
+};
+
+export type Slug = {
+  _type: "slug";
+  current: string;
+  source?: string;
+};
+
+export type ProposalPage = {
+  _id: string;
+  _type: "proposalPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  heroImage?: HeroImage;
+  heroEyebrow?: string;
+  heroHeading: string;
+  heroSubtitle?: string;
+  heroTextDark?: boolean;
+  introHeading?: string;
+  introBody?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  galleryImages?: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
-    alt?: string;
+    alt: string;
+    caption?: string;
     _type: "image";
-  };
+    _key: string;
+  }>;
+  approachHeading?: string;
+  approachPillars?: Array<{
+    title: string;
+    description: string;
+    _type: "pillar";
+    _key: string;
+  }>;
+  locationsHeading?: string;
+  locationsIntro?: string;
+  locationCards?: Array<{
+    image?: ServiceLocationCardImage;
+    name: string;
+    city?: string;
+    description?: string;
+    locationPageRef?: LocationPageReference;
+    _type: "serviceLocationCard";
+    _key: string;
+  }>;
+  processHeading?: string;
+  processSteps?: Array<{
+    step?: string;
+    title: string;
+    description: string;
+    _type: "processStep";
+    _key: string;
+  }>;
+  investmentHeading?: string;
+  investmentPackages?: Array<{
+    name?: string;
+    price?: string;
+    includes?: Array<string>;
+    _type: "package";
+    _key: string;
+  }>;
+  testimonials?: Array<
+    {
+      _key: string;
+    } & TestimonialReference
+  >;
+  faqs?: Array<{
+    question: string;
+    answer: string;
+    _type: "faqItem";
+    _key: string;
+  }>;
+  seoContent?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: "image";
+        _key: string;
+      }
+  >;
+  relatedJournalPosts?: Array<
+    {
+      _key: string;
+    } & JournalPostReference
+  >;
+  metaTitle?: string;
+  metaDescription?: string;
+  ogImage?: OgImage;
 };
 
 export type AdsProposalPage = {
@@ -1010,12 +1158,6 @@ export type LocationPage = {
   schemaGeoLng?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current: string;
-  source?: string;
-};
-
 export type Testimonial = {
   _id: string;
   _type: "testimonial";
@@ -1319,8 +1461,11 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | SiteSettings
   | SanityImageAssetReference
+  | HeroImage
+  | ServiceLocationCardImage
+  | OgImage
+  | SiteSettings
   | SanityFileAssetReference
   | GuideLandingPage
   | SanityImageCrop
@@ -1329,6 +1474,8 @@ export type AllSanitySchemaTypes =
   | JournalPostReference
   | GuidePage
   | TestimonialReference
+  | ProposalPlacePage
+  | Slug
   | ProposalPage
   | AdsProposalPage
   | AdsLuxuryPage
@@ -1336,7 +1483,6 @@ export type AllSanitySchemaTypes =
   | AboutPage
   | JournalPost
   | LocationPage
-  | Slug
   | Testimonial
   | PortfolioItem
   | HomePage
@@ -2128,7 +2274,7 @@ export type ProposalPageQueryResult = {
         lqip: string | null;
       } | null;
     } | null;
-    media?: unknown;
+    media?: unknown; // Unable to locate the referenced type "media" in schema
     hotspot?: SanityImageHotspot;
     crop?: SanityImageCrop;
     alt: string;
@@ -2191,7 +2337,7 @@ export type ProposalPageQueryResult = {
           lqip: string | null;
         } | null;
       } | null;
-      media?: unknown;
+      media?: unknown; // Unable to locate the referenced type "serviceLocationCard.image.media" in schema
       hotspot?: SanityImageHotspot;
       crop?: SanityImageCrop;
       alt: string;
@@ -2299,6 +2445,207 @@ export type ProposalPageQueryResult = {
     alt: string | null;
   } | null;
 } | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: proposalPlaceBySlugQuery
+// Query: *[_type == "proposalPlacePage" && slug.current == $slug][0] {  title,  heroImage {    ...,    alt,    asset-> { _id, url, metadata { dimensions, lqip } }  },  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,  introHeading, introBody,  galleryImages[] {    ...,    alt, caption,    asset-> { _id, url, metadata { dimensions, lqip } }  },  approachHeading,  approachPillars[] { title, description },  locationsHeading, locationsIntro,  locationCards[] {    image { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } },    name, city, description,    locationPageRef-> { "slug": slug.current, title, venueName }  },  processHeading,  processSteps[] { step, title, description },  investmentHeading,  investmentPackages[] { name, price, includes },  testimonials[]-> { coupleName, country, countryFlag, location, quote, rating },  faqs[] { question, answer },  seoContent[] {    ...,    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }  },  relatedJournalPosts[]-> {    title, "slug": slug.current, coupleName, location, category,    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }  },  metaTitle, metaDescription,  ogImage { asset-> { url }, alt },  placeName, galleryHeading, galleryNote, investmentNote,  relatedHeading, relatedIntro, closingHeading, closingBody}
+export type ProposalPlaceBySlugQueryResult = {
+  title: string;
+  heroImage: {
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        dimensions: SanityImageDimensions | null;
+        lqip: string | null;
+      } | null;
+    } | null;
+    media?: unknown; // Unable to locate the referenced type "media" in schema
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  } | null;
+  heroEyebrow: string | null;
+  heroHeading: string;
+  heroSubtitle: string | null;
+  heroTextDark: boolean | null;
+  introHeading: string | null;
+  introBody: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
+  galleryImages: Array<{
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        dimensions: SanityImageDimensions | null;
+        lqip: string | null;
+      } | null;
+    } | null;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption: string | null;
+    _type: "image";
+    _key: string;
+  }> | null;
+  approachHeading: string | null;
+  approachPillars: Array<{
+    title: string;
+    description: string;
+  }> | null;
+  locationsHeading: string | null;
+  locationsIntro: string | null;
+  locationCards: Array<{
+    image: {
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          dimensions: SanityImageDimensions | null;
+          lqip: string | null;
+        } | null;
+      } | null;
+      media?: unknown; // Unable to locate the referenced type "serviceLocationCard.image.media" in schema
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt: string;
+      _type: "image";
+    } | null;
+    name: string;
+    city: string | null;
+    description: string | null;
+    locationPageRef: {
+      slug: string;
+      title: string;
+      venueName: string;
+    } | null;
+  }> | null;
+  processHeading: string | null;
+  processSteps: Array<{
+    step: string | null;
+    title: string;
+    description: string;
+  }> | null;
+  investmentHeading: string | null;
+  investmentPackages: Array<{
+    name: string | null;
+    price: string | null;
+    includes: Array<string> | null;
+  }> | null;
+  testimonials: Array<{
+    coupleName: string;
+    country: string | null;
+    countryFlag: string | null;
+    location: string | null;
+    quote: string;
+    rating: number | null;
+  }> | null;
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }> | null;
+  seoContent: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?:
+          "blockquote" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href?: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            dimensions: SanityImageDimensions | null;
+            lqip: string | null;
+          } | null;
+        } | null;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt: string | null;
+        caption: string | null;
+        _type: "image";
+        _key: string;
+      }
+  > | null;
+  relatedJournalPosts: Array<{
+    title: string;
+    slug: string;
+    coupleName: string;
+    location: string;
+    category: "bts" | "editorial" | "engagement" | "travel" | "wedding";
+    heroImage: {
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          dimensions: SanityImageDimensions | null;
+          lqip: string | null;
+        } | null;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt: string | null;
+      _type: "image";
+    };
+  }> | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  ogImage: {
+    asset: {
+      url: string;
+    } | null;
+    alt: string | null;
+  } | null;
+  placeName: string;
+  galleryHeading: string | null;
+  galleryNote: string | null;
+  investmentNote: string | null;
+  relatedHeading: string | null;
+  relatedIntro: string | null;
+  closingHeading: string | null;
+  closingBody: string | null;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
+// Variable: proposalPlaceSlugsQuery
+// Query: *[_type == "proposalPlacePage" && defined(slug.current)] { "slug": slug.current }
+export type ProposalPlaceSlugsQueryResult = Array<{
+  slug: string;
+}>;
 
 // Source: src/lib/sanity/queries.ts
 // Variable: guidePageQuery
@@ -2647,8 +2994,16 @@ export type SitemapLocationsQueryResult = Array<{
 }>;
 
 // Source: src/lib/sanity/queries.ts
+// Variable: sitemapProposalPlacesQuery
+// Query: *[_type == "proposalPlacePage" && defined(slug.current)] | order(_createdAt asc) { "slug": slug.current, _updatedAt }
+export type SitemapProposalPlacesQueryResult = Array<{
+  slug: string;
+  _updatedAt: string;
+}>;
+
+// Source: src/lib/sanity/queries.ts
 // Variable: siteMapDocsQuery
-// Query: *[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)}
+// Query: *[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)}
 export type SiteMapDocsQueryResult = Array<
   | {
       _id: string;
@@ -2729,6 +3084,13 @@ export type SiteMapDocsQueryResult = Array<
     }
   | {
       _id: string;
+      _type: "proposalPlacePage";
+      _updatedAt: string;
+      slug: string;
+      name: string;
+    }
+  | {
+      _id: string;
       _type: "sanity.fileAsset";
       _updatedAt: string;
       slug: null;
@@ -2784,6 +3146,8 @@ declare global {
     '*[_type == "aboutPage"][0] {\n  heroFullImage {\n    ...,\n    "alt": alt\n  },\n  heroTextDark,\n  heroImage {\n    ...,\n    "alt": alt\n  },\n  philosophyImage {\n    ...,\n    "alt": alt\n  },\n  filmImage {\n    ...,\n    "alt": alt\n  },\n  sicilyImage {\n    ...,\n    "alt": alt\n  },\n  testimonials[] {\n    flag,\n    quote,\n    author,\n    location\n  },\n  faqItems[] {\n    question,\n    answer\n  },\n  metaTitle,\n  metaDescription\n}': AboutPageQueryResult;
     '*[_type == "contactPage"][0] {\n  heroImage { ..., "alt": alt },\n  heroTextDark,\n  title,\n  subtitle,\n  sidebarTestimonial {\n    quote,\n    author,\n    location,\n    country\n  },\n  sidebarImage {\n    ...,\n    "alt": alt\n  },\n  metaTitle,\n  metaDescription\n}': ContactPageQueryResult;
     '*[_type == "proposalPage"][0] {\n  title,\n  heroImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,\n  introHeading, introBody,\n  galleryImages[] {\n    ...,\n    alt, caption,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  approachHeading,\n  approachPillars[] { title, description },\n  locationsHeading, locationsIntro,\n  locationCards[] {\n    image { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } },\n    name, city, description,\n    locationPageRef-> { "slug": slug.current, title, venueName }\n  },\n  processHeading,\n  processSteps[] { step, title, description },\n  investmentHeading,\n  investmentPackages[] { name, price, includes },\n  testimonials[]-> { coupleName, country, countryFlag, location, quote, rating },\n  faqs[] { question, answer },\n  seoContent[] {\n    ...,\n    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  relatedJournalPosts[]-> {\n    title, "slug": slug.current, coupleName, location, category,\n    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  metaTitle, metaDescription,\n  ogImage { asset-> { url }, alt }\n}': ProposalPageQueryResult;
+    '*[_type == "proposalPlacePage" && slug.current == $slug][0] {\n  title,\n  heroImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,\n  introHeading, introBody,\n  galleryImages[] {\n    ...,\n    alt, caption,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  approachHeading,\n  approachPillars[] { title, description },\n  locationsHeading, locationsIntro,\n  locationCards[] {\n    image { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } },\n    name, city, description,\n    locationPageRef-> { "slug": slug.current, title, venueName }\n  },\n  processHeading,\n  processSteps[] { step, title, description },\n  investmentHeading,\n  investmentPackages[] { name, price, includes },\n  testimonials[]-> { coupleName, country, countryFlag, location, quote, rating },\n  faqs[] { question, answer },\n  seoContent[] {\n    ...,\n    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  relatedJournalPosts[]-> {\n    title, "slug": slug.current, coupleName, location, category,\n    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  metaTitle, metaDescription,\n  ogImage { asset-> { url }, alt },\n  placeName, galleryHeading, galleryNote, investmentNote,\n  relatedHeading, relatedIntro, closingHeading, closingBody\n}': ProposalPlaceBySlugQueryResult;
+    '*[_type == "proposalPlacePage" && defined(slug.current)] { "slug": slug.current }': ProposalPlaceSlugsQueryResult;
     '*[_type == "guidePage"][0] {\n  _updatedAt,\n  title,\n  heroImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,\n  lastReviewed, introBody,\n  decisionHeading, decisionIntro,\n  decisionPaths[] { label, title, description },\n  legalHeading,\n  legalRows[] { nationality, requirements },\n  legalDisclaimer,\n  lightEyebrow, lightHeading,\n  lightImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  lightBody, lightPullquote,\n  regionsHeading, regionsIntro,\n  regionCards[] {\n    name, description, airport,\n    locationPageRef-> { "slug": slug.current, title, venueName }\n  },\n  timelineHeading,\n  timelineSteps[] { when, what },\n  faqs[] { question, answer },\n  seoContent[] {\n    ...,\n    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  relatedJournalPosts[]-> {\n    title, "slug": slug.current, coupleName, location, category,\n    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  metaTitle, metaDescription,\n  ogImage { asset-> { url }, alt }\n}': GuidePageQueryResult;
     '*[_type == "guideLandingPage"][0] {\n  tyHeading, tyBody, tySoftCtaLabel,\n  tyVideo { asset-> { url } }\n}': GuideConfirmedQueryResult;
     '*[_type == "guideLandingPage"][0] {\n  heroImage { asset->, alt, hotspot, crop },\n  heroEyebrow, heroHeading, heroSubtitle, heroCtaLabel, heroCtaMicrocopy, heroTextDark,\n  pressLabel, pressOutlets,\n  insideEyebrow, insideHeading, insideBullets[] { label, text },\n  portfolioImages[] { asset-> { _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },\n  formSectionEyebrow, formSectionHeading, formSectionBody, formReassurance,\n  formHeading, formCtaLabel, formGdprMicrocopy,\n  aboutLabel, aboutBody,\n  aboutPortrait { asset-> { _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },\n  finalHeading, finalBody, finalCtaLabel, finalSecondaryLabel,\n  metaTitle, metaDescription,\n  ogImage { asset->, alt, hotspot, crop }\n}': GuideLandingPageQueryResult;
@@ -2791,7 +3155,8 @@ declare global {
     '{\n  "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,\n  "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,\n  "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,\n  "proposal": *[_type == "proposalPage"][0]._updatedAt,\n  "guide": *[_type == "guidePage"][0]._updatedAt,\n  "about": *[_type == "aboutPage"][0]._updatedAt,\n  "contact": *[_type == "contactPage"][0]._updatedAt\n}': SitemapDatesQueryResult;
     '*[_type == "journalPost" && defined(slug.current)] | order(date desc) { "slug": slug.current, _updatedAt }': SitemapStoriesQueryResult;
     '*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }': SitemapLocationsQueryResult;
-    '*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {\n  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)\n}': SiteMapDocsQueryResult;
+    '*[_type == "proposalPlacePage" && defined(slug.current)] | order(_createdAt asc) { "slug": slug.current, _updatedAt }': SitemapProposalPlacesQueryResult;
+    '*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {\n  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)\n}': SiteMapDocsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

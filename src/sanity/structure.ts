@@ -34,6 +34,7 @@ export const GROUPS: { title: string; id: string; types: [type: string, title: s
 
 export const COLLECTIONS: [type: string, title: string][] = [
     ['locationPage', 'Location'],
+    ['proposalPlacePage', 'Proposal, luogo per luogo'],
     ['journalPost', 'Journal'],
     ['portfolioItem', 'Portfolio'],
     ['testimonial', 'Recensioni'],

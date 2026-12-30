@@ -1,5 +1,6 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import twoFonts from '@/components/ui/twoFonts'
 import type { ProposalPageData } from '@/lib/sanity/queries'
 
 interface SvcApproachProps {
@@ -16,7 +17,7 @@ export default function SvcApproach({ eyebrow = 'How I Work', heading, pillars }
         <SectionHead
           as="h2"
           label={eyebrow}
-          title={heading || 'Three Things I Promise You'}
+          title={twoFonts(heading) || 'Three Things I Promise You'}
         />
         <RevealOnScroll className="svc-pillars">
           {pillars.map((p, i) => (

@@ -1,5 +1,6 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import twoFonts from '@/components/ui/twoFonts'
 import type { ProposalPageData } from '@/lib/sanity/queries'
 
 interface SvcProcessProps {
@@ -16,7 +17,7 @@ export default function SvcProcess({ eyebrow = 'How It Works', heading, steps }:
         <SectionHead
           as="h2"
           label={eyebrow}
-          title={heading || 'From First Message to Final Gallery'}
+          title={twoFonts(heading) || 'From First Message to Final Gallery'}
         />
         <RevealOnScroll className="svc-proc-grid">
           {steps.map((s, i) => (

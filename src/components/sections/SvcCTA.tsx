@@ -3,7 +3,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
 import type { ReactNode } from 'react'
 
-interface SvcCTAProps { eyebrow?: string; heading?: ReactNode; body?: string; ctaText?: string; ctaHref?: string }
+interface SvcCTAProps { eyebrow?: string; heading?: ReactNode; body?: string | null; ctaText?: string; ctaHref?: string }
 
 export default function SvcCTA({ eyebrow = 'Your Moment Awaits', heading, body, ctaText = 'Start the conversation', ctaHref = '/contact' }: SvcCTAProps) {
   return (

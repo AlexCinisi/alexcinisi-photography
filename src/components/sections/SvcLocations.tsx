@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
+import twoFonts from '@/components/ui/twoFonts'
 import type { ProposalPageData } from '@/lib/sanity/queries'
 
 interface SvcLocationsProps {
@@ -20,7 +21,7 @@ export default function SvcLocations({ eyebrow = 'Sicily Locations', heading, in
         <SectionHead
           as="h2"
           label={eyebrow}
-          title={heading || 'Where Will You Ask the Question?'}
+          title={twoFonts(heading) || 'Where Will You Ask the Question?'}
           center
         />
         {intro && (

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { client } from '@/lib/sanity/client'
-import { sitemapDatesQuery, sitemapLocationsQuery, sitemapStoriesQuery } from '@/lib/sanity/queries'
+import { sitemapDatesQuery, sitemapLocationsQuery, sitemapProposalPlacesQuery, sitemapStoriesQuery } from '@/lib/sanity/queries'
 
 export const revalidate = 3600 // rigenera ogni ora
 
@@ -8,10 +8,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://alexcinisiphotography.com'
 
   // Niente .catch qui: se Sanity non risponde, l'errore fa tenere online l'ultima sitemap buona.
-  const [dates, stories, locations] = await Promise.all([
+  const [dates, stories, locations, places] = await Promise.all([
     client.fetch(sitemapDatesQuery),
     client.fetch(sitemapStoriesQuery),
     client.fetch(sitemapLocationsQuery),
+    client.fetch(sitemapProposalPlacesQuery),
   ])
 
   const journalPages: MetadataRoute.Sitemap = stories.map((story) => ({
@@ -24,6 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const locationPages: MetadataRoute.Sitemap = locations.map((location) => ({
     url: `${baseUrl}/locations/${location.slug}`,
     lastModified: new Date(location._updatedAt),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }))
+
+  const proposalPlacePages: MetadataRoute.Sitemap = places.map((place) => ({
+    url: `${baseUrl}/proposal-photography-sicily/${place.slug}`,
+    lastModified: new Date(place._updatedAt),
     changeFrequency: 'monthly',
     priority: 0.9,
   }))
@@ -74,5 +82,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  return [...staticPages, ...journalPages, ...locationPages]
+  return [...staticPages, ...proposalPlacePages, ...journalPages, ...locationPages]
 }

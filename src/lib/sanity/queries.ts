@@ -408,8 +408,8 @@ export const adsProposalPageQuery = `*[_type == "adsProposalPage"][0] {
 // ============================
 // SERVICE PAGE — PROPOSAL
 // ============================
-export const proposalPageQuery = defineQuery(`*[_type == "proposalPage"][0] {
-  title,
+// I campi che la pagina Proposal e quelle dei luoghi hanno in comune
+const proposalFields = `  title,
   heroImage {
     ...,
     alt,
@@ -445,8 +445,19 @@ export const proposalPageQuery = defineQuery(`*[_type == "proposalPage"][0] {
     heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }
   },
   metaTitle, metaDescription,
-  ogImage { asset-> { url }, alt }
+  ogImage { asset-> { url }, alt }`
+
+export const proposalPageQuery = defineQuery(`*[_type == "proposalPage"][0] {
+${proposalFields}
 }`)
+
+export const proposalPlaceBySlugQuery = defineQuery(`*[_type == "proposalPlacePage" && slug.current == $slug][0] {
+${proposalFields},
+  placeName, galleryHeading, galleryNote, investmentNote,
+  relatedHeading, relatedIntro, closingHeading, closingBody
+}`)
+
+export const proposalPlaceSlugsQuery = defineQuery(`*[_type == "proposalPlacePage" && defined(slug.current)] { "slug": slug.current }`)
 
 export const guidePageQuery = defineQuery(`*[_type == "guidePage"][0] {
   _updatedAt,
@@ -541,11 +552,13 @@ export const sitemapStoriesQuery = defineQuery(`*[_type == "journalPost" && defi
 
 export const sitemapLocationsQuery = defineQuery(`*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }`)
 
+export const sitemapProposalPlacesQuery = defineQuery(`*[_type == "proposalPlacePage" && defined(slug.current)] | order(_createdAt asc) { "slug": slug.current, _updatedAt }`)
+
 // ============================
 // STUDIO
 // ============================
 
 // Per la voce «Mappa»: i documenti che hanno una pagina e tutte le bozze. Vuole `perspective: 'raw'`
 export const siteMapDocsQuery = defineQuery(`*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {
-  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, coupleName)
+  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)
 }`)

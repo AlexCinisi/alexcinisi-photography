@@ -15,6 +15,7 @@ export const PAGES: Record<string, string> = {
 /** Qui ogni documento ha la sua pagina, sotto questa cartella. */
 export const FOLDERS: Record<string, string> = {
     locationPage: '/locations',
+    proposalPlacePage: '/proposal-photography-sicily',
     journalPost: '/journal',
 }
 
