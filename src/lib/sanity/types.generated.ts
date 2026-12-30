@@ -1013,6 +1013,7 @@ export type LocationPage = {
   region?: string;
   priority?: number;
   showOnHomepage?: boolean;
+  hideFromOtherVenues?: boolean;
   homepageDescription?: string;
   heroEyebrow?: string;
   heroLine1?: string;
@@ -1961,7 +1962,7 @@ export type FeaturedJournalPostsQueryResult = Array<{
 
 // Source: src/lib/sanity/queries.ts
 // Variable: allLocationsQuery
-// Query: *[_type == "locationPage"] | order(priority asc) {  _id,  title,  slug,  venueName,  city,  region,  priority,  heroImage {    ...,    "alt": alt  }}
+// Query: *[_type == "locationPage"] | order(priority asc) {  _id,  title,  slug,  venueName,  city,  region,  priority,  hideFromOtherVenues,  heroImage {    ...,    "alt": alt  }}
 export type AllLocationsQueryResult = Array<{
   _id: string;
   title: string;
@@ -1970,6 +1971,7 @@ export type AllLocationsQueryResult = Array<{
   city: string;
   region: string | null;
   priority: number | null;
+  hideFromOtherVenues: boolean | null;
   heroImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -1996,6 +1998,7 @@ export type LocationPageBySlugQueryResult = {
   region?: string;
   priority?: number;
   showOnHomepage?: boolean;
+  hideFromOtherVenues?: boolean;
   homepageDescription?: string;
   heroEyebrow?: string;
   heroLine1?: string;
@@ -2821,6 +2824,20 @@ export type GuidePageQueryResult = {
 } | null;
 
 // Source: src/lib/sanity/queries.ts
+// Variable: guideImageQuery
+// Query: *[_type == "guidePage"][0] { heroImage { ..., "alt": alt } }
+export type GuideImageQueryResult = {
+  heroImage: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  } | null;
+} | null;
+
+// Source: src/lib/sanity/queries.ts
 // Variable: guideConfirmedQuery
 // Query: *[_type == "guideLandingPage"][0] {  tyHeading, tyBody, tySoftCtaLabel,  tyVideo { asset-> { url } }}
 export type GuideConfirmedQueryResult = {
@@ -3146,7 +3163,7 @@ declare global {
     '*[_type == "journalPost" && slug.current == $slug][0] {\n  ...,\n  heroTextDark,\n  pullQuote,\n  heroImage { ..., "alt": alt, asset-> { _id, url, metadata { dimensions { width, height, aspectRatio }, lqip } } },\n  portfolioImage { ..., "alt": alt },\n  gallery[] {\n    ...,\n    "alt": alt,\n    "caption": caption,\n    "fullWidth": fullWidth,\n    asset-> {\n      _id, url,\n      metadata {\n        dimensions { width, height, aspectRatio },\n        lqip\n      }\n    }\n  },\n  locationRef-> {\n    title,\n    slug,\n    venueName,\n    city\n  },\n  "allStories": *[_type == "journalPost" && defined(slug.current)] | order(date desc, _id asc) {\n    _id,\n    slug,\n    category,\n    coupleName,\n    location,\n    heroImage {\n      ...,\n      "alt": alt\n    }\n  }\n}': JournalPostBySlugQueryResult;
     '*[_type == "journalPost"] { "slug": slug.current }': AllJournalSlugsQueryResult;
     '*[_type == "journalPost" && featured == true] | order(order asc) [0...6] {\n  _id,\n  title,\n  slug,\n  coupleName,\n  location,\n  tags,\n  heroImage {\n    ...,\n    "alt": alt\n  },\n  portfolioImage {\n    ...,\n    "alt": alt\n  }\n}': FeaturedJournalPostsQueryResult;
-    '*[_type == "locationPage"] | order(priority asc) {\n  _id,\n  title,\n  slug,\n  venueName,\n  city,\n  region,\n  priority,\n  heroImage {\n    ...,\n    "alt": alt\n  }\n}': AllLocationsQueryResult;
+    '*[_type == "locationPage"] | order(priority asc) {\n  _id,\n  title,\n  slug,\n  venueName,\n  city,\n  region,\n  priority,\n  hideFromOtherVenues,\n  heroImage {\n    ...,\n    "alt": alt\n  }\n}': AllLocationsQueryResult;
     '*[_type == "locationPage" && slug.current == $slug][0] {\n  ...,\n  venueIntroImage {\n    ...,\n    "alt": alt\n  },\n  heroImage {\n    ...,\n    "alt": alt\n  },\n  calloutImage {\n    ...,\n    "alt": alt\n  },\n  galleryImages[] {\n    image {\n      ...,\n      "alt": alt\n    },\n    title,\n    subtitle,\n    badge\n  },\n  testimonials[]-> {\n    _id,\n    coupleName,\n    country,\n    countryFlag,\n    location,\n    quote,\n    rating,\n    source,\n    sourceUrl,\n    reviewDate\n  },\n  "relatedStories": *[_type == "journalPost" && locationRef._ref == ^._id] | order(date desc) [0...3] {\n    _id,\n    title,\n    slug,\n    coupleName,\n    location,\n    heroImage {\n      ...,\n      "alt": alt\n    }\n  }\n}': LocationPageBySlugQueryResult;
     '*[_type == "locationPage"] { "slug": slug.current }': AllLocationSlugsQueryResult;
     '*[_type == "aboutPage"][0] {\n  heroFullImage {\n    ...,\n    "alt": alt\n  },\n  heroTextDark,\n  heroImage {\n    ...,\n    "alt": alt\n  },\n  philosophyImage {\n    ...,\n    "alt": alt\n  },\n  filmImage {\n    ...,\n    "alt": alt\n  },\n  sicilyImage {\n    ...,\n    "alt": alt\n  },\n  testimonials[] {\n    flag,\n    quote,\n    author,\n    location\n  },\n  faqItems[] {\n    question,\n    answer\n  },\n  metaTitle,\n  metaDescription\n}': AboutPageQueryResult;
@@ -3155,6 +3172,7 @@ declare global {
     '*[_type == "proposalPlacePage" && slug.current == $slug][0] {\n  title,\n  heroImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,\n  introHeading, introBody,\n  galleryImages[] {\n    ...,\n    alt, caption,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  approachHeading,\n  approachPillars[] { title, description },\n  locationsHeading, locationsIntro,\n  locationCards[] {\n    image { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } },\n    name, city, description,\n    locationPageRef-> { _type, "slug": slug.current }\n  },\n  processHeading,\n  processSteps[] { step, title, description },\n  investmentHeading,\n  investmentPackages[] { name, price, includes },\n  testimonials[]-> { coupleName, country, countryFlag, location, quote, rating },\n  faqs[] { question, answer },\n  seoContent[] {\n    ...,\n    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  relatedJournalPosts[]-> {\n    title, "slug": slug.current, coupleName, location, category,\n    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  metaTitle, metaDescription,\n  ogImage { asset-> { url }, alt },\n  placeName, galleryHeading, galleryNote, investmentNote,\n  relatedHeading, relatedIntro, closingHeading, closingBody\n}': ProposalPlaceBySlugQueryResult;
     '*[_type == "proposalPlacePage" && defined(slug.current)] { "slug": slug.current }': ProposalPlaceSlugsQueryResult;
     '*[_type == "guidePage"][0] {\n  _updatedAt,\n  title,\n  heroImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  heroEyebrow, heroHeading, heroSubtitle, heroTextDark,\n  lastReviewed, introBody,\n  decisionHeading, decisionIntro,\n  decisionPaths[] { label, title, description },\n  legalHeading,\n  legalRows[] { nationality, requirements },\n  legalDisclaimer,\n  lightEyebrow, lightHeading,\n  lightImage {\n    ...,\n    alt,\n    asset-> { _id, url, metadata { dimensions, lqip } }\n  },\n  lightBody, lightPullquote,\n  regionsHeading, regionsIntro,\n  regionCards[] {\n    name, description, airport,\n    locationPageRef-> { "slug": slug.current, title, venueName }\n  },\n  timelineHeading,\n  timelineSteps[] { when, what },\n  faqs[] { question, answer },\n  seoContent[] {\n    ...,\n    _type == "image" => { ..., alt, caption, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  relatedJournalPosts[]-> {\n    title, "slug": slug.current, coupleName, location, category,\n    heroImage { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } }\n  },\n  metaTitle, metaDescription,\n  ogImage { asset-> { url }, alt }\n}': GuidePageQueryResult;
+    '*[_type == "guidePage"][0] { heroImage { ..., "alt": alt } }': GuideImageQueryResult;
     '*[_type == "guideLandingPage"][0] {\n  tyHeading, tyBody, tySoftCtaLabel,\n  tyVideo { asset-> { url } }\n}': GuideConfirmedQueryResult;
     '*[_type == "guideLandingPage"][0] {\n  heroImage { asset->, alt, hotspot, crop },\n  heroEyebrow, heroHeading, heroSubtitle, heroCtaLabel, heroCtaMicrocopy, heroTextDark,\n  pressLabel, pressOutlets,\n  insideEyebrow, insideHeading, insideBullets[] { label, text },\n  portfolioImages[] { asset-> { _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },\n  formSectionEyebrow, formSectionHeading, formSectionBody, formReassurance,\n  formHeading, formCtaLabel, formGdprMicrocopy,\n  aboutLabel, aboutBody,\n  aboutPortrait { asset-> { _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },\n  finalHeading, finalBody, finalCtaLabel, finalSecondaryLabel,\n  metaTitle, metaDescription,\n  ogImage { asset->, alt, hotspot, crop }\n}': GuideLandingPageQueryResult;
     '*[_type == "siteSettings"][0] {\n  availabilityAutoYear,\n  availabilityRolloverMonth,\n  availabilityItems[] { year, status, substatus, dotClass },\n  availabilityText,\n  collectionPrice,\n  collectionPriceRange,\n  collectionIncludes,\n  collectionEnhancements,\n  adsFormUrgency\n}': SiteSettingsQueryResult;

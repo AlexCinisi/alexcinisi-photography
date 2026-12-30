@@ -76,6 +76,14 @@ export default defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'hideFromOtherVenues',
+      title: 'Non proporre nelle altre pagine',
+      type: 'boolean',
+      fieldset: 'info',
+      description: 'Attiva se la venue è chiusa ai matrimoni: sparisce da "Still Choosing Your Venue?" in fondo alle altre location. La sua pagina resta online.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'homepageDescription',
       title: 'Homepage Card Description',
       type: 'text',

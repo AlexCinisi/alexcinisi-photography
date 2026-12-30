@@ -4,13 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
-import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, homePageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
+import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, guideImageQuery, homePageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
+import { otherVenues } from '@/lib/other-venues';
 import { resolveCollection, priceDigits } from '@/lib/collection';
 import { breadcrumbList, faqPage } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
 import JsonLd from '@/components/ui/JsonLd';
-import Button from '@/components/ui/Button';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import HeroLocation from '@/components/sections/HeroLocation';
 import TrustBar from '@/components/sections/TrustBar';
@@ -24,6 +24,7 @@ import ProcessSteps from '@/components/sections/ProcessSteps';
 import AboutSection from '@/components/sections/AboutSection';
 import Testimonials from '@/components/sections/Testimonials';
 import FAQ from '@/components/sections/FAQ';
+import BeforeYouDecide from '@/components/sections/BeforeYouDecide';
 import Availability from '@/components/sections/Availability';
 import ContactForm from '@/components/sections/ContactForm';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -63,21 +64,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function LocationPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  // homeData serve ai componenti condivisi (foto di About), allLocations a "Plan the rest"
-  const [data, homeData, settings, allLocations] = await Promise.all([
+  // homeData serve ai componenti condivisi (foto di About), allLocations e guide a "Before You Decide"
+  const [data, homeData, settings, allLocations, guide] = await Promise.all([
     client.fetch(locationPageBySlugQuery, { slug }),
     client.fetch(homePageQuery),
     client.fetch(siteSettingsQuery).catch(() => null),
     client.fetch(allLocationsQuery),
+    client.fetch(guideImageQuery),
   ]);
 
   if (!data) notFound();
 
   // Prezzo, inclusioni ed extra: uguali per tutte le location, da Impostazioni sito
   const collection = resolveCollection(settings);
-
-  // Le prime due altre venue, già in ordine di `priority`
-  const otherVenues = allLocations.filter((v) => v.slug.current !== slug).slice(0, 2);
 
   // Disponibilità: la venue vince se ha righe proprie, altrimenti eredita
   // quelle del sito. Un array vuoto in Studio significa «usa quelle del sito»,
@@ -259,26 +258,12 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         />
       )}
 
-      {/* Plan the rest — guida e altre venue */}
-      <section className="s-white pad">
-        <div className="max">
-          <RevealOnScroll className="sec-head" style={{ marginBottom: 32 }}>
-            <div className="f-label">Plan the Rest</div>
-            <h2 className="h2">Before You<br /><em>Decide</em></h2>
-          </RevealOnScroll>
-          <RevealOnScroll>
-            {[
-              ['/getting-married-in-sicily', 'Getting married in Sicily — the practical guide'],
-              ['/', "Wedding photography in Sicily and Puglia — how I work and what's\u00a0included"],
-              ...otherVenues.map((v) => [`/locations/${v.slug.current}`, `${v.venueName} — ${v.city}`]),
-            ].map(([href, label]) => (
-              <p key={href} style={{ marginBottom: 14 }}>
-                <Button kind="text" href={href}>{label}</Button>
-              </p>
-            ))}
-          </RevealOnScroll>
-        </div>
-      </section>
+      {/* Before You Decide — guida, altre venue e home */}
+      <BeforeYouDecide
+        guideImage={guide?.heroImage}
+        homeImage={homeData?.filmSectionImage}
+        venues={otherVenues(allLocations, slug)}
+      />
 
       {/* Availability */}
       <Availability items={availabilityItems} text={availabilityText} />

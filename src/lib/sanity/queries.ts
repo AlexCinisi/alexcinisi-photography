@@ -227,6 +227,7 @@ export const allLocationsQuery = defineQuery(`*[_type == "locationPage"] | order
   city,
   region,
   priority,
+  hideFromOtherVenues,
   heroImage {
     ...,
     "alt": alt
@@ -500,6 +501,9 @@ export const guidePageQuery = defineQuery(`*[_type == "guidePage"][0] {
   metaTitle, metaDescription,
   ogImage { asset-> { url }, alt }
 }`)
+
+// La foto della guida, per "Before You Decide" in fondo alle location
+export const guideImageQuery = defineQuery(`*[_type == "guidePage"][0] { heroImage { ..., "alt": alt } }`)
 
 export const guideConfirmedQuery = defineQuery(`*[_type == "guideLandingPage"][0] {
   tyHeading, tyBody, tySoftCtaLabel,
