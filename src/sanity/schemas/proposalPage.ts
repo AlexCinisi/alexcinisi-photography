@@ -138,7 +138,7 @@ export default defineType({
           defineField({ name: 'name', title: 'Nome location', type: 'string', validation: (Rule) => Rule.required() }),
           defineField({ name: 'city', title: 'Città', type: 'string' }),
           defineField({ name: 'description', title: 'Descrizione (2 righe)', type: 'text', rows: 2 }),
-          defineField({ name: 'locationPageRef', title: 'Link a location page (se esiste)', type: 'reference', to: [{ type: 'locationPage' }] }),
+          defineField({ name: 'locationPageRef', title: 'Pagina del luogo (se esiste)', type: 'reference', to: [{ type: 'locationPage' }, { type: 'proposalPlacePage' }] }),
         ],
         preview: { select: { title: 'name', subtitle: 'city', media: 'image' } },
       }],

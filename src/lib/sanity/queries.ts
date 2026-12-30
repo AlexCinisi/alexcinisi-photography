@@ -428,7 +428,7 @@ const proposalFields = `  title,
   locationCards[] {
     image { ..., alt, asset-> { _id, url, metadata { dimensions, lqip } } },
     name, city, description,
-    locationPageRef-> { "slug": slug.current, title, venueName }
+    locationPageRef-> { _type, "slug": slug.current }
   },
   processHeading,
   processSteps[] { step, title, description },

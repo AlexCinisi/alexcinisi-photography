@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import { pagePath } from '@/sanity/page-paths'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
 import twoFonts from '@/components/ui/twoFonts'
@@ -50,8 +51,9 @@ export default function SvcLocations({ eyebrow = 'Sicily Locations', heading, in
                 </div>
               </>
             )
-            return loc.locationPageRef?.slug ? (
-              <Link key={i} href={`/locations/${loc.locationPageRef.slug}`} className="svc-loc-card">{inner}</Link>
+            const page = loc.locationPageRef && pagePath(loc.locationPageRef._type, loc.locationPageRef.slug)
+            return page ? (
+              <Link key={i} href={page} className="svc-loc-card">{inner}</Link>
             ) : (
               <div key={i} className="svc-loc-card">{inner}</div>
             )
