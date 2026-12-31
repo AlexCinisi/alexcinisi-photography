@@ -1,6 +1,6 @@
 import Button from '@/components/ui/Button'
 import HeroImage, { PHONE_FULL } from '@/components/ui/HeroImage'
-import type { SanityPhoto } from '@/lib/sanity/image'
+import { hasPhoto, type SanityPhoto } from '@/lib/sanity/image'
 
 interface SvcHeroProps {
   image: SanityPhoto | null
@@ -23,7 +23,7 @@ export default function SvcHero({
   return (
     <section className="svc-hero">
       <div className="svc-hero-bg">
-        {image?.asset && (
+        {hasPhoto(image) && (
           <HeroImage image={image} alt={image.alt || lines.join(' ') || ''} width={2400} quality={80} phone={PHONE_FULL} />
         )}
       </div>

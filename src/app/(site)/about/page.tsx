@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { client as sanityClient } from '@/lib/sanity/client';
 import { aboutPageQuery, aboutTestimonialsQuery } from '@/lib/sanity/queries';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { breadcrumbList, faqPage } from '@/lib/schema';
 import JsonLd from '@/components/ui/JsonLd';
 import Button from '@/components/ui/Button';
@@ -147,7 +147,7 @@ export default async function AboutPage() {
           <RevealOnScroll>
             <div className="floating-frame-container --light">
               <div className="floating-frame">
-                {data?.heroImage ? (
+                {hasPhoto(data?.heroImage) ? (
                   <Image
                     src={urlFor(data.heroImage)
                       .fit('crop')
@@ -257,7 +257,7 @@ export default async function AboutPage() {
           <RevealOnScroll>
             <div className="floating-frame-container --light">
               <div className="floating-frame">
-                {data?.philosophyImage ? (
+                {hasPhoto(data?.philosophyImage) ? (
                   <Image
                     src={urlFor(data.philosophyImage)
                       .fit('crop')
@@ -336,7 +336,7 @@ export default async function AboutPage() {
           <RevealOnScroll>
             <div className="floating-frame-container --dark">
               <div className="floating-frame">
-                {data?.filmImage ? (
+                {hasPhoto(data?.filmImage) ? (
                   <Image
                     src={urlFor(data.filmImage)
                       .fit('crop')
@@ -439,7 +439,7 @@ export default async function AboutPage() {
           <RevealOnScroll>
             <div className="floating-frame-container --light">
               <div className="floating-frame">
-                {data?.sicilyImage ? (
+                {hasPhoto(data?.sicilyImage) ? (
                   <Image
                     src={urlFor(data.sicilyImage)
                       .fit('crop')

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { locationPageBySlugQuery, allLocationSlugsQuery, allLocationsQuery, guideImageQuery, homePageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { otherVenues } from '@/lib/other-venues';
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: `/locations/${slug}`,
       type: 'website',
-      ...(data.heroImage && {
+      ...(hasPhoto(data.heroImage) && {
         images: [{ url: urlFor(data.heroImage).width(1200).height(630).url() }],
       }),
     },
@@ -281,7 +281,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
                 <RevealOnScroll key={story._id}>
                   <Link href={`/journal/${story.slug.current}`} className="journal-related-card">
                     <div className="journal-related-img">
-                      {story.heroImage ? (
+                      {hasPhoto(story.heroImage) ? (
                         <Image
                           src={urlFor(story.heroImage).width(900).height(600).url()}
                           alt={story.heroImage?.alt || `${story.coupleName} wedding`}

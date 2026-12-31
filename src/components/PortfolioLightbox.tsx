@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import type { PortfolioItem } from '@/components/sections/PortfolioGrid';
 
 export interface PortfolioLightboxProps {
@@ -106,7 +106,7 @@ export default function PortfolioLightbox({ items, startIndex, onClose }: Portfo
         </button>
         
         <div className="lb-image" style={{ aspectRatio: items[currentIndex].ratio || '3/4' }}>
-          {items[currentIndex].image?.asset ? (
+          {hasPhoto(items[currentIndex].image) ? (
             <Image
               src={urlFor(items[currentIndex].image)
                 .width(1600)
@@ -142,7 +142,7 @@ export default function PortfolioLightbox({ items, startIndex, onClose }: Portfo
             onClick={() => setCurrentIndex(i)}
             style={{ position: 'relative', overflow: 'hidden' }}
           >
-            {item.image?.asset ? (
+            {hasPhoto(item.image) ? (
               <Image
                 src={urlFor(item.image).width(120).height(160).quality(75).auto('format').fit('crop').crop('focalpoint').url()}
                 alt=""

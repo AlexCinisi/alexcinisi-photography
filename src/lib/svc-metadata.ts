@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { hasPhoto } from '@/lib/sanity/image'
 import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 
 /** Titolo, descrizione e anteprima social di Getting Married e Proposal, dal documento di Sanity. */
@@ -8,8 +9,9 @@ export function svcMetadata(data: GuidePageData | ProposalPageData | null, url: 
 
   const title = data.metaTitle || data.title
   const description = data.metaDescription ?? undefined
-  const image = data.ogImage?.asset?.url || data.heroImage?.asset?.url
-  const alt = data.ogImage?.alt || data.heroImage?.alt || data.heroHeading || data.title
+  const photo = hasPhoto(data.ogImage) ? data.ogImage : data.heroImage
+  const image = photo?.asset?.url
+  const alt = photo?.alt || data.heroImage?.alt || data.heroHeading || data.title
 
   return {
     title,

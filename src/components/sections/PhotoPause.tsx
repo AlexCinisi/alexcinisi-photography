@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image'
+import { hasPhoto, urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image'
 
 interface PhotoPauseProps {
     image?: SanityPhoto | null
@@ -14,7 +14,7 @@ export default function PhotoPause({
 }: PhotoPauseProps) {
     return (
         <section className="photo-pause">
-            {image ? (
+            {hasPhoto(image) ? (
                 <Image
                     src={urlFor(image).fit('crop').crop('focalpoint').width(2400).quality(85).auto('format').url()}
                     alt={alt}

@@ -1,7 +1,7 @@
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface FilmSectionProps {
     image?: SanityPhoto | null;
@@ -13,7 +13,7 @@ export default function FilmSection({ image, alt }: FilmSectionProps) {
         <div className="film-wrap s-warm">
             <div className="film-media">
                 <div className="film-single-img">
-                    {image ? (
+                    {hasPhoto(image) ? (
                         <Image
                             src={urlFor(image).width(800).quality(85).auto('format').url()}
                             alt={alt || 'Film photography by Alex Cinisi'}

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { featuredJournalPostsQuery } from '@/lib/sanity/queries';
 import Button from '@/components/ui/Button';
 import SectionHead from '@/components/ui/SectionHead';
@@ -12,8 +12,8 @@ export default async function PageNotFound() {
   // Questa pagina resta ferma fino al deploy successivo: deve reggere anche senza storie.
   const featured = await client.fetch(featuredJournalPostsQuery).catch(() => null);
   const stories = (featured || [])
-    .map((story) => ({ ...story, image: story.portfolioImage?.asset ? story.portfolioImage : story.heroImage }))
-    .filter((story) => story.image?.asset && story.slug?.current)
+    .map((story) => ({ ...story, image: hasPhoto(story.portfolioImage) ? story.portfolioImage : story.heroImage }))
+    .filter((story) => hasPhoto(story.image) && story.slug?.current)
     .slice(0, 3);
 
   return (

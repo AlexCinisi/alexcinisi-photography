@@ -1,5 +1,5 @@
 import { getImageProps } from 'next/image';
-import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
 import sanityImageLoader from '@/lib/sanity/image-loader';
 
 interface PhoneCrop {
@@ -44,7 +44,7 @@ export default function HeroImage({
     position = getHotspotPosition(image),
 }: HeroImageProps) {
     // Togliendo la foto in Studio resta il suo testo: senza il file si vede il fondo caldo
-    if (!image.asset) return null;
+    if (!hasPhoto(image)) return null;
 
     const { props } = getImageProps({
         src: urlFor(image).fit('crop').crop('focalpoint').width(width).auto('format').quality(quality).url(),

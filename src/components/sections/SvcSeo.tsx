@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
-import { urlFor } from '@/lib/sanity/image'
+import { hasPhoto, urlFor } from '@/lib/sanity/image'
 import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 
 const components: PortableTextComponents = {
   types: {
-    image: ({ value }) => value?.asset ? (
+    image: ({ value }) => hasPhoto(value) ? (
       <figure className="svc-seo-figure">
         <Image
           src={urlFor(value).width(1600).auto('format').quality(85).url()}

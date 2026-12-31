@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { client } from '@/lib/sanity/client';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { homeSeoQuery, homePageQuery, featuredPortfolioQuery, featuredTestimonialsQuery, featuredJournalPostsQuery, homepageLocationsQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { resolveCollection } from '@/lib/collection';
@@ -43,11 +43,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const title = data?.metaTitle || DEFAULT_TITLE;
   const description = data?.metaDescription || DEFAULT_DESCRIPTION;
-  const ogImageUrl = data?.ogImage
-    ? urlFor(data.ogImage).width(1200).height(630).quality(90).auto('format').url()
+  const ogImage = hasPhoto(data?.ogImage) ? data.ogImage : null;
+  const ogImageUrl = ogImage
+    ? urlFor(ogImage).width(1200).height(630).quality(90).auto('format').url()
     : DEFAULT_OG_IMAGE;
   const ogAlt =
-    data?.ogImage?.alt ||
+    ogImage?.alt ||
     'Alex Cinisi Photography — Luxury Wedding Photographer in Sicily';
 
   return {

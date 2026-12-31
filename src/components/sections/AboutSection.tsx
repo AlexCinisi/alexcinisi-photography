@@ -1,6 +1,6 @@
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface AboutSectionProps {
     image?: SanityPhoto | null;
@@ -11,7 +11,7 @@ export default function AboutSection({ image, alt }: AboutSectionProps) {
     return (
         <div className="about-grid s-warm" id="about">
             <div className="about-img">
-                {image?.asset ? (
+                {hasPhoto(image) ? (
                     <Image
                         src={urlFor(image)
                             .width(1200)

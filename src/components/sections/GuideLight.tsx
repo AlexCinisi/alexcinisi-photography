@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import { hasPhoto, urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
 import type { GuidePageData } from '@/lib/sanity/queries'
@@ -22,7 +22,7 @@ export default function GuideLight({ eyebrow, heading, image, body, pullquote }:
         {eyebrow && <div className="svc-eyebrow">{eyebrow}</div>}
         <SectionHead as="h2" title={heading} />
         <div className="light-split">
-          {image?.asset && (
+          {hasPhoto(image) && (
             <RevealOnScroll className="light-img">
               <Image
                 src={urlFor(image).width(1400).auto('format').quality(85).url()}

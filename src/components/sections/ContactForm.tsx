@@ -7,7 +7,7 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import useFormErrors from '@/components/ui/useFormErrors';
 
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { isProposalPath } from '@/lib/enquiry-form';
 import { STUDIO_EMAIL } from '@/lib/studio';
 import type { ContactPageData } from '@/lib/sanity/queries';
@@ -512,7 +512,7 @@ export default function ContactForm({
                         </div>
 
                         {/* Immagine sidebar — opzionale, da prop */}
-                        {sidebarImage && (
+                        {hasPhoto(sidebarImage) && (
                             <div style={{ marginTop: '32px' }}>
                                 <Image
                                     src={urlFor(sidebarImage).fit('crop').crop('focalpoint').width(800).quality(85).auto('format').url()}

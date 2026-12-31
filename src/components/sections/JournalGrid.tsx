@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import type { AllJournalPostsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
@@ -54,7 +54,7 @@ export default function JournalGrid({ posts }: { posts: AllJournalPostsQueryResu
             <RevealOnScroll key={post._id} className={i % 3 === 1 ? 'd1' : i % 3 === 2 ? 'd2' : ''}>
               <Link href={`/journal/${post.slug.current}`} className="journal-card">
                 <div className="journal-card-img">
-                  {post.heroImage ? (
+                  {hasPhoto(post.heroImage) ? (
                     <Image
                       src={urlFor(post.heroImage).width(600).height(800).url()}
                       alt={post.heroImage?.alt || `${post.coupleName} wedding`}

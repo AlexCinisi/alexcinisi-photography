@@ -4,7 +4,7 @@ import { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { chase } from '@/lib/color-shift';
 import { followScroll } from '@/lib/follow-scroll';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import type { FeaturedJournalPostsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
 import ColorShift from '@/components/ui/ColorShift';
@@ -168,12 +168,12 @@ export default function FeaturedStories({ stories }: FeaturedStoriesProps) {
                         style={{ width: `${stories.length * 100}vw` }}
                     >
                         {stories.map((story, i) => {
-                            const image = story.portfolioImage || story.heroImage;
+                            const image = hasPhoto(story.portfolioImage) ? story.portfolioImage : story.heroImage;
                             const slug = story.slug?.current || '';
                             return (
                                 <div key={story._id || i} className="story-card-h">
                                     <div className="story-card-h-img">
-                                        {image ? (
+                                        {hasPhoto(image) ? (
                                             <Image
                                                 src={urlFor(image).width(1200).quality(90).auto('format').url()}
                                                 alt={image.alt || `${story.coupleName} wedding`}

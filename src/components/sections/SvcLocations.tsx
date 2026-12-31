@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import { hasPhoto, urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import { pagePath } from '@/sanity/page-paths'
 import RevealOnScroll from '@/components/ui/RevealOnScroll'
 import SectionHead from '@/components/ui/SectionHead'
@@ -34,7 +34,7 @@ export default function SvcLocations({ eyebrow = 'Sicily Locations', heading, in
           {cards.map((loc, i) => {
             const inner = (
               <>
-                {loc.image?.asset && (
+                {hasPhoto(loc.image) && (
                   <div className="svc-loc-img">
                     <Image
                       src={urlFor(loc.image).width(1000).auto('format').quality(85).url()}

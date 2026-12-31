@@ -1,7 +1,7 @@
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface ManifestoProps {
     image?: SanityPhoto | null;
@@ -13,7 +13,7 @@ export default function Manifesto({ image, alt }: ManifestoProps) {
         <div className="manifesto-grid">
             <div className="manifesto-media">
                 <div className="manifesto-single-img">
-                    {image ? (
+                    {hasPhoto(image) ? (
                         <Image
                             src={urlFor(image).width(800).quality(85).auto('format').url()}
                             alt={alt || 'Wedding photography by Alex Cinisi'}

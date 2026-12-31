@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import {
   journalPostBySlugQuery,
   allJournalSlugsQuery,
@@ -55,7 +55,7 @@ export async function generateMetadata({
       description,
       url: `/journal/${slug}`,
       type: 'article',
-      ...(post.heroImage && {
+      ...(hasPhoto(post.heroImage) && {
         images: [
           {
             url: urlFor(post.heroImage)
@@ -206,7 +206,8 @@ export default async function JournalPostPage({
 
   const relatedStories = nextStories(post.allStories, slug);
 
-  const gallery = post.gallery || [];
+  // Una voce senza file si salta qui, così righe, coppie e dati per Google contano le stesse foto
+  const gallery = (post.gallery || []).filter((img) => hasPhoto(img));
   const rows = buildGalleryRows(gallery);
 
   // Split rows for pull-quote insertion at ~40%
@@ -223,7 +224,7 @@ export default async function JournalPostPage({
     description:
       post.metaDescription ||
       `${post.coupleName}'s wedding at ${post.location}`,
-    image: post.heroImage
+    image: hasPhoto(post.heroImage)
       ? urlFor(post.heroImage)
           .width(1200)
           .quality(90)
@@ -596,7 +597,7 @@ export default async function JournalPostPage({
                       className="journal-related-card"
                     >
                       <div className="journal-related-img">
-                        {related.heroImage ? (
+                        {hasPhoto(related.heroImage) ? (
                           <Image
                             src={urlFor(related.heroImage)
                               .width(900)

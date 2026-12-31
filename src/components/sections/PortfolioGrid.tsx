@@ -4,7 +4,7 @@ import { ReactNode, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_HOME } from '@/lib/constants';
 import PortfolioLightbox from '@/components/PortfolioLightbox';
 import Image from 'next/image';
-import { urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, getHotspotPosition, type SanityPhoto } from '@/lib/sanity/image';
 
 export interface PortfolioItem {
   coupleName: string
@@ -69,7 +69,7 @@ function PortfolioCard({ item, index, onOpenLightbox }: { item: PortfolioItem, i
             onClick={onOpenLightbox}
         >
             <div className="port-bg">
-                {item.image?.asset ? (
+                {hasPhoto(item.image) ? (
                     <Image
                         src={urlFor(item.image)
                             .width(800)

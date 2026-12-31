@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { client } from '@/lib/sanity/client';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import { allLocationsQuery } from '@/lib/sanity/queries';
 import { breadcrumbList } from '@/lib/schema';
 import JsonLd from '@/components/ui/JsonLd';
@@ -63,7 +63,7 @@ export default async function LocationsHubPage() {
                 <RevealOnScroll key={loc._id} className={i % 2 === 1 ? 'd1' : ''}>
                   <Link href={`/locations/${loc.slug.current}`} className="location-hub-card">
                     <div className="location-hub-img">
-                      {loc.heroImage ? (
+                      {hasPhoto(loc.heroImage) ? (
                         <Image
                           src={urlFor(loc.heroImage).width(800).height(1000).url()}
                           alt={loc.heroImage?.alt || `${loc.venueName} wedding venue`}

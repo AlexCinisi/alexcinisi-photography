@@ -1,6 +1,6 @@
 import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 import sanityImageLoader from '@/lib/sanity/image-loader';
 import type { AllLocationsQueryResult } from '@/lib/sanity/types.generated';
 import Button from '@/components/ui/Button';
@@ -40,9 +40,9 @@ export default function BeforeYouDecide({ guideImage, homeImage, venues }: Befor
     return (
         <section className="s-white pad">
             <div className="max">
-                <div className={guideImage?.asset ? 'decide-guide' : undefined}>
+                <div className={hasPhoto(guideImage) ? 'decide-guide' : undefined}>
                     <SectionHead label="Plan the Rest" title={<>Before You <em>Decide</em></>} />
-                    {guideImage?.asset && (
+                    {hasPhoto(guideImage) && (
                         <RevealOnScroll className="decide-guide-photo">
                             {/* Stesso indirizzo del pulsante: da tastiera e da lettore di schermo basta quello */}
                             <Link href={GUIDE} tabIndex={-1} aria-hidden="true" className="decide-img">
@@ -69,7 +69,7 @@ export default function BeforeYouDecide({ guideImage, homeImage, venues }: Befor
                             {venues.map((venue) => (
                                 <Link key={venue._id} href={`/locations/${venue.slug.current}`} className="decide-venue">
                                     <div className="decide-img">
-                                        {venue.heroImage?.asset && (
+                                        {hasPhoto(venue.heroImage) && (
                                             <Image
                                                 src={urlFor(venue.heroImage).width(800).height(1000).url()}
                                                 alt={venue.heroImage.alt || `${venue.venueName} wedding venue`}
@@ -89,7 +89,7 @@ export default function BeforeYouDecide({ guideImage, homeImage, venues }: Befor
 
                 <RevealOnScroll>
                     <Link href="/" className="decide-home">
-                        {homeImage?.asset && (
+                        {hasPhoto(homeImage) && (
                             <div className="decide-img">
                                 <Image
                                     // Dal centro, non dal punto focale: in cima alla scansione c'è il filo nero del negativo

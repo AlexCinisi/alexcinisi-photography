@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import type { HomePageQueryResult } from '@/lib/sanity/types.generated';
 
 interface PressBarProps {
@@ -14,11 +14,12 @@ const FALLBACK_NAMES = [
 ];
 
 export default function PressBar({ logos }: PressBarProps) {
+  const shown = logos?.filter((item) => hasPhoto(item.logo));
   return (
     <section className="press-bar">
-      {logos && logos.length > 0 ? (
+      {shown && shown.length > 0 ? (
         <div className="press-bar-inner">
-          {logos.map((item, i) => {
+          {shown.map((item, i) => {
             const imgEl = (
               <Image
                 key={i}

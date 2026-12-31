@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { urlFor } from '@/lib/sanity/image';
+import { hasPhoto, urlFor } from '@/lib/sanity/image';
 import type { HomepageLocationsQueryResult } from '@/lib/sanity/types.generated';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
@@ -32,7 +32,7 @@ export default function LocationsGrid({ locations }: LocationsGridProps) {
             className="loc-card"
           >
             {/* Immagine di sfondo se presente */}
-            {loc.heroImage && (
+            {hasPhoto(loc.heroImage) && (
               <div className="loc-card-bg">
                 <Image
                   src={urlFor(loc.heroImage)

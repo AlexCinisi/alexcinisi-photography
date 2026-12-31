@@ -25,8 +25,16 @@ export interface SanityPhoto {
   crop?: { top: number; bottom: number; left: number; right: number } | null
 }
 
+/**
+ * La foto c'è davvero? Togliendola in Studio resta l'oggetto con il suo testo alternativo, senza
+ * il file: il campo da solo non basta, e `urlFor` darebbe un indirizzo che non esiste.
+ */
+export function hasPhoto<T extends SanityPhoto>(photo: T | null | undefined): photo is T & { asset: NonNullable<T['asset']> } {
+  return Boolean(photo?.asset)
+}
+
 export function urlFor(source: SanityPhoto | null | undefined) {
-  if (!source?.asset) {
+  if (!hasPhoto(source)) {
     // Return a dummy image if asset is missing to prevent crashes
     return builder.image('image-0000000000000000000000000000000000000000-200x200-png');
   }

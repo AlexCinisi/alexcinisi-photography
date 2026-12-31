@@ -1,7 +1,7 @@
 import PhotoIcon from '@/components/ui/PhotoIcon';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface VenueCalloutProps {
     label?: string;
@@ -20,7 +20,7 @@ export default function VenueCallout({ label, title, content, imageAlt = "Venue 
                 {content}
             </RevealOnScroll>
       <div className="vc-media floating-frame-container --dark">
-        {image ? (
+        {hasPhoto(image) ? (
           <div className="floating-frame">
             <Image
               src={urlFor(image).width(1200).height(1600).quality(85).auto('format').url()}

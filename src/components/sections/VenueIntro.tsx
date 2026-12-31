@@ -2,7 +2,7 @@ import PhotoIcon from '@/components/ui/PhotoIcon';
 import Button from '@/components/ui/Button';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import Image from 'next/image';
-import { urlFor, type SanityPhoto } from '@/lib/sanity/image';
+import { hasPhoto, urlFor, type SanityPhoto } from '@/lib/sanity/image';
 
 interface VenueIntroProps {
   label: string;
@@ -25,7 +25,7 @@ export default function VenueIntro({ label, title, description, galleryLinkText 
       </RevealOnScroll>
 
       <RevealOnScroll className="venue-media floating-frame-container --light d2">
-        {image ? (
+        {hasPhoto(image) ? (
           <div className="floating-frame">
             <Image
               src={urlFor(image).width(1200).height(1600).quality(85).auto('format').fit('crop').crop('focalpoint').url()}

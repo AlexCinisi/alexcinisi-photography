@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { urlFor, getHotspotPosition } from '@/lib/sanity/image'
+import { hasPhoto, urlFor, getHotspotPosition } from '@/lib/sanity/image'
 import SectionHead from '@/components/ui/SectionHead'
 import type { GuidePageData, ProposalPageData } from '@/lib/sanity/queries'
 import type { ReactNode } from 'react'
@@ -23,7 +23,7 @@ export default function SvcRelated({ eyebrow = 'Real Stories', heading, intro, p
           {posts.map((post, i) => (
             post?.slug && (
               <Link key={i} href={`/journal/${post.slug}`} className="svc-rel-card">
-                {post.heroImage?.asset && (
+                {hasPhoto(post.heroImage) && (
                   <div className="svc-rel-img">
                     <Image
                       src={urlFor(post.heroImage).width(1000).auto('format').quality(85).url()}
