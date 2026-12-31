@@ -9,7 +9,7 @@ import { IntentLink } from 'sanity/router'
 import { styled } from 'styled-components'
 import { draftsQuery } from '@/lib/sanity/queries'
 import { GROUPS, typeSection, typeTitle } from '../structure'
-import { publishDrafts, type CheckedDraft, type Outcome } from './publish-drafts'
+import { draftErrors, publishDrafts, type CheckedDraft, type Outcome } from './publish-drafts'
 
 interface Draft extends CheckedDraft {
     type: string
@@ -74,7 +74,7 @@ function useDrafts() {
                     type: doc._type,
                     updatedAt: doc._updatedAt,
                     ads: ADS_TYPES.includes(doc._type),
-                    errors: markers.filter(({ level }) => level === 'error').map(({ path, message }) => [fieldName(type, path, document), message].filter(Boolean).join(': ')),
+                    errors: draftErrors(type, markers, (path) => fieldName(type, path, document)),
                     warnings: markers.filter(({ level }) => level === 'warning').length,
                 }
             }))

@@ -1,4 +1,4 @@
-import type { SanityClient } from 'sanity'
+import type { Path, SanityClient, SchemaType, ValidationMarker } from 'sanity'
 
 /** Una bozza com'era quando è stata letta e controllata. */
 export interface CheckedDraft {
@@ -13,6 +13,12 @@ export interface Outcome {
     draft: CheckedDraft
     /** Perché non è stata pubblicata. Manca se è andata bene. */
     problem?: string
+}
+
+/** Gli errori che fermano una bozza. Un tipo tolto dallo schema Sanity non lo controlla, e non lo dice: l'errore si scrive qui. */
+export function draftErrors(type: SchemaType | undefined, markers: Pick<ValidationMarker, 'level' | 'message' | 'path'>[], nameOf: (path: Path) => string): string[] {
+    if (!type) return ['Questo tipo di pagina non esiste più nello Studio: la bozza non si può controllare']
+    return markers.filter(({ level }) => level === 'error').map(({ path, message }) => [nameOf(path), message].filter(Boolean).join(': '))
 }
 
 const isConflict = (reason: unknown) => (reason as { statusCode?: number } | null)?.statusCode === 409

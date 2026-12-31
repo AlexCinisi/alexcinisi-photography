@@ -5,7 +5,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { publishDrafts } from '../src/sanity/drafts/publish-drafts.ts';
+import { draftErrors, publishDrafts } from '../src/sanity/drafts/publish-drafts.ts';
 
 const bozza = (id, altro) => ({ id: `drafts.${id}`, rev: `rev-${id}`, name: id, ...altro });
 
@@ -30,4 +30,21 @@ test('una bozza rifiutata non ferma le altre, e si sa quale e perché', async ()
         ['vietata', 'Insufficient permissions'],
         ['buona', undefined],
     ]);
+});
+
+test('una bozza di un tipo tolto dallo Studio ha un errore, anche se Sanity non segnala niente', () => {
+    const errori = draftErrors(undefined, [], String);
+    assert.equal(errori.length, 1);
+    assert.match(errori[0], /non esiste più nello Studio/);
+});
+
+test('un tipo che c’è ha solo gli errori di Sanity, con il nome del campo', () => {
+    const tipo = { name: 'homePage' };
+    const avvisi = [
+        { level: 'error', message: 'Required', path: ['title'] },
+        { level: 'error', message: 'Documento incompleto', path: [] },
+        { level: 'warning', message: 'Troppo lungo', path: ['title'] },
+    ];
+    assert.deepEqual(draftErrors(tipo, [], String), []);
+    assert.deepEqual(draftErrors(tipo, avvisi, (path) => path.join()), ['title: Required', 'Documento incompleto']);
 });
