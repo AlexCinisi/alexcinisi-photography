@@ -5,7 +5,7 @@ import { homeSeoQuery, homePageQuery, featuredPortfolioQuery, featuredTestimonia
 import { resolveAvailability, bookingBaseYear, weddingDatePlaceholder, AVAILABILITY_TEXT_FALLBACK } from '@/lib/availability';
 import { resolveCollection } from '@/lib/collection';
 
-// ISR: rigenera la pagina ogni 60 secondi per riflettere i contenuti Sanity
+// ISR: la pagina si rifà ogni ora, e subito dopo una pubblicazione con l'avviso di Sanity
 export const revalidate = 3600;
 
 import Hero from "@/components/sections/Hero";
