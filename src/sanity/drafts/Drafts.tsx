@@ -171,7 +171,7 @@ function Outcomes({ outcomes }: { outcomes: Outcome[] }) {
         <Stack gap={2} role="status">
             {done.length > 0 && (
                 <Card border padding={4} radius={3} tone="positive">
-                    <Text size={1}>Pubblicate: {done.map(({ draft }) => draft.name).join(', ')}. Sul sito si vedono entro un&apos;ora.</Text>
+                    <Text size={1}>Pubblicate: {done.map(({ draft }) => draft.name).join(', ')}. Sul sito si vedono di solito in pochi secondi; se l&apos;avviso di Sanity non arriva, entro un&apos;ora.</Text>
                 </Card>
             )}
             {failed.map(({ draft, problem }) => (
