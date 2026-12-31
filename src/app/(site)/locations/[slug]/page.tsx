@@ -41,7 +41,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = await client.fetch(locationPageBySlugQuery, { slug });
-  if (!data) return { title: 'Location Not Found' };
+  if (!data) return {};
 
   const title = data.metaTitle || `${data.venueName} Wedding Photographer — ${data.city}, Sicily`;
   const description = data.metaDescription || `Editorial wedding photographer at ${data.venueName}, ${data.city}. Timeless, refined imagery for discerning couples at Sicily's most iconic venues.`;
