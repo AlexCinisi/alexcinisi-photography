@@ -33,7 +33,7 @@ import FinalCTA from "@/components/sections/FinalCTA";
 const DEFAULT_TITLE = 'Alex Cinisi Photography | Luxury Wedding Photographer in Sicily';
 const DEFAULT_DESCRIPTION =
   "Luxury destination wedding photographer based in Sicily. Editorial film & digital photography for refined couples. Published in Vogue Italia, Marie Claire, L'Officiel. Available worldwide.";
-const DEFAULT_OG_IMAGE = 'https://alexcinisiphotography.com/og-image.jpg';
+const DEFAULT_OG_IMAGE = { url: 'https://alexcinisiphotography.com/og-default.jpg', width: 1024, height: 1024 };
 const SITE_URL = 'https://alexcinisiphotography.com';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,8 +44,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = data?.metaTitle || DEFAULT_TITLE;
   const description = data?.metaDescription || DEFAULT_DESCRIPTION;
   const ogImage = hasPhoto(data?.ogImage) ? data.ogImage : null;
-  const ogImageUrl = ogImage
-    ? urlFor(ogImage).width(1200).height(630).quality(90).auto('format').url()
+  const preview = ogImage
+    ? { url: urlFor(ogImage).width(1200).height(630).quality(90).auto('format').url(), width: 1200, height: 630 }
     : DEFAULT_OG_IMAGE;
   const ogAlt =
     ogImage?.alt ||
@@ -65,20 +65,13 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'Alex Cinisi Photography',
       type: 'website',
       locale: 'en_US',
-      images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: ogAlt,
-        },
-      ],
+      images: [{ ...preview, alt: ogAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImageUrl],
+      images: [preview.url],
     },
     robots: {
       index: true,
