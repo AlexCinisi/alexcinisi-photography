@@ -176,7 +176,7 @@ export default defineType({
       title: 'Photo Pause #1 — dopo Trust Bar, prima di Manifesto',
       type: 'image',
       fieldset: 'photoBreaks',
-      description: 'Prima fascia immersiva full-width. Posizione: tra la barra dei loghi e la sezione filosofia. Formato ideale: 21:9 panoramico, min. 2400×1028px. Verrà croppata a 65vh di altezza. Classe CSS: .photo-pause',
+      description: 'Prima fascia immersiva full-width. Posizione: tra la barra dei loghi e la sezione filosofia. Formato ideale: 21:9 panoramico, min. 2400×1028px. Sul sito è alta il 70% dello schermo, il 50% fino a 960px di larghezza. Classe CSS: .photo-pause',
       options: { hotspot: true },
       fields: [
         {
