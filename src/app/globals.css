@@ -584,7 +584,6 @@ body:has(.svc-hero, .hero:not(.hero--home, .hero--journal.hero--dark-text)) nav:
 
 /* Contact page hero */
 .hero--contact {
-  min-height: calc(65vh + 118px);
   display: flex;
   align-items: flex-end;
   padding-bottom: 80px;
@@ -610,7 +609,6 @@ body:has(.svc-hero, .hero:not(.hero--home, .hero--journal.hero--dark-text)) nav:
 
 /* About page hero (full-width, appears only when Sanity image exists) */
 .hero--about {
-  min-height: calc(65vh + 118px);
   display: flex;
   align-items: flex-end;
   padding-bottom: 80px;
@@ -2824,7 +2822,9 @@ footer {
 /* --- Location page hero variant --- */
 /* La foto comincia sotto il menu e lascia in fondo allo schermo il posto del percorso (40 px) */
 .hero.hero--location,
-.hero.hero--journal {
+.hero.hero--journal,
+.hero.hero--about,
+.hero.hero--contact {
   min-height: calc(100svh - 40px);
 }
 

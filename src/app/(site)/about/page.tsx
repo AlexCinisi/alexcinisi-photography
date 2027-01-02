@@ -122,7 +122,7 @@ export default async function AboutPage() {
       {data?.heroFullImage && (
         <section
           className={`hero hero--about ${data?.heroTextDark ? 'hero--dark-text' : ''}`}
-          {...await menuTone(data.heroFullImage, { position: '50% 50%', short: true, darkText: data.heroTextDark })}
+          {...await menuTone(data.heroFullImage, { position: '50% 50%', darkText: data.heroTextDark })}
         >
           <div className="hero-bg">
             <HeroImage

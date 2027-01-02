@@ -24,9 +24,8 @@ const PHONE = {
     boxes: [{ left: 24, top: 30, width: 116, height: 22 }, { right: 24, top: 32, width: 26, height: 20 }] as Box[],
 };
 
-/** Altezza della foto: piena, meno il percorso e la barra, o quella più bassa di About e Contact */
-const photoHeight = (height: number, short: boolean, phone: boolean) =>
-    phone ? height - 111 : short ? height * 0.65 + 118 : height - 40;
+/** Altezza della foto: piena, meno il percorso e, sul telefono, la barra */
+const photoHeight = (height: number, phone: boolean) => height - (phone ? 111 : 40);
 
 async function load(url: string) {
     const response = await fetch(url, { cache: 'force-cache', signal: AbortSignal.timeout(5000) });
@@ -37,20 +36,18 @@ async function load(url: string) {
 interface Options {
     /** La stessa `position` data a HeroImage */
     position?: string;
-    /** About e Contact, più basse sul computer */
-    short?: boolean;
     /** «Hero Text Dark» acceso: il velo lo decide la pagina */
     darkText?: boolean | null;
     /** Testo lungo sul telefono, come nelle location: la sua ombra può arrivare al menu */
     longText?: boolean;
 }
 
-export async function menuTone(image: SanityPhoto | null | undefined, { position, short = false, darkText, longText = false }: Options = {}) {
+export async function menuTone(image: SanityPhoto | null | undefined, { position, darkText, longText = false }: Options = {}) {
     if (!hasPhoto(image) || darkText) return {};
     const at = (position ?? getHotspotPosition(image)).split(' ').map((v) => parseFloat(v) / 100);
     const tone = async (url: string, { screens, boxes }: typeof WIDE, phone: boolean) => {
         try {
-            const visible = screens.map(([w, h]): Screen => [w, photoHeight(h, short, phone)]);
+            const visible = screens.map(([w, h]): Screen => [w, photoHeight(h, phone)]);
             return toneFor(await load(url), visible, boxes, at, phone && longText);
         } catch (error) {
             console.error('Colore del menu: foto non letta, resta il velo', error);

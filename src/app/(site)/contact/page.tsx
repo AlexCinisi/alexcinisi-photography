@@ -70,7 +70,7 @@ export default async function ContactPage() {
       {withHero && data?.heroImage && (
         <section
           className={`hero hero--contact ${heroTextDark ? 'hero--dark-text' : ''}`}
-          {...await menuTone(data.heroImage, { position: '50% 50%', short: true, darkText: heroTextDark })}
+          {...await menuTone(data.heroImage, { position: '50% 50%', darkText: heroTextDark })}
         >
           <div className="hero-bg">
             <HeroImage
