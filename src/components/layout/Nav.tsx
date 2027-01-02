@@ -23,6 +23,8 @@ export default function Nav({ logo }: NavProps) {
         const handleScroll = () => {
             setScrolled(window.scrollY > 60);
         };
+        // Ricaricando a metà pagina il menu chiaro finirebbe sul bianco
+        handleScroll();
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);

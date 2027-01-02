@@ -1,5 +1,6 @@
 import Button from '@/components/ui/Button';
-import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
+import HeroImage, { PHONE_ABOVE_BAR } from '@/components/ui/HeroImage';
+import { menuTone } from '@/lib/menu-tone';
 import type { SanityPhoto } from '@/lib/sanity/image';
 
 interface HeroLocationProps {
@@ -12,7 +13,7 @@ interface HeroLocationProps {
   darkText?: boolean;
 }
 
-export default function HeroLocation({
+export default async function HeroLocation({
   image,
   eyebrow,
   titleL1,
@@ -22,7 +23,10 @@ export default function HeroLocation({
   darkText = false
 }: HeroLocationProps) {
   return (
-    <section className={`hero hero--location${darkText ? ' hero--dark-text' : ''}`}>
+    <section
+      className={`hero hero--location${darkText ? ' hero--dark-text' : ''}`}
+      {...await menuTone(image, { darkText, longText: true })}
+    >
       {/* Background image — identical pattern to Hero.tsx */}
       <div className="hero-bg">
         {image && (
@@ -31,7 +35,7 @@ export default function HeroLocation({
             alt={image.alt || `${titleL1} — luxury wedding venue photography`}
             width={2400}
             quality={80}
-            phone={PHONE_UNDER_BREADCRUMB}
+            phone={PHONE_ABOVE_BAR}
           />
         )}
       </div>

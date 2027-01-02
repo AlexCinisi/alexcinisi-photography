@@ -72,15 +72,13 @@ const light = (c) => {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-test('logo e righe del menu si leggono sul vetro, anche sopra una foto bianca', () => {
-    const glass = Number(css.match(/opacity: min\(var\(--shift, 0\), (\.\d+)\)/)[1]);
-    const mark = { light: rgb('black'), dark: rgb('white') };
-    for (let d = 0; d <= 1; d += 0.005) {
-        const back = rgb('white').map((v, i) => v + (rgb('warm-black')[i] - v) * Math.min(d, glass));
-        const [a, b] = [light(back), light(mark[toneAt(d)])].sort((x, y) => y - x);
-        const contrast = (a + 0.05) / (b + 0.05);
-        assert.ok(contrast > (d === 0 || d > glass ? 4.5 : 3.9), `a ${Math.round(d * 100)}% il contrasto è ${contrast.toFixed(2)}`);
+test('le barre fisse sono piene e cambiano come la pagina: il contrasto è quello dei testi', () => {
+    const rule = (selector) => css.split(`\n${selector} {`)[1].split('}')[0];
+    for (const bar of ['nav.scrolled', '.sticky-mob']) {
+        assert.match(rule(bar), /background: var\(--pearl\);/, bar);
+        assert.doesNotMatch(rule(bar), /backdrop-filter/, bar);
     }
+    assert.match(rule('.bar-back'), /background: var\(--warm-black\);\s+opacity: var\(--shift, 0\);/);
 });
 
 test('i testi si leggono in ogni momento del cambio: contrasto sopra 4,3', () => {

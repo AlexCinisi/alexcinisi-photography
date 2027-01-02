@@ -28,7 +28,7 @@ const PHONE_HOME: PhoneCrop = { width: 780, height: 1688, quality: 75 };
 // Le foto aeree delle venue pesano il doppio di un ritratto: a qualità 50 restano più nitide
 // della foto orizzontale di prima e su iPhone pesano circa la metà.
 export const PHONE_FULL: PhoneCrop = { width: 736, height: 1593, quality: 50 };
-export const PHONE_UNDER_BREADCRUMB: PhoneCrop = { width: 736, height: 1283, quality: 50 };
+export const PHONE_ABOVE_BAR: PhoneCrop = { width: 736, height: 1283, quality: 50 };
 
 /**
  * Foto hero a tutto schermo: verticale sul telefono, orizzontale altrove. Se ne scarica una sola.

@@ -11,7 +11,8 @@ import Breadcrumb from '@/components/sections/Breadcrumb';
 import Testimonials from '@/components/sections/Testimonials';
 import FAQ from '@/components/sections/FAQ';
 import FinalCTA from '@/components/sections/FinalCTA';
-import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
+import HeroImage, { PHONE_ABOVE_BAR } from '@/components/ui/HeroImage';
+import { menuTone } from '@/lib/menu-tone';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export const revalidate = 3600;
@@ -117,18 +118,18 @@ export default async function AboutPage() {
     <main>
       <JsonLd data={buildSchemas(faqItems)} />
 
-      {/* Breadcrumb */}
-      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
-
       {/* ═══ HERO ABOUT ═══ */}
       {data?.heroFullImage && (
-        <section className={`hero hero--about ${data?.heroTextDark ? 'hero--dark-text' : ''}`}>
+        <section
+          className={`hero hero--about ${data?.heroTextDark ? 'hero--dark-text' : ''}`}
+          {...await menuTone(data.heroFullImage, { position: '50% 50%', short: true, darkText: data.heroTextDark })}
+        >
           <div className="hero-bg">
             <HeroImage
               image={data.heroFullImage}
               alt={data.heroFullImage.alt || 'Alex Cinisi — Wedding Photographer in Sicily'}
               width={2400}
-              phone={PHONE_UNDER_BREADCRUMB}
+              phone={PHONE_ABOVE_BAR}
               position="50% 50%"
             />
           </div>
@@ -145,6 +146,9 @@ export default async function AboutPage() {
           </div>
         </section>
       )}
+
+      {/* Breadcrumb */}
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
 
       {/* ═══════════════════════════════════════════
           SEZIONE 1 — Hero Intro (pearl)

@@ -15,7 +15,8 @@ import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
 import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
-import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
+import HeroImage, { PHONE_ABOVE_BAR } from '@/components/ui/HeroImage';
+import { menuTone } from '@/lib/menu-tone';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 import FinalCTA from '@/components/sections/FinalCTA';
 
@@ -409,16 +410,8 @@ export default async function JournalPostPage({
       <JsonLd data={articleSchema} />
       {gallerySchema && <JsonLd data={gallerySchema} />}
 
-      <Breadcrumb
-        items={[
-          { label: 'Home', href: '/' },
-          { label: 'Journal', href: '/journal' },
-          { label: post.coupleName },
-        ]}
-      />
-
       {/* ═══════════════════════════════════════════
-          SECTION 1: HERO — 100vh full-screen overlay
+          SECTION 1: HERO — fino al percorso, in fondo allo schermo
           Same pattern as HeroLocation / Homepage hero.
           Uses .hero + .hero-bg + .hero-content classes.
           heroTextDark toggles .hero--dark-text for
@@ -426,6 +419,7 @@ export default async function JournalPostPage({
           ═══════════════════════════════════════════ */}
       <section
         className={`hero hero--journal${post.heroTextDark ? ' hero--dark-text' : ''}`}
+        {...await menuTone(post.heroImage, { darkText: post.heroTextDark })}
       >
         {/* Background image — identical to HeroLocation */}
         <div className="hero-bg">
@@ -435,7 +429,7 @@ export default async function JournalPostPage({
               alt={post.heroImage?.alt || fallbacks.heroAlt}
               width={2400}
               quality={80}
-              phone={PHONE_UNDER_BREADCRUMB}
+              phone={PHONE_ABOVE_BAR}
             />
           )}
         </div>
@@ -454,6 +448,14 @@ export default async function JournalPostPage({
           {!post.location && heroMeta}
         </div>
       </section>
+
+      <Breadcrumb
+        items={[
+          { label: 'Home', href: '/' },
+          { label: 'Journal', href: '/journal' },
+          { label: post.coupleName },
+        ]}
+      />
 
       {/* ═══════════════════════════════════════════
           SECTION 2: GALLERY — first half (~40%)

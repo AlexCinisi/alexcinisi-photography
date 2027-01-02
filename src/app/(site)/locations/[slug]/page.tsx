@@ -136,13 +136,6 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       {!!data.faqs?.length && <JsonLd data={faqPage(data.faqs)} />}
       <JsonLd data={breadcrumbList(['Locations', '/locations'], [data.venueName, `/locations/${slug}`])} />
 
-      {/* Breadcrumb */}
-      <Breadcrumb items={[
-        { label: 'Home', href: '/' },
-        { label: 'Locations', href: '/locations' },
-        { label: data.title || data.venueName }
-      ]} />
-
       {/* Hero */}
       <HeroLocation
         image={data.heroImage}
@@ -153,6 +146,13 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
         titleL3={data.heroLine3 || 'With Timeless Artistry'}
         subtitle={data.heroDescription || ''}
       />
+
+      {/* Breadcrumb */}
+      <Breadcrumb items={[
+        { label: 'Home', href: '/' },
+        { label: 'Locations', href: '/locations' },
+        { label: data.title || data.venueName }
+      ]} />
 
       {/* Trust Bar */}
       {!!data.trustBarItems?.length && (

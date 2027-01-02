@@ -8,7 +8,8 @@ import JsonLd from '@/components/ui/JsonLd';
 import Breadcrumb from '@/components/sections/Breadcrumb';
 import ContactForm from '@/components/sections/ContactForm';
 import FinalCTA from '@/components/sections/FinalCTA';
-import HeroImage, { PHONE_UNDER_BREADCRUMB } from '@/components/ui/HeroImage';
+import HeroImage, { PHONE_ABOVE_BAR } from '@/components/ui/HeroImage';
+import { menuTone } from '@/lib/menu-tone';
 import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export const revalidate = 3600;
@@ -65,17 +66,18 @@ export default async function ContactPage() {
     <main>
       <JsonLd data={[contactSchema, breadcrumbList(['Contact', '/contact'])]} />
 
-      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-
       {/* ═══ HERO — solo con la foto in Studio; senza, l'H1 è il titolo accanto al modulo ═══ */}
       {withHero && data?.heroImage && (
-        <section className={`hero hero--contact ${heroTextDark ? 'hero--dark-text' : ''}`}>
+        <section
+          className={`hero hero--contact ${heroTextDark ? 'hero--dark-text' : ''}`}
+          {...await menuTone(data.heroImage, { position: '50% 50%', short: true, darkText: heroTextDark })}
+        >
           <div className="hero-bg">
             <HeroImage
               image={data.heroImage}
               alt={data.heroImage.alt || 'Contact Alex Cinisi Photography'}
               width={2400}
-              phone={PHONE_UNDER_BREADCRUMB}
+              phone={PHONE_ABOVE_BAR}
               position="50% 50%"
             />
           </div>
@@ -95,6 +97,8 @@ export default async function ContactPage() {
           </div>
         </section>
       )}
+
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
       {/* Form — il sidebar è DENTRO il componente */}
       <ContactForm
