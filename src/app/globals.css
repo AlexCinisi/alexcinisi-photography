@@ -210,6 +210,11 @@ nav.scrolled {
   border-bottom-color: var(--rule);
 }
 
+/* A menu aperto barra e menu sono un fondo solo: niente linea in mezzo */
+nav.menu-open {
+  border-bottom-color: transparent;
+}
+
 /* In cima a una pagina che si apre con la foto il menu è chiaro, con il velo di .hero::before.
    Dove la foto lo permette il velo sparisce, e su un cielo chiaro il menu torna scuro: lo
    decide src/lib/menu-tone.ts, a parte per telefono e computer. Restano fuori la home e la
