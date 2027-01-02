@@ -582,6 +582,12 @@ body:has(.svc-hero, .hero:not(.hero--home, .hero--journal.hero--dark-text)) nav:
   border-color: var(--off-white);
 }
 
+/* L'occhiello di About e Contact sta sulla foto: il colore di .f-label lì non si legge */
+.hero--about .f-label,
+.hero--contact .f-label {
+  color: rgba(250, 250, 248, .9);
+}
+
 /* Contact page hero */
 .hero--contact {
   display: flex;
@@ -2896,7 +2902,6 @@ footer {
   }
 
   .hero .hero-eyebrow,
-  .hero .hero-content .f-label,
   .hero .hero-sub,
   .hero .btn-text,
   .hero:not(.hero--dark-text) .journal-hero-subtitle,
