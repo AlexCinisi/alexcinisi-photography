@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { client } from '@/lib/sanity/client';
+import { hasPhoto } from '@/lib/sanity/image';
 import { contactPageQuery, siteSettingsQuery } from '@/lib/sanity/queries';
 import { bookingBaseYear, weddingDatePlaceholder } from '@/lib/availability';
 import { breadcrumbList } from '@/lib/schema';
@@ -48,6 +49,7 @@ export default async function ContactPage() {
 
   const title = data?.title || DEFAULTS.title;
   const subtitle = data?.subtitle || DEFAULTS.subtitle;
+  const withHero = hasPhoto(data?.heroImage);
   const heroTextDark = data?.heroTextDark || false;
 
   const contactSchema = {
@@ -65,8 +67,8 @@ export default async function ContactPage() {
 
       <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
 
-      {/* ═══ HERO — conditonal: only renders when heroImage is set in Sanity ═══ */}
-      {data?.heroImage && (
+      {/* ═══ HERO — solo con la foto in Studio; senza, l'H1 è il titolo accanto al modulo ═══ */}
+      {withHero && data?.heroImage && (
         <section className={`hero hero--contact ${heroTextDark ? 'hero--dark-text' : ''}`}>
           <div className="hero-bg">
             <HeroImage
@@ -97,6 +99,7 @@ export default async function ContactPage() {
       {/* Form — il sidebar è DENTRO il componente */}
       <ContactForm
         variant="full"
+        headingAs={withHero ? 'h2' : 'h1'}
         datePlaceholder={weddingDatePlaceholder(bookingBaseYear(settings?.availabilityRolloverMonth ?? undefined))}
         sidebarImage={data?.sidebarImage}
         sidebarTestimonial={data?.sidebarTestimonial}

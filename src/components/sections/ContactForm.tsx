@@ -25,6 +25,7 @@ const HOW_FOUND_OPTIONS = [
 interface ContactFormProps {
     variant?: 'compact' | 'full' | 'proposal'; // DEFAULT: 'compact'
     datePlaceholder?: string;         // esempio di data: l'anno lo calcola la pagina, non questo file
+    headingAs?: 'h1' | 'h2';          // 'h1' solo dove la pagina non ha già il suo
     venueHidden?: boolean;            // true nelle location pages
     venueValue?: string;              // pre-filled venue name
     ctaText?: string;                 // testo bottone submit
@@ -38,6 +39,7 @@ export default function ContactForm({
     // non può calcolare l'anno di stagione senza rischiare un mismatch di
     // idratazione. Meglio nessun anno che un anno scaduto.
     datePlaceholder = "June 14 · or 'TBD'",
+    headingAs: Heading = 'h2',
     venueHidden = false,
     venueValue = "",
     ctaText,
@@ -486,7 +488,7 @@ export default function ContactForm({
                     {/* Sidebar SX — identico sempre */}
                     <RevealOnScroll className="contact-left">
                         <div className="f-label">Inquiries</div>
-                        <h2 className="h2">Let&apos;s Start<br />The Conversation.</h2>
+                        <Heading className="h2">Let&apos;s Start<br />The Conversation.</Heading>
                         <p>Please use the form to check availability for your date. I reply personally to every enquiry, usually within one working day.</p>
                         <div className="contact-details">
                             <div className="cd">
