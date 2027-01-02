@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import AdsHeader from '@/components/ads/AdsHeader'
 import AdsHero from '@/components/ads/AdsHero'
@@ -11,6 +12,7 @@ import { client } from '@/lib/sanity/client'
 import { guideLandingPageQuery, siteLogoQuery } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/image'
 import { copyrightLine } from '@/lib/copyright'
+import { GUIDE_LANDING_LIVE } from '@/lib/constants'
 
 // Senza menu né piè di pagina, perché sta fuori da (site). Ogni link è un'uscita da
 // una pagina il cui unico scopo è raccogliere un'email — per questo la chiusura si
@@ -27,6 +29,8 @@ export const revalidate = 3600
 const CANONICAL = 'https://alexcinisiphotography.com/sicily-wedding-guide'
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!GUIDE_LANDING_LIVE) notFound()
+
   const data = await client.fetch(guideLandingPageQuery)
 
   const title = data?.metaTitle || 'The Sicily Wedding Guide — Free Download | Alex Cinisi'
@@ -66,6 +70,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function SicilyWeddingGuidePage() {
+  if (!GUIDE_LANDING_LIVE) notFound()
+
   const [data, siteData] = await Promise.all([
     client.fetch(guideLandingPageQuery),
     client.fetch(siteLogoQuery).catch(() => null),

@@ -137,3 +137,7 @@ export const ADS_HOW_IT_WORKS = [
 // Le due landing in /ads rispondono 404 finché non ci sono campagne attive.
 // Prima di rimettere true: pubblicare in Sanity le bozze con le recensioni vere.
 export const ADS_LANDINGS_LIVE: boolean = false;
+
+// La landing della guida risponde 404 finché mancano i testi segnati [ALEX]. Il PDF e
+// /guide-confirmed restano accesi: servono alle email già mandate.
+export const GUIDE_LANDING_LIVE: boolean = false;
