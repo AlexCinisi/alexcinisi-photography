@@ -337,7 +337,7 @@ export default function ContactForm({
                     type="text"
                     id={fieldId('location')}
                     name="location"
-                    placeholder={isProposal ? "The place you picture, or 'Suggest one'" : "e.g. Tonnara di Scopello, or 'Undecided'"}
+                    placeholder={isProposal ? "The place you picture, or 'Suggest one'" : "e.g. Villa Igiea, or 'Undecided'"}
                     value={formData.location}
                     onChange={handleInputChange}
                     disabled={venueHidden}
