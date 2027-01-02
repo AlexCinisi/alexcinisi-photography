@@ -199,13 +199,12 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 26px 64px;
+  padding: 16px 64px;
   transition: padding .4s, background .4s, border-color .4s;
   border-bottom: 1px solid transparent;
 }
 
 nav.scrolled {
-  padding: 16px 64px;
   background: rgba(255, 255, 255, .96);
   backdrop-filter: blur(12px);
   border-bottom-color: var(--rule);
@@ -2647,8 +2646,8 @@ footer {
    BREADCRUMB (Location pages)
    ============================================ */
 .breadcrumb {
-  /* Sopra, lo spazio della barra del menu, che è fissa: 105 px, 83 sotto i 960 */
-  padding: 115px 64px 12px;
+  /* Sopra, lo spazio della barra del menu, che è fissa: 85 px, 83 sotto i 960 */
+  padding: 90px 64px 12px;
   background: var(--off-white);
   border-bottom: 1px solid var(--rule);
   font-size: var(--type-11);
@@ -2797,8 +2796,10 @@ footer {
 }
 
 /* --- Location page hero variant --- */
-.hero--location {
-  min-height: 92vh;
+/* La foto comincia sotto il percorso (118 px) e finisce col fondo dello schermo */
+.hero.hero--location,
+.hero.hero--journal {
+  min-height: calc(100svh - 118px);
   padding-top: 0;
 }
 
@@ -2873,20 +2874,26 @@ footer {
     padding-bottom: 96px;
   }
 
-  /* Dove sopra c'è il percorso (118 px), la hero finisce dove comincia la barra (71 px) */
+  .hero.hero--location,
+  .hero.hero--journal,
+  .hero.hero--about,
+  .hero.hero--contact {
+    padding-bottom: 0;
+  }
+}
+
+/* Dove sopra c'è il percorso (118 px), la hero finisce dove comincia la barra (71 px) */
+@media (max-width: 960px) {
   .hero.hero--location,
   .hero.hero--journal,
   .hero.hero--about,
   .hero.hero--contact {
     min-height: calc(100svh - 189px);
-    padding-bottom: 0;
   }
 }
 
-/* Journal post hero variant — 100vh, centered text bottom */
+/* Journal post hero variant — alta come quella delle location */
 .hero--journal {
-  min-height: 100vh;
-  padding-top: 0;
   display: flex;
   align-items: flex-end;
 }
@@ -3188,9 +3195,6 @@ a.journal-credit-name:hover {
 
 /* === JOURNAL POST — Mobile === */
 @media (max-width: 768px) {
-  .hero--journal {
-    min-height: 100svh;
-  }
   .journal-hero-content {
     padding: 0 24px 60px;
   }
