@@ -1651,7 +1651,7 @@ nav.scrolled .nav-logo img {
 }
 
 /* Il testo cambia di colpo, a metà: sfumando anche lui, per un attimo sparirebbe */
-.shift :is(.btn-text, .btn-outline) { transition: background .3s ease; }
+.shift[data-moving] :is(.btn-text, .btn-outline) { transition: background .3s ease; }
 
 .shift--light:is([data-tone='dark'], [data-moving]) .testimonials-section :is(.f-label, h2, .tcard-stars span, .tcard-quote, .tcard-auth strong, .tcard-auth span) {
   color: var(--tone-after);
@@ -3617,7 +3617,6 @@ a.journal-credit-name:hover {
   z-index: 9999;
   background: rgba(10,10,9,0);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   transition: background 0.4s cubic-bezier(0.4,0,0.2,1);
@@ -5726,5 +5725,33 @@ a.decide-img:hover img,
   .decide-home h3 {
     margin-bottom: 8px;
     font-size: var(--type-18);
+  }
+}
+
+/* ============================================
+   MENO MOVIMENTO
+   Chi lo chiede nel suo dispositivo vede comparire le cose, senza spostamenti né
+   ingrandimenti. Sta in fondo perché deve vincere sulle regole di sopra.
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes fadeUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal,
+  .menu-links a,
+  .port-bg,
+  .lb-image,
+  .btn-fill:hover,
+  a.svc-loc-card:hover,
+  a.region-card:hover,
+  .journal-card:hover .journal-card-img img,
+  .journal-related-card:hover .journal-related-img img,
+  .location-hub-card:hover .location-hub-img img,
+  a.decide-img:hover img,
+  .decide-venue:hover img,
+  .decide-home:hover img {
+    transform: none;
   }
 }
