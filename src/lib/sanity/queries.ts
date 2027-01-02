@@ -543,7 +543,15 @@ export const siteSettingsQuery = defineQuery(`*[_type == "siteSettings"][0] {
 
 // Data dell'ultima modifica dei contenuti che ogni pagina mostra
 export const sitemapDatesQuery = defineQuery(`{
-  "home": *[_type == "homePage" || (_type in ["portfolioItem", "testimonial"] && featured == true)] | order(_updatedAt desc)[0]._updatedAt,
+  // La home: gli stessi filtri, ordini e limiti delle sue letture
+  "home": *[_id in
+    *[_type == "homePage"][0...1]._id +
+    *[_type == "siteSettings"][0...1]._id +
+    *[_type == "portfolioItem" && featured == true] | order(order asc) [0...12]._id +
+    *[_type == "testimonial" && featured == true && defined(sourceUrl)] | order(reviewDate desc, _id asc) [0...3]._id +
+    *[_type == "journalPost" && featured == true] | order(order asc) [0...6]._id +
+    *[_type == "locationPage" && showOnHomepage == true]._id
+  ] | order(_updatedAt desc)[0]._updatedAt,
   "journal": *[_type == "journalPost" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
   "locations": *[_type == "locationPage" && defined(slug.current)] | order(_updatedAt desc)[0]._updatedAt,
   "proposal": *[_type == "proposalPage"][0]._updatedAt,
