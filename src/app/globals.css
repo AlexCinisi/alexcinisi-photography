@@ -210,10 +210,6 @@ nav.scrolled {
   border-bottom-color: var(--rule);
 }
 
-nav.scrolled.menu-open {
-  background: var(--white);
-}
-
 /* In cima a una pagina che si apre con la foto il menu è chiaro, con il velo di .hero::before.
    Dove la foto lo permette il velo sparisce, e su un cielo chiaro il menu torna scuro: lo
    decide src/lib/menu-tone.ts, a parte per telefono e computer. Restano fuori la home e la
@@ -333,7 +329,7 @@ body:has(.svc-hero, .hero:not(.hero--home, .hero--journal.hero--dark-text)) nav:
   position: fixed;
   inset: 0;
   z-index: 201;
-  background: var(--white);
+  background: var(--pearl);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1752,7 +1748,7 @@ nav[data-tone='dark']:not(.menu-open) .btn-compact:hover {
   background: var(--white);
 }
 
-/* A menu aperto la barra è bianca come il menu, anche sopra il nero */
+/* A menu aperto la barra è avorio come il menu, anche sopra il nero */
 nav.menu-open .bar-back { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {

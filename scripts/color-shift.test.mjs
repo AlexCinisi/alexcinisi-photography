@@ -74,7 +74,7 @@ const light = (c) => {
 
 test('le barre fisse sono piene e cambiano come la pagina: il contrasto è quello dei testi', () => {
     const rule = (selector) => css.split(`\n${selector} {`)[1].split('}')[0];
-    for (const bar of ['nav.scrolled', '.sticky-mob']) {
+    for (const bar of ['nav.scrolled', '.menu-overlay', '.sticky-mob']) {
         assert.match(rule(bar), /background: var\(--pearl\);/, bar);
         assert.doesNotMatch(rule(bar), /backdrop-filter/, bar);
     }
