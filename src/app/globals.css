@@ -572,7 +572,6 @@ nav.scrolled .nav-logo img {
 
 @media (max-width: 960px) {
   .hero--contact {
-    min-height: 50vh;
     padding-bottom: 48px;
   }
   .hero--contact .hero-content {
@@ -599,7 +598,6 @@ nav.scrolled .nav-logo img {
 
 @media (max-width: 960px) {
   .hero--about {
-    min-height: 50vh;
     padding-bottom: 48px;
   }
   .hero--about .hero-content {
@@ -817,18 +815,10 @@ nav.scrolled .nav-logo img {
 /* Press Bar — responsive per 7 loghi */
 @media (max-width: 1280px) {
   .press-bar-inner { gap: 32px; }
-  .press-bar-logo { height: 32px; }
 }
 
 @media (max-width: 960px) {
-  .press-bar { padding: 16px 24px 32px; }
-  .press-bar-inner { gap: 20px; flex-wrap: wrap; justify-content: center; }
-  .press-bar-logo { height: 28px; }
-}
-
-@media (max-width: 480px) {
-  .press-bar-inner { gap: 16px; }
-  .press-bar-logo { height: 24px; }
+  .press-bar-inner { flex-wrap: wrap; }
 }
 .press-bar-link {
   display: inline-flex;
@@ -1529,11 +1519,7 @@ nav.scrolled .nav-logo img {
   }
 
   .inv-quote {
-    margin: 40px 0 0;
     text-align: center;
-  }
-  .inv-quote p {
-    font-size: clamp(1.2rem, 5vw, 1.6rem);
   }
 }
 
@@ -3439,7 +3425,6 @@ a.journal-credit-name:hover {
 
   .press-bar { padding: 36px 24px; }
   .press-bar-inner { gap: 32px; }
-  .press-bar-logo { height: 28px; }
 
   .pad {
     padding-inline: 24px;
