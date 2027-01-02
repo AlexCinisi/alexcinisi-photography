@@ -9,7 +9,14 @@ const FUORI_SITEMAP = ['/sicily-wedding-guide', '/guide-confirmed'];
 // Una visita fa rifare la pagina. La facciamo noi, così chi arriva dopo trova il testo nuovo.
 async function visitaLePagine(sito: string) {
   const attesa = () => new Promise((fatto) => setTimeout(fatto, 2000));
-  const leggi = async (percorso: string) => (await fetch(sito + percorso)).text();
+  const leggi = async (percorso: string) => {
+    const risposta = await fetch(sito + percorso);
+    // Senza la sitemap non si sa quali pagine visitare: almeno resta scritto nei log
+    if (!risposta.ok && percorso === '/sitemap.xml') {
+      console.error(`[revalidate] /sitemap.xml ha risposto ${risposta.status}`);
+    }
+    return risposta.text();
+  };
 
   await attesa(); // che le pagine risultino vecchie ovunque
   // Ancora quella di prima: ha le storie appena tolte, e leggerla fa partire la nuova
