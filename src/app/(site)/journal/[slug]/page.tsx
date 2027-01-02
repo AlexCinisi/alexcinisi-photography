@@ -10,6 +10,7 @@ import {
 } from '@/lib/sanity/queries';
 import type { JournalPostBySlugQueryResult } from '@/lib/sanity/types.generated';
 import { nextStories } from '@/lib/related-stories';
+import { storyFallbacks } from '@/lib/story-kind';
 import { AUTHOR, breadcrumbList } from '@/lib/schema';
 import { PortableText } from '@portabletext/react';
 import JsonLd from '@/components/ui/JsonLd';
@@ -44,7 +45,7 @@ export async function generateMetadata({
     `${post.coupleName} — ${post.location}`;
   const description =
     post.metaDescription ||
-    `${post.coupleName}'s wedding at ${post.location}. Luxury destination wedding photography by Alex Cinisi.`;
+    storyFallbacks(post.category, post.coupleName, post.location).metaDescription;
 
   return {
     title,
@@ -216,14 +217,14 @@ export default async function JournalPostPage({
   const rowsAfter = rows.slice(pullQuoteIndex);
 
   /* ── JSON-LD Schemas ── */
+  const fallbacks = storyFallbacks(post.category, post.coupleName, post.location);
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline:
       post.coupleName + (post.subtitle ? ' — ' + post.subtitle : ''),
-    description:
-      post.metaDescription ||
-      `${post.coupleName}'s wedding at ${post.location}`,
+    description: post.metaDescription || fallbacks.articleDescription,
     image: hasPhoto(post.heroImage)
       ? urlFor(post.heroImage)
           .width(1200)
@@ -243,19 +244,15 @@ export default async function JournalPostPage({
       ? {
           '@context': 'https://schema.org',
           '@type': 'ImageGallery',
-          name: `${post.coupleName} Wedding Gallery`,
-          description: `Wedding photography gallery from ${post.location}`,
+          name: fallbacks.galleryName,
+          description: fallbacks.galleryDescription,
           image: gallery
             .slice(0, 10)
             .map((img, i) => ({
               '@type': 'ImageObject',
               url: galleryImageUrl(img, 1200),
-              name:
-                img.alt ||
-                `${post.coupleName} wedding photo ${i + 1}`,
-              description:
-                img.caption ||
-                `Wedding photography at ${post.location}`,
+              name: img.alt || fallbacks.photoName(i + 1),
+              description: img.caption || fallbacks.photoDescription,
             })),
         }
       : null;
@@ -435,10 +432,7 @@ export default async function JournalPostPage({
           {post.heroImage && (
             <HeroImage
               image={post.heroImage}
-              alt={
-                post.heroImage?.alt ||
-                `${post.coupleName} wedding at ${post.location}`
-              }
+              alt={post.heroImage?.alt || fallbacks.heroAlt}
               width={2400}
               quality={80}
               phone={PHONE_UNDER_BREADCRUMB}
