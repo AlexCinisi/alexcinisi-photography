@@ -29,7 +29,7 @@ export default function ProcessSteps() {
                     <div className="step">
                         <span className="step-n">04</span>
                         <h3>Celebrate</h3>
-                        <p>Pre-wedding planning, timeline consultation and, depending on the event, a venue walkthrough — I&apos;m here to make your entire experience effortless.</p>
+                        <p>Pre-wedding planning, timeline consultation and, depending on the event, a venue walkthrough, so the photography is settled before the day begins.</p>
                     </div>
                 </RevealOnScroll>
             </div>
