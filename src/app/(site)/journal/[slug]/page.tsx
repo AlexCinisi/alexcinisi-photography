@@ -611,7 +611,7 @@ export default async function JournalPostPage({
                               .url()}
                             alt={
                               related.heroImage?.alt ||
-                              `${related.coupleName} wedding`
+                              storyFallbacks(related.category, related.coupleName, related.location).heroAlt
                             }
                             width={900}
                             height={600}
