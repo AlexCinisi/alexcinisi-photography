@@ -16,22 +16,29 @@ import RevealOnScroll from '@/components/ui/RevealOnScroll';
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: 'About Alex Cinisi — Wedding Photographer in Sicily',
-  description:
-    "Meet Alex Cinisi, a Sicilian wedding photographer blending editorial photography and analog film. Published in Vogue Italia, Le Point, Marie Claire, L'Officiel, and La Cucina Italiana. Available for destination weddings worldwide.",
-  alternates: {
-    canonical: 'https://alexcinisiphotography.com/about',
-  },
-  openGraph: {
-    title: 'About Alex Cinisi — Wedding Photographer in Sicily',
+export async function generateMetadata(): Promise<Metadata> {
+  const data = await sanityClient.fetch(aboutPageQuery);
+  const title = data?.metaTitle || 'About Alex Cinisi — Wedding Photographer in Sicily';
+
+  return {
+    title,
     description:
-      "Sicilian wedding photographer with editorial credits in Vogue Italia, Le Point, Marie Claire, L'Officiel. Film & digital, 15 weddings per year.",
-    url: 'https://alexcinisiphotography.com/about',
-    type: 'profile',
-    images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
-  },
-};
+      data?.metaDescription ||
+      "Meet Alex Cinisi, a Sicilian wedding photographer blending editorial photography and analog film. Published in Vogue Italia, Le Point, Marie Claire, L'Officiel, and La Cucina Italiana. Available for destination weddings worldwide.",
+    alternates: {
+      canonical: 'https://alexcinisiphotography.com/about',
+    },
+    openGraph: {
+      title,
+      description:
+        data?.metaDescription ||
+        "Sicilian wedding photographer with editorial credits in Vogue Italia, Le Point, Marie Claire, L'Officiel. Film & digital.",
+      url: 'https://alexcinisiphotography.com/about',
+      type: 'profile',
+      images: [{ url: 'https://alexcinisiphotography.com/og-default.jpg' }],
+    },
+  };
+}
 
 const FALLBACK_FAQ = [
   {
