@@ -1137,8 +1137,8 @@ export type LocationPage = {
   faqHeading?: string;
   faqLabel?: string;
   faqs?: Array<{
-    question?: string;
-    answer?: string;
+    question: string;
+    answer: string;
     _key: string;
   }>;
   availabilityItems?: Array<{
@@ -2121,8 +2121,8 @@ export type LocationPageBySlugQueryResult = {
   faqHeading?: string;
   faqLabel?: string;
   faqs?: Array<{
-    question?: string;
-    answer?: string;
+    question: string;
+    answer: string;
     _key: string;
   }>;
   availabilityItems?: Array<{
@@ -4077,8 +4077,8 @@ export type DraftsQueryResult = Array<
         faqHeading?: string;
         faqLabel?: string;
         faqs?: Array<{
-          question?: string;
-          answer?: string;
+          question: string;
+          answer: string;
           _key: string;
         }>;
         availabilityItems?: Array<{

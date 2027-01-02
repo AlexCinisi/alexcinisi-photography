@@ -336,8 +336,8 @@ export default defineType({
       of: [{
         type: 'object',
         fields: [
-          defineField({ name: 'question', title: 'Question', type: 'string' }),
-          defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4 }),
+          defineField({ name: 'question', title: 'Question', type: 'string', validation: (Rule) => Rule.required() }),
+          defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: (Rule) => Rule.required() }),
         ],
         preview: {
           select: { title: 'question' },
