@@ -3151,7 +3151,7 @@ export type SiteMapDocsQueryResult = Array<
 
 // Source: src/lib/sanity/queries.ts
 // Variable: draftsQuery
-// Query: *[_id in path("drafts.**")] | order(_updatedAt desc) {  "doc": @,  "name": coalesce(venueName, placeName, coupleName),  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev}
+// Query: *[_id in path("drafts.**")] | order(_updatedAt desc) {  "doc": @,  "name": coalesce(venueName, placeName, coupleName),  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev,  "isDouble": _type in $singletonTypes    && count(*[_id == string::split(^._id, "drafts.")[1]]) == 0    && count(*[_type == ^._type && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]) > 0}
 export type DraftsQueryResult = Array<
   | {
       doc: {
@@ -3220,6 +3220,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3320,6 +3321,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3432,6 +3434,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3470,6 +3473,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3553,6 +3557,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3701,6 +3706,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3830,6 +3836,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -3928,6 +3935,7 @@ export type DraftsQueryResult = Array<
       };
       name: string;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4094,6 +4102,7 @@ export type DraftsQueryResult = Array<
       };
       name: string;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4119,6 +4128,7 @@ export type DraftsQueryResult = Array<
       };
       name: string;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4257,6 +4267,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4399,6 +4410,7 @@ export type DraftsQueryResult = Array<
       };
       name: string;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4424,6 +4436,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4450,6 +4463,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4479,6 +4493,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4511,6 +4526,7 @@ export type DraftsQueryResult = Array<
       };
       name: null;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
   | {
       doc: {
@@ -4533,6 +4549,7 @@ export type DraftsQueryResult = Array<
       };
       name: string;
       publishedRev: string | null;
+      isDouble: boolean | false | null;
     }
 >;
 
@@ -4568,7 +4585,7 @@ declare global {
     '*[_type == "locationPage" && defined(slug.current)] | order(priority asc) { "slug": slug.current, _updatedAt }': SitemapLocationsQueryResult;
     '*[_type == "proposalPlacePage" && defined(slug.current)] | order(_createdAt asc) { "slug": slug.current, _updatedAt }': SitemapProposalPlacesQueryResult;
     '*[(_type in $pageTypes || _id in path("drafts.**")) && !(_id in path("versions.**"))] | order(_updatedAt desc) {\n  _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)\n}': SiteMapDocsQueryResult;
-    '*[_id in path("drafts.**")] | order(_updatedAt desc) {\n  "doc": @,\n  "name": coalesce(venueName, placeName, coupleName),\n  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev\n}': DraftsQueryResult;
+    '*[_id in path("drafts.**")] | order(_updatedAt desc) {\n  "doc": @,\n  "name": coalesce(venueName, placeName, coupleName),\n  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev,\n  "isDouble": _type in $singletonTypes\n    && count(*[_id == string::split(^._id, "drafts.")[1]]) == 0\n    && count(*[_type == ^._type && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]) > 0\n}': DraftsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

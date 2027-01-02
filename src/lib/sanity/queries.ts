@@ -567,9 +567,13 @@ export const siteMapDocsQuery = defineQuery(`*[(_type in $pageTypes || _id in pa
   _id, _type, _updatedAt, "slug": slug.current, "name": coalesce(venueName, placeName, coupleName)
 }`)
 
-// Per «Bozze da pubblicare»: ogni bozza intera, perché si controlla prima di pubblicarla. Vuole `perspective: 'raw'`
+// Per «Bozze da pubblicare»: ogni bozza intera, perché si controlla prima di pubblicarla. Vuole `perspective: 'raw'`.
+// `isDouble`: mai pubblicata, di un tipo a documento unico che online ne ha già un altro
 export const draftsQuery = defineQuery(`*[_id in path("drafts.**")] | order(_updatedAt desc) {
   "doc": @,
   "name": coalesce(venueName, placeName, coupleName),
-  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev
+  "publishedRev": *[_id == string::split(^._id, "drafts.")[1]][0]._rev,
+  "isDouble": _type in $singletonTypes
+    && count(*[_id == string::split(^._id, "drafts.")[1]]) == 0
+    && count(*[_type == ^._type && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]) > 0
 }`)

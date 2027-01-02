@@ -3,15 +3,10 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schemaTypes } from './src/sanity/schemas'
-import { PAGES, pagePath } from './src/sanity/page-paths'
+import { SINGLETON_TYPES, pagePath } from './src/sanity/page-paths'
 import { draftsTool } from './src/sanity/drafts'
 import { siteMapTool } from './src/sanity/site-map'
-import { SETTINGS, structure } from './src/sanity/structure'
-
-// Tipi di cui esiste UN documento solo: sono pagine, non collezioni. Il sito
-// li legge con `*[_type == "..."][0]`, quindi un secondo documento non e' una
-// copia — e' un ballottaggio che il codice risolve a caso.
-const SINGLETON_TYPES = [...Object.keys(PAGES), SETTINGS[0]]
+import { structure } from './src/sanity/structure'
 
 export default defineConfig({
     name: 'default',

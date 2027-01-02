@@ -8,6 +8,7 @@ import { getPublishedId, useClient, useWorkspace, validateDocument, type Path, t
 import { IntentLink } from 'sanity/router'
 import { styled } from 'styled-components'
 import { draftsQuery } from '@/lib/sanity/queries'
+import { SINGLETON_TYPES } from '../page-paths'
 import { GROUPS, typeSection, typeTitle } from '../structure'
 import { draftErrors, publishDrafts, type CheckedDraft, type Outcome } from './publish-drafts'
 
@@ -61,8 +62,8 @@ function useDrafts() {
         setError(null)
         setBusy('Leggo e controllo le bozze…')
         try {
-            const found = await client.fetch(draftsQuery, {}, { perspective: 'raw' })
-            const checked = await Promise.all(found.map(async ({ doc, name, publishedRev }): Promise<Draft> => {
+            const found = await client.fetch(draftsQuery, { singletonTypes: SINGLETON_TYPES }, { perspective: 'raw' })
+            const checked = await Promise.all(found.map(async ({ doc, name, publishedRev, isDouble }): Promise<Draft> => {
                 const document = doc as SanityDocument
                 const markers = await validateDocument({ document, workspace })
                 const type = workspace.schema.get(doc._type)
@@ -74,7 +75,7 @@ function useDrafts() {
                     type: doc._type,
                     updatedAt: doc._updatedAt,
                     ads: ADS_TYPES.includes(doc._type),
-                    errors: draftErrors(type, markers, (path) => fieldName(type, path, document)),
+                    errors: draftErrors(type, markers, (path) => fieldName(type, path, document), isDouble),
                     warnings: markers.filter(({ level }) => level === 'warning').length,
                 }
             }))

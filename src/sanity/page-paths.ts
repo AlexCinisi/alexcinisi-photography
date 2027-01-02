@@ -12,6 +12,13 @@ export const PAGES: Record<string, string> = {
     adsProposalPage: '/ads/proposal-sicily',
 }
 
+/**
+ * Tipi di cui esiste UN documento solo: sono pagine, non collezioni. Il sito li legge con
+ * `*[_type == "..."][0]`, quindi un secondo documento non è una copia: è un ballottaggio
+ * che il codice risolve a caso.
+ */
+export const SINGLETON_TYPES = [...Object.keys(PAGES), 'siteSettings']
+
 /** Qui ogni documento ha la sua pagina, sotto questa cartella. */
 export const FOLDERS: Record<string, string> = {
     locationPage: '/locations',

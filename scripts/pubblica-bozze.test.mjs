@@ -5,6 +5,9 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { evaluate, parse } from 'groq-js';
+import { draftsQuery } from '../src/lib/sanity/queries.ts';
+import { SINGLETON_TYPES } from '../src/sanity/page-paths.ts';
 import { draftErrors, publishDrafts } from '../src/sanity/drafts/publish-drafts.ts';
 
 const bozza = (id, altro) => ({ id: `drafts.${id}`, rev: `rev-${id}`, name: id, ...altro });
@@ -33,7 +36,7 @@ test('una bozza rifiutata non ferma le altre, e si sa quale e perché', async ()
 });
 
 test('una bozza di un tipo tolto dallo Studio ha un errore, anche se Sanity non segnala niente', () => {
-    const errori = draftErrors(undefined, [], String);
+    const errori = draftErrors(undefined, [], String, false);
     assert.equal(errori.length, 1);
     assert.match(errori[0], /non esiste più nello Studio/);
 });
@@ -45,6 +48,34 @@ test('un tipo che c’è ha solo gli errori di Sanity, con il nome del campo', (
         { level: 'error', message: 'Documento incompleto', path: [] },
         { level: 'warning', message: 'Troppo lungo', path: ['title'] },
     ];
-    assert.deepEqual(draftErrors(tipo, [], String), []);
-    assert.deepEqual(draftErrors(tipo, avvisi, (path) => path.join()), ['title: Required', 'Documento incompleto']);
+    assert.deepEqual(draftErrors(tipo, [], String, false), []);
+    assert.deepEqual(draftErrors(tipo, avvisi, (path) => path.join(), false), ['title: Required', 'Documento incompleto']);
+});
+
+/** Gli errori di ogni bozza, per id, con la lettura vera eseguita su documenti finti. */
+async function erroriPerBozza(documenti) {
+    const dataset = documenti.map(([_id, _type]) => ({ _id, _type, _rev: `rev-${_id}`, _updatedAt: '2027-01-02T00:00:00Z' }));
+    const params = { singletonTypes: SINGLETON_TYPES };
+    const righe = await (await evaluate(parse(draftsQuery, { params }), { dataset, params })).get();
+    return Object.fromEntries(righe.map(({ doc, isDouble }) => [doc._id, draftErrors({ name: doc._type }, [], String, isDouble)]));
+}
+
+test('la bozza mai pubblicata di una pagina unica che online ha già un altro documento non si pubblica', async () => {
+    for (const tipo of SINGLETON_TYPES) {
+        const errori = await erroriPerBozza([['online', tipo], ['drafts.doppia', tipo]]);
+        assert.equal(errori['drafts.doppia'].length, 1, tipo);
+        assert.match(errori['drafts.doppia'][0], /Online ce n'è già un altro/);
+    }
+});
+
+test('le altre bozze restano pubblicabili', async () => {
+    const errori = await erroriPerBozza([
+        // Pagina unica non ancora online: un'altra bozza e una versione in programma non contano
+        ['drafts.lusso', 'adsLuxuryPage'], ['drafts.lusso-2', 'adsLuxuryPage'], ['versions.r1.lusso', 'adsLuxuryPage'],
+        // Modifica di un documento già online, anche se ce n'è un secondo
+        ['home', 'homePage'], ['drafts.home', 'homePage'], ['home-2', 'homePage'],
+        // Una collezione ha tanti documenti
+        ['storia', 'journalPost'], ['drafts.storia-nuova', 'journalPost'],
+    ]);
+    assert.deepEqual(errori, { 'drafts.lusso': [], 'drafts.lusso-2': [], 'drafts.home': [], 'drafts.storia-nuova': [] });
 });
