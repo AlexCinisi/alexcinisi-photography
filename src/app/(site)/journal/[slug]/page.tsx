@@ -386,6 +386,26 @@ export default async function JournalPostPage({
     }
   };
 
+  /* ── Luogo, data e tipo: la riga sotto il nome ── */
+  const heroMeta = (
+    <span className="journal-hero-meta">
+      {post.locationRef ? (
+        <Link
+          href={`/locations/${post.locationRef.slug.current}`}
+          className="journal-hero-meta-link"
+        >
+          {post.location}
+        </Link>
+      ) : (
+        post.location
+      )}
+      {/* Nello Studio la data si lascia vuota quando non è nota */}
+      {post.date && <>{' · '}{formatDate(post.date)}</>}
+      {' · '}
+      {categoryLabel(post.category)}
+    </span>
+  );
+
   return (
     <main>
       <JsonLd data={breadcrumbList(['Journal', '/journal'], [post.coupleName, `/journal/${slug}`])} />
@@ -428,26 +448,16 @@ export default async function JournalPostPage({
 
         {/* Content overlay — couple name + meta */}
         <div className="hero-content journal-hero-content">
-          <h1 className="journal-hero-title">{post.coupleName}</h1>
+          {/* Il luogo è nell'h1 insieme al nome; il sottotitolo gli sta in mezzo solo a vista,
+              con `order` in globals.css */}
+          <h1>
+            <span className="journal-hero-title">{post.coupleName}</span>
+            {post.location && <>{' '}{heroMeta}</>}
+          </h1>
           {post.subtitle && (
             <p className="journal-hero-subtitle">{post.subtitle}</p>
           )}
-          <p className="journal-hero-meta">
-            {post.locationRef ? (
-              <Link
-                href={`/locations/${post.locationRef.slug.current}`}
-                className="journal-hero-meta-link"
-              >
-                {post.location}
-              </Link>
-            ) : (
-              post.location
-            )}
-            {/* Nello Studio la data si lascia vuota quando non è nota */}
-            {post.date && <>{' · '}{formatDate(post.date)}</>}
-            {' · '}
-            {categoryLabel(post.category)}
-          </p>
+          {!post.location && heroMeta}
         </div>
       </section>
 

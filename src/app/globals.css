@@ -2905,8 +2905,18 @@ footer {
   align-items: flex-end;
 }
 .journal-hero-content {
+  display: flex;
+  flex-direction: column;
   text-align: left;
   padding-bottom: 100px;
+}
+/* L'h1 tiene insieme il nome e la riga del luogo, ma non si disegna: le due righe hanno
+   lo stile delle loro classi, e il sottotitolo si vede tra l'una e l'altra. */
+.hero--journal h1 {
+  display: contents;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
 }
 .journal-hero-title {
   font-family: 'Bodoni Moda', serif;
@@ -2918,7 +2928,7 @@ footer {
   letter-spacing: normal;
   line-height: 1.08;
   color: var(--off-white);
-  margin-bottom: 16px;
+  margin-bottom: 28px;
   opacity: 0;
   animation: fadeUp .9s ease .5s both;
 }
@@ -2933,6 +2943,7 @@ footer {
   animation: fadeUp .9s ease .65s both;
 }
 .journal-hero-meta {
+  order: 1;
   font-size: var(--type-10);
   letter-spacing: .112rem;
   text-transform: uppercase;
