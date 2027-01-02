@@ -10,3 +10,5 @@ ds-bundle/
 .env*
 .sanity-bozze/
 .sanity/
+# Lo riscrive Next a ogni avvio
+AGENTS.md
