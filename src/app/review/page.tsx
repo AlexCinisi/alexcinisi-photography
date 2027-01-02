@@ -23,7 +23,7 @@ export default function ReviewPage() {
           alt="Lucy and Marcello about to kiss on the shore at Terrasini, Sicily, fabric roses at her neck and arm, her hand on his shoulder"
           width={1080}
           height={1620}
-          sizes="(max-width: 900px) 100vw, 50vw"
+          sizes="(max-width: 900px) 100vw, max(50vw, 67vh)"
           priority
         />
       </div>
